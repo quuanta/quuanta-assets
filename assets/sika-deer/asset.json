@@ -6,25 +6,27 @@
     "animal",
     "deer",
     "park",
-    "nara"
+    "nara",
+    "animated"
   ],
   "marks": [
     "white spots on a reddish back",
     "slim neck, long narrow face, black nose",
     "big oval ears",
     "white rump, thin dark legs",
-    "the bow: neck down, head tucked"
+    "the bow: head nods down and comes back up"
   ],
   "references": [
     "https://commons.wikimedia.org/wiki/File:Deer_at_nara_park_1.jpg",
-    "https://commons.wikimedia.org/wiki/File:Sika_deer_in_Nara_09.jpg"
+    "https://commons.wikimedia.org/wiki/File:Sika_deer_in_Nara_09.jpg",
+    "https://opengameart.org/content/deer-female"
   ],
   "props": {
     "pose": "stand",
     "spots": true
   },
   "onGround": true,
-  "version": 1,
+  "version": 2,
   "score": null,
   "history": [
     {
@@ -32,6 +34,12 @@
       "by": "quuanta",
       "date": "2026-12-23",
       "change": "first version, from photos"
+    },
+    {
+      "version": 2,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "real anatomy, skeleton and movements from the CC0 doe by CDmir and TinyWorlds; it now bows, bites, grazes, looks around and runs"
     }
   ]
 }
