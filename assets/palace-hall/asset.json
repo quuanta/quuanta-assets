@@ -1,0 +1,31 @@
+{
+  "name": "palace-hall",
+  "title": "Mamluk palace hall",
+  "tags": [
+    "palace",
+    "inside",
+    "history",
+    "egypt"
+  ],
+  "marks": [
+    "red and cream striped arches",
+    "marble columns with brass tops",
+    "throne on steps",
+    "glass lamps on chains"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/Category:Mosque-Madrassa_of_Sultan_Hassan"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

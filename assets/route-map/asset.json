@@ -1,0 +1,31 @@
+{
+  "name": "route-map",
+  "title": "Parchment map, Mali to Mecca",
+  "tags": [
+    "map",
+    "travel",
+    "history",
+    "africa"
+  ],
+  "marks": [
+    "coast of northern Africa and Arabia",
+    "the Nile and the Niger",
+    "a red road that draws itself",
+    "a small gold camel"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/Category:Catalan_Atlas"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

@@ -143,6 +143,17 @@ A move is a row of held poses, each with `for` (seconds), and any of `x`, `y` (m
 
 **Show what is said.** Every noun in a sentence is on screen, doing what the sentence says. "Loaded with gold" means the gold is on the camel. Go through the script line by line with `reel look` and name the picture of each word before you make voices.
 
+**Shoot it like a film.** This is what separates a good reel from slop. Before voices, write one line per shot: *the words → the one picture that proves them → where the camera stands*. Then check:
+
+- **One idea, one shot, about two seconds.** 80 seconds is 35 to 45 shots, not 20. Split sentences; the voice still flows.
+- **Never the same picture twice.** No more than two shots in a row from the same place and distance. A story needs four places or more.
+- **Never a row of people in the middle of a square.** Use `view` with `people` too: low and looking up at someone powerful, high and far for someone alone, over a shoulder for an argument (the near person at `[-0.72, 0.55]`, turned `back`, the far one at `[0.4, -0.35]`), close on the face for the hard word. A face fills the picture well from about 2.3 metres with `fov` 46, looking at height 1.08: chin above the captions.
+- **Objects tell the joke and the idea.** Gold got cheap: a goat stands on a heap of it. The price falls: the number drops off the board. Twelve years: twelve scratches on a wall. A journey: a road that draws itself on a map. If a line is only faces, find its object, and draw it if it's missing.
+- **Show the turning point.** The moment the whole story hangs on gets its own object and its own sound, never just a worried face.
+- **End where you began**, changed: the king in a crowd of gold, then alone with an empty purse.
+
+Learn how good channels do it, never copy their look, characters or stories: the people and the paper style here stay ours.
+
 **Animals and carts walk.** Give a thing in a place `"walk": 1.1` (metres a second, the way it faces) and it moves through the scene, swaying as it goes. With a `row` you get a caravan. Never leave a herd or a caravan standing like statues.
 
 **Cause and effect.** A car on sand throws up dust in the colour of that ground, by itself. `"dust": true`, a colour or `false` changes it. Think like this for everything: a puddle splashes, a runner kicks up sand, a slammed desk makes the pens jump. Put driving shots on a real road: `dirt-road` for the country, `city-street` for town. A place with `"drive": { "spot": [x, z], "turn": 0 }` in its file keeps cars on its road.

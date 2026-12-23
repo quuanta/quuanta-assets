@@ -1,0 +1,167 @@
+{
+ "name": "sultans-hall",
+ "title": "Sultan's hall",
+ "tags": [
+  "palace",
+  "inside",
+  "long ago",
+  "history",
+  "evening"
+ ],
+ "inside": true,
+ "sky": [
+  "#6B3B22",
+  "#E8A860"
+ ],
+ "sun": {
+  "from": [
+   0.5,
+   0.85,
+   1
+  ],
+  "color": "#FFD49A",
+  "power": 2.0,
+  "soft": 1.5
+ },
+ "haze": {
+  "color": "#C88A54",
+  "near": 9,
+  "far": 30
+ },
+ "camera": {
+  "from": [
+   1.6,
+   1.7,
+   5.2
+  ],
+  "at": [
+   -0.2,
+   1.7,
+   -3
+  ],
+  "fov": 60
+ },
+ "ground": [
+  {
+   "kind": "plain",
+   "size": [
+    40,
+    40
+   ],
+   "color": "#8A5A38"
+  }
+ ],
+ "items": [
+  {
+   "use": "palace-hall",
+   "at": [
+    0,
+    0
+   ]
+  },
+  {
+   "use": "gold-chest",
+   "at": [
+    -2.4,
+    -3.6
+   ],
+   "turn": 25
+  },
+  {
+   "use": "gold-chest",
+   "at": [
+    2.4,
+    -3.7
+   ],
+   "turn": -25
+  },
+  {
+   "use": "rug",
+   "at": [
+    -2.7,
+    0.012,
+    -1
+   ],
+   "turn": 90,
+   "props": {
+    "a": "#1F4A52",
+    "b": "#E3B85A",
+    "c": "#8E2430"
+   }
+  },
+  {
+   "use": "rug",
+   "at": [
+    2.7,
+    0.012,
+    -1
+   ],
+   "turn": 90,
+   "props": {
+    "a": "#8E2430",
+    "b": "#E8D3A0",
+    "c": "#1F4A52"
+   }
+  },
+  {
+   "use": "pot-plant",
+   "at": [
+    -4.2,
+    3
+   ],
+   "size": 1.3
+  },
+  {
+   "use": "pot-plant",
+   "at": [
+    4.2,
+    3
+   ],
+   "size": 1.3,
+   "props": {
+    "seed": 4
+   }
+  },
+  {
+   "use": "pot-plant",
+   "at": [
+    -1.95,
+    -4.2
+   ],
+   "size": 1.1,
+   "props": {
+    "seed": 2
+   }
+  },
+  {
+   "use": "pot-plant",
+   "at": [
+    1.95,
+    -4.2
+   ],
+   "size": 1.1,
+   "props": {
+    "seed": 6
+   }
+  },
+  {
+   "use": "money-changer-table",
+   "at": [
+    3.9,
+    1.1
+   ],
+   "turn": -90,
+   "props": {
+    "full": 0.5
+   }
+  }
+ ],
+ "history": [
+  {
+   "version": 1,
+   "by": "quuanta",
+   "date": "2026-12-23",
+   "change": "first version"
+  }
+ ]
+}

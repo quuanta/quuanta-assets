@@ -17,7 +17,7 @@
   ],
   "props": {},
   "onGround": true,
-  "version": 1,
+  "version": 2,
   "score": null,
   "history": [
     {
@@ -25,6 +25,12 @@
       "by": "quuanta",
       "date": "2026-12-23",
       "change": "first version"
+    },
+    {
+      "version": 2,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "\"full\": 0 is truly empty, with three coins left at the bottom"
     }
   ]
 }
