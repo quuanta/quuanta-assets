@@ -1,0 +1,35 @@
+{
+  "name": "grass-field",
+  "title": "Field of wild grass that moves in the wind",
+  "tags": [
+    "grass",
+    "ground",
+    "nature",
+    "veld",
+    "animated"
+  ],
+  "marks": [
+    "tufts in patches, sand between them",
+    "dark at the root, bright at the tip",
+    "straw, tan and dusty green mixed",
+    "ripples in the wind"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/Category:Grasslands_of_Namibia"
+  ],
+  "props": {
+    "w": 8,
+    "d": 6
+  },
+  "onGround": false,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}
