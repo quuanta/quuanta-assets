@@ -126,7 +126,7 @@ A move is a row of held poses, each with `for` (seconds), and any of `x`, `y` (m
 
 **Full places.** The more people and things in a scene, the better it looks. Public places fill themselves with passers-by who walk, talk, carry things and check their phones: a market gets 14, a street 11, a shop or office 5, a home none, and fewer at night. Everyone is dressed differently and most take after the people of your story. Set `"crowd": 20` for a festival or `0` for somebody alone. In places tagged `long ago` (`old-cairo`, `desert-caravan`), or with `"old": true`, they wear robes, turbans and headscarves and nobody has a phone. For a big number, let your own characters pour in one after another.
 
-**Soft lines.** Edges are thin and take a darker shade of the paper's own colour. No black line round people or things. Set `lineColor` in `look.json` only if you want one colour for all.
+**Soft lines.** Edges are thin and take a darker shade of the paper's own colour. No black line round people or things. Set `lineColor` in `look.json` only if you want one colour for all. The pieces cast no little shadows on each other; `"shadows": true` in `look.json` brings them back. `"paper": false` takes the paper grain away.
 
 **Show it, don't just say it (B-roll).** A story is not one person talking to the camera for a minute. While the voice carries on, cut to the thing it talks about: the train rushing past, the bowl of soup, the coins on the table, the red lamp. About a third to half of all shots, each 1.5 to 3 seconds. Split one sentence over several shots: it is recorded in one go, so it still flows. Give the shot a free camera and leave out the people:
 
