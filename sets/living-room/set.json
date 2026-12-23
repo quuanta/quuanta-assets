@@ -23,7 +23,7 @@
     }
   ],
   "items": [
-    {"use":"room","at":[0,0],"props":{"w":6.4,"d":5.6,"h":2.6,"wall":"#F2D9AE","floor":"wood","windows":2,"door":true,"ceiling":true,"accent":"#D98A5E"}},
+    {"use":"room","at":[0,0],"props":{"w":6.4,"d":5.6,"h":2.6,"wall":"#F2D9AE","floor":"wood","windows":2,"door":true,"ceiling":true,"lamp":"shade","accent":"#D98A5E"}},
     {"use":"rug","at":[-1.2,0.012,-0.75],"size":1.15},
     {"use":"sofa","at":[-1.2,-2.15]},
     {"use":"folding-table","at":[-1.2,-0.85],"size":0.58},

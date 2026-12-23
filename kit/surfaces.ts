@@ -35,3 +35,24 @@ export const sprig = (color: string, wide = 0.45, pairs = 6) => tm(`sprig_${colo
   const leaf = (x: number, y: number, turn: number, l: number) => { g.save(); g.translate(x, y); g.rotate(turn); g.fillStyle = mix(color, r() < 0.5 ? '#123010' : '#F4F0A0', lerp(0, 0.28, r())); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(l * wide, -l * 0.5, 0, -l); g.quadraticCurveTo(-l * wide, -l * 0.5, 0, 0); g.fill(); g.restore(); };
   for (let i = 0; i < pairs; i++) { const y = lerp(222, 44, i / (pairs - 1)), l = lerp(96, 60, i / (pairs - 1)); leaf(130, y, 0.95, l); leaf(130, y, -0.95, l); } leaf(128, 50, 0, 48);
 }), { rough: 0.75, alpha: 0.4, side: THREE.DoubleSide, noBump: true });
+
+/** Glazed wall tiles with grout lines. */
+export const glazed = (color = '#BFE0DC', rep: [number, number] = [3, 2]) => tm(`glazed_${color}${rep}`, ct(`glazed_${color}`, 512, 512, (g, r) => {
+  g.fillStyle = '#E9E6DC'; g.fillRect(0, 0, 512, 512);
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { const X = x * 128 + 3, Y = y * 128 + 3; g.fillStyle = mix(color, r() < 0.5 ? '#FFFFFF' : '#2A5A60', r() * 0.13); g.beginPath(); g.roundRect(X, Y, 122, 122, 7); g.fill(); const s = g.createLinearGradient(X, Y, X + 122, Y + 122); s.addColorStop(0, 'rgba(255,255,255,.42)'); s.addColorStop(0.35, 'rgba(255,255,255,0)'); s.addColorStop(1, 'rgba(0,30,40,.14)'); g.fillStyle = s; g.fill(); }
+  for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(110,90,60,${r() * 0.12})`; g.fillRect(Math.floor(r() * 4) * 128 - 4, r() * 512, 8, 20 + r() * 60); }
+}), { rough: 0.28, rep, bump: 1.2, env: 1.2 });
+/** Painted metal that has been used: speckle, small scratches, dust low down. */
+export const paintwork = (color: string) => tm(`paintwork_${color}`, ct(`paintwork_${color}`, 512, 512, (g, r) => {
+  g.fillStyle = color; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 60; i++) { g.fillStyle = r() < 0.5 ? `rgba(255,255,255,${r() * 0.06})` : `rgba(0,0,20,${r() * 0.06})`; g.beginPath(); g.ellipse(r() * 512, r() * 512, 30 + r() * 90, 10 + r() * 40, r() * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 2600; i++) { g.fillStyle = r() < 0.5 ? `rgba(255,255,255,${r() * 0.16})` : `rgba(0,0,0,${r() * 0.14})`; g.fillRect(r() * 512, r() * 512, 1.6, 1.6); }
+  for (let i = 0; i < 34; i++) { const x = r() * 512, y = r() * 512; g.strokeStyle = `rgba(255,255,255,${0.1 + r() * 0.25})`; g.lineWidth = 0.7 + r(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 70, y + (r() - 0.5) * 16); g.stroke(); }
+  const d = g.createLinearGradient(0, 300, 0, 512); d.addColorStop(0, 'rgba(178,140,96,0)'); d.addColorStop(1, 'rgba(178,140,96,.36)'); g.fillStyle = d; g.fillRect(0, 300, 512, 212);
+}), { rough: 0.5, bump: 0.35 });
+/** A quilt sewn from squares of printed cloth, with stitches. */
+export const patchwork = (colors: string[] = ['#D9793A', '#F2C24A', '#2E7A8C', '#F4E8D2', '#A83E4A'], n = 6) => tm(`patchwork_${colors}${n}`, ct(`patchwork_${colors}${n}`, 1024, 1024, (g, r) => {
+  const s = 1024 / n; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const X = x * s, Y = y * s, k = (x * 2 + y * 3) % colors.length, c = colors[k], d = colors[(k + 2) % colors.length]; g.save(); g.beginPath(); g.rect(X, Y, s, s); g.clip(); g.fillStyle = c; g.fillRect(X, Y, s, s); g.fillStyle = d; const t = (x + y * 2) % 4;
+    if (t === 0) for (let i = 0; i < 25; i++) { g.beginPath(); g.arc(X + ((i % 5) + 0.5) * (s / 5), Y + (Math.floor(i / 5) + 0.5) * (s / 5), s * 0.045, 0, 7); g.fill(); } if (t === 1) for (let i = 0; i < 5; i++) g.fillRect(X + (i * s) / 5, Y, s / 11, s); if (t === 2) { g.beginPath(); g.moveTo(X + s / 2, Y + s * 0.16); g.lineTo(X + s * 0.84, Y + s / 2); g.lineTo(X + s / 2, Y + s * 0.84); g.lineTo(X + s * 0.16, Y + s / 2); g.fill(); }
+    g.restore(); g.strokeStyle = 'rgba(255,250,236,.9)'; g.lineWidth = 4; g.setLineDash([12, 9]); g.strokeRect(X + 9, Y + 9, s - 18, s - 18); g.setLineDash([]); g.strokeStyle = 'rgba(40,20,20,.4)'; g.lineWidth = 3; g.strokeRect(X, Y, s, s); }
+  for (let i = 0; i < 1024; i += 5) { g.fillStyle = `rgba(0,0,0,${r() * 0.1})`; g.fillRect(i, 0, 2, 1024); g.fillStyle = `rgba(255,255,255,${r() * 0.09})`; g.fillRect(0, i, 1024, 2); }
+}), { rough: 0.95, bump: 1.4, side: THREE.DoubleSide });

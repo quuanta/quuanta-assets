@@ -36,7 +36,7 @@ Never put anyone's photo, name or character in the shared library.
 | `top` | tee, shirt, hoodie, suit, jacket, dress, apron, vest. `topColor`, `second` (shirt, apron or laces), `badge` (a short word on the chest) |
 | `bottom` | trousers, shorts, skirt. `bottomColor`, `shoes` |
 
-`look.json` holds the style for everybody: `line` (thickness), `lineColor`, `paper` (shadow or not), `head` and `legs` (1 is normal).
+`look.json` holds the style for everybody: `line` (thickness), `lineColor` (leave it out: each edge takes a darker shade of its own colour), `paper` (shadow or not), `head` and `legs` (1 is normal).
 
 ## Use them
 

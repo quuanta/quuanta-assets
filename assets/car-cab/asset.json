@@ -1,0 +1,29 @@
+{
+  "name": "car-cab",
+  "title": "Car seen through the windscreen",
+  "tags": [
+    "vehicle",
+    "road"
+  ],
+  "marks": [
+    "driver on the right side of the car",
+    "dashboard and wheel in front of the people",
+    "back seat for three",
+    "mirror, wipers, shine on the glass"
+  ],
+  "references": [],
+  "props": {
+    "color": "#3E78B8"
+  },
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

@@ -1,0 +1,388 @@
+{
+ "name": "dirt-road",
+ "title": "Dirt road through the bush",
+ "tags": [
+  "road",
+  "travel",
+  "country",
+  "outside",
+  "dust"
+ ],
+ "sky": [
+  "#4F93D2",
+  "#F3E3C4"
+ ],
+ "sun": {
+  "from": [
+   -0.8,
+   0.6,
+   0.55
+  ],
+  "color": "#FFE0B0",
+  "power": 3.5,
+  "soft": 1.1
+ },
+ "haze": {
+  "color": "#EFD9B4",
+  "near": 30,
+  "far": 130
+ },
+ "camera": {
+  "from": [
+   5.2,
+   2.3,
+   27
+  ],
+  "at": [
+   -1.2,
+   1.5,
+   8
+  ],
+  "fov": 44
+ },
+ "ground": [
+  {
+   "kind": "grass",
+   "size": [
+    260,
+    360
+   ],
+   "color": "#A9A052"
+  },
+  {
+   "kind": "sand",
+   "at": [
+    0,
+    10
+   ],
+   "size": [
+    17,
+    340
+   ],
+   "color": "#B5663C",
+   "soft": true
+  },
+  {
+   "kind": "sand",
+   "at": [
+    0,
+    10
+   ],
+   "size": [
+    7.4,
+    340
+   ],
+   "y": 0.012,
+   "color": "#C67B4C",
+   "soft": true
+  }
+ ],
+ "items": [
+  {
+   "use": "power-pole",
+   "at": [
+    8.6,
+    -52
+   ],
+   "row": {
+    "n": 11,
+    "step": [
+     0,
+     16
+    ]
+   }
+  },
+  {
+   "use": "pole-fence",
+   "at": [
+    -9.6,
+    -40
+   ],
+   "turn": 90,
+   "row": {
+    "n": 20,
+    "step": [
+     0,
+     6
+    ],
+    "vary": [
+     {
+      "seed": 1
+     },
+     {
+      "seed": 2
+     },
+     {
+      "seed": 3
+     },
+     {
+      "seed": 4
+     },
+     {
+      "seed": 5
+     },
+     {
+      "seed": 6
+     },
+     {
+      "seed": 7
+     }
+    ]
+   }
+  },
+  {
+   "use": "clay-hut",
+   "at": [
+    -16,
+    -2
+   ],
+   "turn": 70
+  },
+  {
+   "use": "clay-hut",
+   "at": [
+    -21,
+    -9
+   ],
+   "turn": 40,
+   "size": 0.9,
+   "props": {
+    "seed": 3
+   }
+  },
+  {
+   "use": "clay-hut",
+   "at": [
+    17,
+    40
+   ],
+   "turn": -80,
+   "props": {
+    "seed": 5
+   }
+  },
+  {
+   "use": "clay-hut",
+   "at": [
+    22,
+    47
+   ],
+   "turn": -60,
+   "size": 0.9,
+   "props": {
+    "seed": 6
+   }
+  },
+  {
+   "use": "water-tank",
+   "at": [
+    -17,
+    6
+   ]
+  },
+  {
+   "use": "produce-crate",
+   "at": [
+    5.8,
+    6
+   ],
+   "turn": -14,
+   "props": {
+    "food": "tomato"
+   }
+  },
+  {
+   "use": "produce-crate",
+   "at": [
+    5.9,
+    4.9
+   ],
+   "turn": 20,
+   "props": {
+    "food": "onion"
+   }
+  },
+  {
+   "use": "sun-umbrella",
+   "at": [
+    6.6,
+    5.2
+   ]
+  },
+  {
+   "use": "plastic-chair",
+   "at": [
+    7.2,
+    6.6
+   ],
+   "turn": -70
+  },
+  {
+   "use": "donkey-cart",
+   "at": [
+    -6.6,
+    2
+   ],
+   "turn": 8
+  },
+  {
+   "use": "goat",
+   "at": [
+    -6.4,
+    9
+   ],
+   "turn": 70
+  },
+  {
+   "use": "goat",
+   "at": [
+    -7.4,
+    10.4
+   ],
+   "turn": 20,
+   "props": {
+    "color": "#3E2E24",
+    "patch": "#EDE4D2"
+   }
+  },
+  {
+   "use": "goat",
+   "at": [
+    7,
+    -6
+   ],
+   "turn": -60,
+   "props": {
+    "color": "#C89A6A",
+    "patch": "#F2EADC"
+   }
+  },
+  {
+   "use": "goat",
+   "at": [
+    -6.8,
+    34
+   ],
+   "turn": 60
+  },
+  {
+   "use": "goat",
+   "at": [
+    7.4,
+    30
+   ],
+   "turn": -100
+  },
+  {
+   "use": "acacia-tree",
+   "scatter": {
+    "n": 30,
+    "area": [
+     -46,
+     -60,
+     46,
+     96
+    ],
+    "clear": [
+     [
+      -11,
+      -60,
+      11,
+      96
+     ]
+    ],
+    "size": [
+     1,
+     1.6
+    ]
+   }
+  },
+  {
+   "use": "bush",
+   "scatter": {
+    "n": 60,
+    "area": [
+     -34,
+     -56,
+     34,
+     96
+    ],
+    "clear": [
+     [
+      -7.6,
+      -56,
+      7.6,
+      96
+     ]
+    ],
+    "size": [
+     0.8,
+     1.6
+    ]
+   }
+  },
+  {
+   "use": "grass-tuft",
+   "scatter": {
+    "n": 170,
+    "area": [
+     -20,
+     -40,
+     20,
+     92
+    ],
+    "clear": [
+     [
+      -4.4,
+      -40,
+      4.4,
+      92
+     ]
+    ],
+    "size": [
+     0.7,
+     1.5
+    ]
+   }
+  },
+  {
+   "use": "rock",
+   "scatter": {
+    "n": 26,
+    "area": [
+     -12,
+     -40,
+     12,
+     92
+    ],
+    "clear": [
+     [
+      -4.6,
+      -40,
+      4.6,
+      92
+     ]
+    ],
+    "size": [
+     0.2,
+     0.6
+    ]
+   }
+  }
+ ],
+ "history": [
+  {
+   "version": 1,
+   "by": "quuanta",
+   "date": "2026-12-23",
+   "change": "first version"
+  }
+ ],
+ "drive": {
+  "spot": [
+   0,
+   14
+  ],
+  "turn": 0
+ }
+}

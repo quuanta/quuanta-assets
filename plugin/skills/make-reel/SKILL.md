@@ -16,6 +16,20 @@ description: Makes a finished vertical video (Reel, TikTok, Short) from a topic,
    - Whole-body acts that show the sentence: fights, weapons, falls, thefts, throws, travel, work in every industry, greetings, dances, rituals. `reel acts` lists more than 330. When two people are in it, write `"to"` so both sides play: the shooter and the one who is hit. Stiff, snapping, South Park-like cut-out motion.
    - Faces change with what happens. Nobody smiles in a fight or a loss unless the script says so. Look at both sides of every attack with `reel strip`: clenched teeth, the target reacting before the hit, blades meeting between people and never through a body, sparks on the shield or blade.
    - Nothing fits? Invent it: a reel brings its own `moves` and `things` (REELS.md, "Invent your own"). Never swap the story for an act that is on the list.
+   - Check every sentence against `FACES AND HANDS` from `reel look`: the right face for these words, on the listener too, and the right thing in the hand. Fix everything under `CHECK THESE`.
+   - The story decides the length. There is no limit and no target: don't stop at 40 seconds because the example does.
+   - **The first sentence starts with a name and grabs**, in fourteen words or fewer: "Johanna buried her beer in a riverbed." Fix `WEAK START`.
+   - **Detail first.** What would a real person notice? Nobody baths in a suit. People in cars, beds and baths use `"in"`. Fix `WRONG PLACE` and `BARE PLACES`.
+   - Tell it as one flowing story: named person in trouble, how it works, a quiet dark turn, the fix, the take, back to the person. Leave `pace` out. See "Tell it like a story" in REELS.md.
+   - Stage it with drama: dusk and night, over a shoulder, inside cars and beds, blur and sudden close-ups. Never people standing in a bright, empty place.
+   - Fill the place: background people come by themselves (`crowd`), and add stalls, cars and goods. An empty scene is only for someone who is alone in the story.
+   - Thin, colour-matched edges, never black outlines. Real people's faces are compared with photos before voicing.
+   - Places are worn, dusty and windy, with something soft near the lens. Never showroom clean. See "Make it feel real" in REELS.md.
+   - Cause and effect: cars on sand raise dust, slammed desks make things jump. Driving shots go on a real road (`dirt-road`, `city-street`).
+   - The take or lesson at the end is a `board` shot: presenter close, microphone in hand, three cards lighting up as they are said. Never a plain talking shot.
+   - Sound: soft music and the place under a clear voice, few effects, quiet swooshes. Ask for the story's own sounds in words with `fx`, one per shot at most, only for what people see. They come from the person's ElevenLabs key. Swear words go `*like this*` and get a bleep.
+   - Each speaker sounds like who they are: `"from": "kenyan"` in their file.
+   - Big words at the top only for a place, a year or a number.
    - Hands really hold things, and heavy things make the body lean.
    - One kind of English in voice, spelling and captions, the one the viewers speak (`"english"` in `reel.json`). Short common words, a few at a time.
 5. Grow the library. Every reel makes at least one new 3D asset its story needs and improves one it uses, drawn from photos, never a plain box. `reel give` shows what it adds. Send it in as CONTRIBUTING.md says, once the person agrees.
