@@ -1,0 +1,335 @@
+{
+ "name": "bathroom",
+ "title": "Tiled bathroom",
+ "tags": [
+  "home",
+  "inside"
+ ],
+ "inside": true,
+ "sky": [
+  "#8A9AC0",
+  "#F2C48A"
+ ],
+ "sun": {
+  "from": [
+   0.6,
+   0.8,
+   1
+  ],
+  "color": "#FFDDAE",
+  "power": 1.9,
+  "soft": 1.75
+ },
+ "camera": {
+  "from": [
+   0,
+   1.5,
+   4.2
+  ],
+  "at": [
+   0,
+   0.95,
+   -1
+  ],
+  "fov": 52
+ },
+ "ground": [
+  {
+   "kind": "plain",
+   "size": [
+    40,
+    40
+   ],
+   "color": "#B49A7E"
+  }
+ ],
+ "items": [
+  {
+   "use": "room",
+   "at": [
+    0,
+    0
+   ],
+   "props": {
+    "w": 4.4,
+    "d": 4.6,
+    "h": 2.6,
+    "wall": "#EAF2EE",
+    "tiled": "#9FCFC8",
+    "floor": "tiles",
+    "windows": 0,
+    "door": true,
+    "ceiling": true,
+    "lamp": "shade"
+   }
+  },
+  {
+   "use": "bathroom-wall",
+   "at": [
+    -0.72,
+    -2.2
+   ]
+  },
+  {
+   "use": "nightstand",
+   "at": [
+    1.86,
+    -0.9
+   ],
+   "turn": -90,
+   "props": {
+    "wood": "#C89A66"
+   }
+  },
+  {
+   "use": "plastic-chair",
+   "at": [
+    -1.75,
+    -0.35
+   ],
+   "turn": 70,
+   "props": {
+    "color": "#F2EDE2"
+   }
+  },
+  {
+   "use": "bathroom-bits",
+   "at": [
+    -1.75,
+    0.43,
+    -0.35
+   ],
+   "turn": 70,
+   "props": {
+    "kind": "towels"
+   },
+   "touch": true
+  },
+  {
+   "use": "bathroom-bits",
+   "at": [
+    1.85,
+    0,
+    0.05
+   ],
+   "turn": 0,
+   "props": {
+    "kind": "basket"
+   },
+   "touch": true
+  },
+  {
+   "use": "bathroom-bits",
+   "at": [
+    0.35,
+    0.02,
+    -0.55
+   ],
+   "turn": 20,
+   "props": {
+    "kind": "slippers"
+   },
+   "touch": true
+  },
+  {
+   "use": "bathroom-bits",
+   "at": [
+    -1.0,
+    0.02,
+    0.9
+   ],
+   "turn": -60,
+   "props": {
+    "kind": "slippers",
+    "color": "#3E7FB0"
+   },
+   "touch": true
+  },
+  {
+   "use": "bathroom-bits",
+   "at": [
+    0.0,
+    0,
+    -2.05
+   ],
+   "turn": 0,
+   "props": {
+    "kind": "rolls"
+   },
+   "touch": true
+  },
+  {
+   "use": "bathroom-bits",
+   "at": [
+    -1.98,
+    0,
+    0.55
+   ],
+   "turn": 90,
+   "props": {
+    "kind": "rolls"
+   },
+   "touch": true
+  },
+  {
+   "use": "bathroom-bits",
+   "at": [
+    -1.95,
+    0,
+    0.9
+   ],
+   "turn": 90,
+   "props": {
+    "kind": "bottles"
+   },
+   "touch": true
+  },
+  {
+   "use": "bathroom-bits",
+   "at": [
+    1.9,
+    0,
+    0.65
+   ],
+   "turn": -90,
+   "props": {
+    "kind": "bottles"
+   },
+   "touch": true
+  },
+  {
+   "use": "bathroom-bits",
+   "at": [
+    -0.4,
+    0.02,
+    0.75
+   ],
+   "turn": -30,
+   "props": {
+    "kind": "duck"
+   },
+   "touch": true
+  },
+  {
+   "use": "bathroom-bits",
+   "at": [
+    1.2,
+    0.02,
+    0.2
+   ],
+   "turn": 150,
+   "props": {
+    "kind": "duck"
+   },
+   "touch": true
+  },
+  {
+   "use": "bathroom-bits",
+   "at": [
+    -1.42,
+    0.875,
+    -2.02
+   ],
+   "turn": 0,
+   "props": {
+    "kind": "brushes"
+   },
+   "touch": true
+  },
+  {
+   "use": "bathroom-bits",
+   "at": [
+    1.9,
+    0,
+    1.15
+   ],
+   "turn": 0,
+   "props": {
+    "kind": "bucket"
+   },
+   "touch": true
+  },
+  {
+   "use": "bathroom-bits",
+   "at": [
+    1.72,
+    0.59,
+    -1.05
+   ],
+   "turn": -90,
+   "props": {
+    "kind": "bottles"
+   },
+   "touch": true
+  },
+  {
+   "use": "bathroom-bits",
+   "at": [
+    1.9,
+    0,
+    1.65
+   ],
+   "turn": 80,
+   "props": {
+    "kind": "towels"
+   },
+   "touch": true
+  },
+  {
+   "use": "bathroom-bits",
+   "at": [
+    -1.95,
+    0,
+    1.5
+   ],
+   "turn": 0,
+   "props": {
+    "kind": "basket",
+    "color": "#8FA8B8"
+   },
+   "touch": true
+  },
+  {
+   "use": "pot-plant",
+   "at": [
+    -0.9,
+    1.9
+   ],
+   "size": 0.6
+  },
+  {
+   "use": "pot-plant",
+   "at": [
+    1.95,
+    -1.7
+   ],
+   "size": 0.45,
+   "props": {
+    "seed": 7,
+    "pot": "#D98A5E"
+   }
+  },
+  {
+   "use": "rug",
+   "at": [
+    0,
+    0.024,
+    0.5
+   ],
+   "size": 0.55,
+   "props": {
+    "a": "#2E7A8C",
+    "c": "#F2C24A"
+   },
+   "touch": true
+  }
+ ],
+ "history": [
+  {
+   "version": 1,
+   "by": "quuanta",
+   "date": "2026-12-23",
+   "change": "first version"
+  }
+ ]
+}

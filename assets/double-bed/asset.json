@@ -1,0 +1,27 @@
+{
+  "name": "double-bed",
+  "title": "Double bed seen from its foot",
+  "tags": [
+    "home",
+    "inside",
+    "seat"
+  ],
+  "marks": [
+    "headboard with two panels",
+    "two big pillows",
+    "blanket over two pairs of legs, sheet turned back"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

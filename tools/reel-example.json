@@ -28,7 +28,7 @@
       "say": [
         {
           "by": "narrator",
-          "text": "This woman will sell you one single orange."
+          "text": "Nangula will sell you one single orange."
         }
       ],
       "add": [
@@ -123,7 +123,7 @@
             {
               "on": "only",
               "act": "no",
-              "mood": "smug"
+              "mood": "angry"
             },
             {
               "on": "take",
@@ -249,6 +249,5 @@
       ]
     }
   ],
-  "narratorSounds": "man",
-  "pace": 1.1
+  "narratorSounds": "man"
 }
