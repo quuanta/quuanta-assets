@@ -1,0 +1,39 @@
+{
+  "name": "horse",
+  "title": "Riding horse that walks and gallops",
+  "tags": [
+    "animal",
+    "horse",
+    "farm",
+    "history",
+    "travel",
+    "animated"
+  ],
+  "marks": [
+    "lean body and long legs",
+    "dark mane and tail",
+    "saddle on a red blanket",
+    "bridle, reins and girth strap",
+    "gallop with all feet off the ground"
+  ],
+  "references": [
+    "https://poly.pizza/m/qvTrSG9pZF",
+    "https://commons.wikimedia.org/wiki/File:Kaptain_hendrik_wittboi_mit_seinem_stabe.jpg"
+  ],
+  "props": {
+    "pose": "stand",
+    "coat": "bay",
+    "rider": true
+  },
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "from the CC0 horse by Quaternius, with coats, saddle and rider's legs"
+    }
+  ]
+}
