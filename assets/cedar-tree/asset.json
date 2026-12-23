@@ -1,0 +1,32 @@
+{
+ "name": "cedar-tree",
+ "title": "Tall Japanese cedar",
+ "tags": [
+  "tree",
+  "plant",
+  "forest",
+  "japan"
+ ],
+ "marks": [
+  "straight red-brown trunk, bare below",
+  "narrow cone of drooping sprays"
+ ],
+ "references": [
+  "https://commons.wikimedia.org/wiki/File:Deer_at_nara_park_1.jpg"
+ ],
+ "props": {
+  "seed": 0
+ },
+ "onGround": true,
+ "footprint": 0.12,
+ "version": 1,
+ "score": null,
+ "history": [
+  {
+   "version": 1,
+   "by": "quuanta",
+   "date": "2026-12-23",
+   "change": "first version, from photos"
+  }
+ ]
+}
