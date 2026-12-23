@@ -94,7 +94,7 @@ const put = (f, o) => fs.writeFileSync(path.join(MINE, f), JSON.stringify(o, nul
 const C = {
   help: () => console.log(`start --look=outline|paper|bold    your own cast of 6 paper characters, to change
 person <name>             add one more character of your own
-cast [name] [--in=<set>]  draw your characters, or stand them in one of the sets
+cast [name] [--in=<set>] [--drawn=outline|flat]    draw your characters, or stand them in a set, plain or with a drawn look
 list                      every asset, weakest first
 find <word>               search names, titles and tags
 get <name> [name] --to=<folder>    copy assets or whole sets, and the kit they need, into your own project
@@ -109,7 +109,7 @@ site                      build the gallery and all .glb files into dist/site`),
     console.log(`${was ? 'changed the look of' : 'made'} your cast in ${MINE}\nEdit host.json to look like you, then: node tools/assets.mjs cast\nThe questions to ask first are in ONBOARDING.md`); },
   person: () => { const n = names[0]; if (!SAFE.test(n ?? '') || n === 'look') stop('name: small letters, numbers and dashes'); const { people } = myCast(); if (people.some((p) => p.name === n)) stop(n + ' is already in your cast'); const { name, ...p } = STARTERS[people.length % STARTERS.length]; put(n + '.json', { ...p, role: 'who they are' }); console.log(`made ${path.join(MINE, n + '.json')}. Edit it, then: cast ${n}`); },
   cast: async () => { const { look, people } = myCast(), list = names.length ? people.filter((p) => names.includes(p.name)) : people; if (!list.length) stop('nobody by that name. You have: ' + people.map((p) => p.name).join(', ')); const scene = flag('in');
-    if (scene) { if (!sets().includes(scene)) stop('--in is one of: ' + sets().join(', ')); let bad; await drawAll([{ n: scene, set: readSet(scene), src: {}, m: {}, cast: { people: list, style: look } }], async (_, r, err) => { if (r) fs.writeFileSync(path.join(MINE, `in-${scene}.jpg`), Buffer.from(r.preview, 'base64')); bad = err; }); if (bad) stop('does not draw: ' + bad); return console.log(`drew ${path.join(MINE, `in-${scene}.jpg`)}`); }
+    if (scene) { if (!sets().includes(scene)) stop('--in is one of: ' + sets().join(', ')); let bad; await drawAll([{ n: scene, set: readSet(scene), src: {}, m: {}, cast: { people: list, style: look, drawn: ['outline', 'flat'].includes(flag('drawn')) ? flag('drawn') : undefined } }], async (_, r, err) => { if (r) fs.writeFileSync(path.join(MINE, `in-${scene}${flag('drawn') ? '-' + flag('drawn') : ''}.jpg`), Buffer.from(r.preview, 'base64')); bad = err; }); if (bad) stop('does not draw: ' + bad); return console.log(`drew ${path.join(MINE, `in-${scene}.jpg`)}`); }
     const { drawPerson, MOUTHS } = await import('../kit/paper.ts'), { default: pup } = await import('puppeteer-core'), br = await pup.launch({ executablePath: browser(), headless: true, args: process.env.CI ? ['--no-sandbox'] : [] });
     // every drawing is its own picture, so ids inside one can never clash with another
     const im = (c, a, st = '') => `<img style="${st}" src="data:image/svg+xml;base64,${Buffer.from(drawPerson(c, a, look)).toString('base64')}">`, page = (b) => `<!doctype html><style>*{margin:0}body{background:#F3E6CF;width:1600px;height:900px;overflow:hidden;position:relative}.r{display:flex;justify-content:center;align-items:flex-end}</style>${b}`;

@@ -18,7 +18,7 @@ The assets and sets are shared. Your characters are yours: they are saved in `my
 4. Change the other five to fit the videos. Vary age, build, skin, hair and clothes. `person <name>` adds more.
 5. `node tools/assets.mjs cast`, then open `my-cast/cast.jpg` and `my-cast/host.jpg` and look at them. Fix what is off before showing the person.
 6. Show the person both pictures. Ask what is not like them. Repeat 3 to 5 until they are happy.
-7. `node tools/assets.mjs cast --in=neighbourhood-street` stands the first three in a set. Pick the set that suits the videos and show that picture too.
+7. `node tools/assets.mjs cast --in=neighbourhood-street` stands the first three in a set. Pick the set that suits the videos and show that picture too. Add `--drawn=outline` or `--drawn=flat` to give the scene a drawn look as well. In your own project, `restyle()` in `kit/style.ts` does the same.
 
 Never put anyone's photo, name or character in the shared library.
 

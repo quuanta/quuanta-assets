@@ -11,6 +11,7 @@ import { MODELS } from 'virtual:models';
 import { SetFile, SetView } from '../kit/sets';
 import { Acting, Person, Style } from '../kit/paper';
 import { Cutout, loadCutouts } from '../kit/cutout';
+import { Look, restyle } from '../kit/style';
 
 extend(THREE as never);
 const SIZE = 720, canvas = document.createElement('canvas'); canvas.width = canvas.height = SIZE;
@@ -67,11 +68,11 @@ const shoot = async (id: string, props: object, file: string | undefined, glb: b
 };
 
 // a whole set: its own camera, sky and sun, then a view from above and one from the side
-const shootSet = async (set: SetFile, carries: string[], foot: Record<string, number>, defaults: object, glb: boolean, cast?: { people: Person[]; style: Style }) => {
+const shootSet = async (set: SetFile, carries: string[], foot: Record<string, number>, defaults: object, glb: boolean, cast?: { people: Person[]; style: Style; drawn?: Look['look'] }) => {
   await preload('/kit/photos'); const obj = await load('set/' + set.name, { set, defaults }); reset(); obj.updateWorldMatrix(true, true); let triangles = 0; const boxes: [string, THREE.Box3, boolean][] = [], all = new THREE.Box3();
   obj.traverse((o) => { const m = o as THREE.InstancedMesh; if (m.isMesh) triangles += ((m.geometry.index?.count ?? m.geometry.attributes.position.count) / 3) * (m.isInstancedMesh ? m.count : 1); if (o.userData.item) { const b = new THREE.Box3().setFromObject(o); all.union(b); const f = foot[o.userData.item], c = b.getCenter(new THREE.Vector3()); if (f) { b.min.x = c.x + (b.min.x - c.x) * f; b.max.x = c.x + (b.max.x - c.x) * f; b.min.z = c.z + (b.min.z - c.z) * f; b.max.z = c.z + (b.max.z - c.z) * f; } boxes.push([o.userData.item, b, o.userData.touch]); } });
   const clash: string[] = [], vol = (b: THREE.Box3) => { const s = b.getSize(new THREE.Vector3()); return s.x * s.y * s.z; }; const solid = boxes.filter(([n, , t]) => !t && !carries.includes(n)); solid.forEach(([n, a], i) => solid.slice(i + 1).forEach(([k, b]) => { const x = a.clone().intersect(b); if (!x.isEmpty() && vol(x) > 0.12 * Math.min(vol(a), vol(b))) { const c = x.getCenter(new THREE.Vector3()); clash.push(`${n} and ${k} are inside each other near x ${c.x.toFixed(1)}, z ${c.z.toFixed(1)}`); } }));
-  const sc = new THREE.Scene(), at = new THREE.Vector3(...set.camera.at), from = new THREE.Vector3(...set.camera.from), reach = Math.min(70, Math.max(5, from.distanceTo(at) * 1.5)); sc.add(obj);
+  const sc = new THREE.Scene(), at = new THREE.Vector3(...set.camera.at), from = new THREE.Vector3(...set.camera.from), reach = Math.min(70, Math.max(5, from.distanceTo(at) * 1.5)); sc.add(obj); if (cast?.drawn) restyle(obj, { look: cast.drawn, line: 0.012 });
   if (cast) { const d = at.clone().sub(from).setY(0).normalize(), side = new THREE.Vector3(-d.z, 0, d.x), far = set.inside ? 3.1 : 6, acts: Acting[] = [{ pose: 'talk', mouth: 'a' }, { pose: 'stand', turn: 'left', mouth: 'smile' }, { pose: 'shrug', turn: 'left', mouth: 'o', brow: 'up' }]; for (const [i, c] of cast.people.slice(0, 3).entries()) { await loadCutouts(c, [acts[i]], cast.style); const o = await load('cutout', { c, a: acts[i], style: cast.style }); o.position.copy(from).setY(0).addScaledVector(d, far + (i === 1 ? 0.4 : 0)).addScaledVector(side, (i - 1) * (set.inside ? 0.95 : 1.35)); o.rotation.y = Math.atan2(-d.x, -d.z); sc.add(o); obj.traverse((q) => { if (!q.userData.item) return; const b = new THREE.Box3().setFromObject(q), m = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()); if (Math.max(s.x, s.z) < 2.5 && Math.hypot(m.x - o.position.x, m.z - o.position.z) < 1.3) q.visible = false; }); } reset(); }
   sc.environment = room; sc.environmentIntensity = set.inside ? 0.55 : 0.4;
   const sky = document.createElement('canvas'); sky.width = 4; sky.height = 256; const q = sky.getContext('2d')!, gr = q.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, set.sky[0]); gr.addColorStop(0.62, set.sky[1]); q.fillStyle = gr; q.fillRect(0, 0, 4, 256); const tx = new THREE.CanvasTexture(sky); tx.colorSpace = THREE.SRGBColorSpace; sc.background = tx; if (set.haze) sc.fog = new THREE.Fog(set.haze.color, set.haze.near, set.haze.far);

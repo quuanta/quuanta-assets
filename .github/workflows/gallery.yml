@@ -6,7 +6,7 @@ concurrency: { group: gallery, cancel-in-progress: true }
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     environment: { name: github-pages, url: "${{ steps.go.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
