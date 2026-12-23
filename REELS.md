@@ -169,7 +169,7 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 | `say` | lines in order: `by` (a person in this shot, or `narrator`), `text`, and `audio` for your own recording |
 | `hold` | shortest length in seconds, for a shot without words |
 | `sound` | a sound effect file in the reel's folder |
-| `add` | extra assets: `use`, `at` [sideways, towards the camera] or [sideways, up, towards the camera], `turn`, `size`, `props`. With `on` it pops up at that moment |
+| `add` | extra assets: `use`, `at` [sideways, towards the camera] or [sideways, up, towards the camera], `turn`, `size`, `props`. With `on` it pops up at that moment, with `off` it is gone at that moment. `"pop": false` makes it appear at once, to swap one version of a thing for another. `slide` [sideways, towards the camera] moves it that far, starting at `slideOn`, over `slideFor` seconds: a train that leaves, a car that drives past |
 | `all` | the same `do` for everyone in the shot: `{ "on": "home", "act": "dance" }` |
 | `spot`, `turn` | another place in the set [x, z], and degrees to turn the view |
 
