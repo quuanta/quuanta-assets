@@ -11,7 +11,7 @@ const swing = (from: Pose, hit: Pose, near: number, lean = 20): Act => (q, way, 
 const down = (stagger: number, pose: Pose = 'cross'): Act => (q, way) => q < 0.12 ? { x: 0.08, rot: 20, pose: 'cheer', eyes: 'wide', mouth: 'o', fx: 'pow' } : q < stagger ? { x: 0.12 + wag(q, 6) * 0.03, rot: wag(q, 5) * 7, pose, eyes: 'wide', brow: 'worried', mouth: 'e', step: flip(q, 6), turn: side(-way) } : q < stagger + 0.15 ? { x: -0.3, y: 0.18, rot: 52, pose: 'cheer', eyes: 'shut', mouth: 'o' } : { x: -0.68, y: 0.33, rot: 90, pose: 'cheer', eyes: 'x', mouth: 'o', fx: q < stagger + 0.35 ? 'puff' : q < stagger + 1.4 ? 'stars' : undefined };
 
 /** Two people trading blows. */
-const duel: Act = (q, way, reach) => ({ x: Math.max(0, reach / 2 - 0.62) + wag(q, 3) * 0.06 * way, rot: wag(q, 6) * 7, pose: run(q, 6, ...(way > 0 ? ['up', 'thrust', 'guard', 'thrust'] : ['thrust', 'up', 'thrust', 'guard']) as Pose[]), step: flip(q, 6), turn: side(way), brow: 'angry', mouth: flip(q, 3) ? 'shout' : 'e', fx: way > 0 && flip(q, 6) ? 'clang' : undefined });
+const duel: Act = (q, way, reach) => ({ x: Math.max(-0.25, reach / 2 - 0.86) + wag(q, 3) * 0.06 * way, rot: wag(q, 6) * 7, pose: run(q, 6, ...(way > 0 ? ['up', 'thrust', 'guard', 'thrust'] : ['thrust', 'up', 'thrust', 'guard']) as Pose[]), step: flip(q, 6), turn: side(way), brow: 'angry', mouth: flip(q, 3) ? 'shout' : 'e', fx: way > 0 && flip(q, 6) ? 'clang' : undefined });
 
 export const FIGHTING = {
   // guns
