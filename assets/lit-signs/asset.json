@@ -1,0 +1,33 @@
+{
+  "name": "lit-signs",
+  "title": "Lit Japanese shop signs on a wall",
+  "tags": [
+    "japan",
+    "street",
+    "sign",
+    "night",
+    "city"
+  ],
+  "marks": [
+    "tall narrow boxes, one above the other",
+    "big Japanese words, lit from inside",
+    "each box another colour, on steel brackets",
+    "plain concrete wall with cables behind"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Signage",
+    "https://en.wikipedia.org/wiki/Kabukich%C5%8D"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}
