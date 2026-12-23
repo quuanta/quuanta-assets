@@ -1,0 +1,30 @@
+{
+  "name": "drinks-machine",
+  "title": "Glowing drinks machine",
+  "tags": [
+    "japan",
+    "street",
+    "night",
+    "shop"
+  ],
+  "marks": [
+    "tall box with a bright window",
+    "three rows of bottles and cans with a button under each",
+    "coin slot, note slot, big flap at the bottom"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Vending_machine"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}
