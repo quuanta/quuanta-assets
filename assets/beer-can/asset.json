@@ -1,0 +1,30 @@
+{
+  "name": "beer-can",
+  "title": "Printed beer can",
+  "tags": [
+    "drink",
+    "small",
+    "metal"
+  ],
+  "marks": [],
+  "references": [],
+  "props": {
+    "p": [
+      0,
+      0,
+      0
+    ],
+    "kind": "green"
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 74,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

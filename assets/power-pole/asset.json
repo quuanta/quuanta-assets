@@ -1,0 +1,23 @@
+{
+  "name": "power-pole",
+  "title": "Wooden power pole",
+  "tags": [
+    "street"
+  ],
+  "marks": [],
+  "references": [],
+  "props": {
+    "x": 0
+  },
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

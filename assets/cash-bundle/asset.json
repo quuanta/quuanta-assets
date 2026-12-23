@@ -1,0 +1,33 @@
+{
+  "name": "cash-bundle",
+  "title": "Banded bundle of US dollars",
+  "tags": [
+    "money",
+    "small"
+  ],
+  "marks": [
+    "many separate note edges, not a block",
+    "slightly uneven stack",
+    "paper band with the amount",
+    "notes show a portrait oval and big corner numbers"
+  ],
+  "references": [],
+  "props": {
+    "p": [
+      0,
+      0,
+      0
+    ]
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 82,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

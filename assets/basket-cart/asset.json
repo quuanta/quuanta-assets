@@ -1,0 +1,33 @@
+{
+  "name": "basket-cart",
+  "title": "Goldman's folding basket carrier, 1937",
+  "tags": [
+    "trolley",
+    "shop",
+    "history"
+  ],
+  "marks": [
+    "X frame of a folding chair",
+    "handle at the top of the long leg",
+    "two loose wire baskets, one above the other",
+    "small wheels on all four legs"
+  ],
+  "references": [
+    "https://99percentinvisible.org/article/shopping-around-folding-basket-carriers-became-modern-nesting-carts/"
+  ],
+  "props": {
+    "load": 7,
+    "load2": 5
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 80,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

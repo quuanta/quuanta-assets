@@ -1,0 +1,32 @@
+{
+  "name": "car",
+  "title": "Private sedan, any colour",
+  "tags": [
+    "vehicle"
+  ],
+  "marks": [
+    "rounded three-box sedan",
+    "yellow Namibian plate, WB for Walvis Bay",
+    "seats you can see into"
+  ],
+  "references": [],
+  "props": {
+    "p": [
+      0,
+      0,
+      0
+    ],
+    "c": "#2E7AC8"
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 81,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

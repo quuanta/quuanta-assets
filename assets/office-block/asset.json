@@ -1,0 +1,37 @@
+{
+  "name": "office-block",
+  "title": "Background city block (no names on it)",
+  "tags": [
+    "building",
+    "city"
+  ],
+  "marks": [
+    "pale concrete grid with dark glass",
+    "glazed street level behind columns",
+    "flat roof with lift room and air units",
+    "8 to 14 floors in Windhoek",
+    "clean pavement, trees and hills behind"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Skyline_of_Windhoek.jpg",
+    "https://commons.wikimedia.org/wiki/File:Windhoek-Skyline.jpg"
+  ],
+  "props": {
+    "p": [
+      0,
+      0,
+      0
+    ]
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 78,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "shop-trolley",
+  "title": "Shopping trolley of today",
+  "tags": [
+    "trolley",
+    "shop"
+  ],
+  "marks": [
+    "deep wire basket, taller at the handle",
+    "coloured handle bar",
+    "lower frame and four castors",
+    "nests into the next"
+  ],
+  "references": [],
+  "props": {
+    "load": 8
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 79,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

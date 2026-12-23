@@ -1,0 +1,26 @@
+{
+  "name": "grocery-shelf",
+  "title": "1930s self-service grocery shelf, packed",
+  "tags": [
+    "shop",
+    "history"
+  ],
+  "marks": [
+    "painted timber",
+    "rows of tins and cartons",
+    "price rail"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": 76,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

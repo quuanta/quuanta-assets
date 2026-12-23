@@ -1,0 +1,40 @@
+{
+  "name": "independence-museum",
+  "title": "Independence Memorial Museum, Windhoek",
+  "tags": [
+    "building",
+    "landmark",
+    "windhoek"
+  ],
+  "marks": [
+    "pale gold stone tile grid",
+    "tall opening right through the lower half",
+    "curved drum hanging in the opening",
+    "gold 12-ray sun on the drum",
+    "midnight-blue glass strips at both sides",
+    "round glass lifts with pale rings on the outer edges",
+    "dark slot windows above and below the drum",
+    "not seen in any photo yet: the back; keep the camera on the front and sides"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Windhuk_Christuskirche_%26_Independence_Memorial_Museum_2.jpg"
+  ],
+  "props": {
+    "p": [
+      0,
+      0,
+      0
+    ]
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 85,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

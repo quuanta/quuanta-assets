@@ -1,0 +1,30 @@
+{
+  "name": "gabled-house",
+  "title": "Painted Luderitz house with a gable",
+  "tags": [
+    "building",
+    "coast"
+  ],
+  "marks": [],
+  "references": [],
+  "props": {
+    "p": [
+      0,
+      0,
+      0
+    ],
+    "s": 1,
+    "k": 0
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 46,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

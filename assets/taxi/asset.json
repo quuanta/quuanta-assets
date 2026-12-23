@@ -1,0 +1,36 @@
+{
+  "name": "taxi",
+  "title": "Windhoek shared taxi sedan",
+  "tags": [
+    "vehicle",
+    "metal",
+    "road"
+  ],
+  "marks": [
+    "three-box sedan with rounded bonnet and boot",
+    "big four-digit number on the side doors and back window",
+    "five to twenty years old: dusty sills, small dents",
+    "black bumper strips, door seams, mirrors, handles",
+    "yellow plate with black letters",
+    "driver sits on the right",
+    "room for a driver and four passengers"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:1999_Volkswagen_Polo_CL_1.6.jpg",
+    "https://commons.wikimedia.org/wiki/File:1999_Volkswagen_polo_classic_rear_back.jpg"
+  ],
+  "props": {
+    "open": true
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 85,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

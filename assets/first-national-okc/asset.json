@@ -1,0 +1,28 @@
+{
+  "name": "first-national-okc",
+  "title": "First National Building, Oklahoma City (1931)",
+  "tags": [
+    "building",
+    "landmark",
+    "usa"
+  ],
+  "marks": [
+    "limestone shaft with dark window strips",
+    "stepped shoulders",
+    "sloped metal roof",
+    "tall mast with lantern"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": 72,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "bed",
+  "title": "Wooden bed with a patchwork quilt",
+  "tags": [
+    "furniture",
+    "wood",
+    "fabric"
+  ],
+  "marks": [
+    "four legs or a frame reaching the floor",
+    "thick mattress with rounded edges",
+    "cover hangs over the sides",
+    "two plump pillows, dented",
+    "headboard with posts, lower footboard"
+  ],
+  "references": [],
+  "props": {
+    "p": [
+      0,
+      0,
+      0
+    ]
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 79,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

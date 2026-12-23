@@ -1,0 +1,43 @@
+{
+  "name": "the-raft",
+  "title": "The Raft restaurant on stilts, Walvis Bay lagoon",
+  "tags": [
+    "building",
+    "landmark",
+    "walvis-bay",
+    "coast"
+  ],
+  "marks": [
+    "forest of dark timber piles with diagonal braces",
+    "long jetty with a turquoise rail and tall uneven posts",
+    "dark brown plank boxes stacked at different heights",
+    "red canopy over a strip of dark windows",
+    "sloping green roofs",
+    "small red flag on a mast",
+    "not seen in any photo: the seaward back; keep the camera on the town side"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Walvis_Bay_Raft-135.jpg",
+    "https://commons.wikimedia.org/wiki/File:Walvis_Bay_-_The_Raft_restaurant.jpg",
+    "https://www.flickr.com/photos/71035721@N00/13283584324",
+    "https://www.flickr.com/photos/96698953@N00/3408069041"
+  ],
+  "props": {
+    "p": [
+      0,
+      0,
+      0
+    ]
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 84,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

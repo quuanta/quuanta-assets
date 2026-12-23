@@ -1,0 +1,29 @@
+{
+  "name": "sauce-jar",
+  "title": "Jar of chilli sauce",
+  "tags": [
+    "food",
+    "small",
+    "glass"
+  ],
+  "marks": [],
+  "references": [],
+  "props": {
+    "p": [
+      0,
+      0,
+      0
+    ]
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 60,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

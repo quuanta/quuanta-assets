@@ -1,0 +1,7 @@
+name: Make one better
+description: Say what looks wrong, or share a better version
+labels: [improve]
+body:
+  - { type: input, id: asset, attributes: { label: Which asset?, placeholder: taxi }, validations: { required: true } }
+  - { type: textarea, id: what, attributes: { label: What should be better? }, validations: { required: true } }
+  - { type: textarea, id: file, attributes: { label: Photos or a better file, description: Drop pictures or a .zip with a .glb here, or paste a link } }

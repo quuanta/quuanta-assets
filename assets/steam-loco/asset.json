@@ -1,0 +1,37 @@
+{
+  "name": "steam-loco",
+  "title": "Small tank steam engine with a water wagon, about 1910",
+  "tags": [
+    "vehicle",
+    "rail",
+    "history"
+  ],
+  "marks": [
+    "black boiler with a tall chimney and brass dome",
+    "open cab",
+    "side tanks",
+    "three driving wheels with a rod",
+    "wagon with a round water tank"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Entladung_Walvis_Bay_1915.jpg"
+  ],
+  "props": {
+    "p": [
+      0,
+      0,
+      0
+    ]
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 76,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "kolmanskop-house",
+  "title": "Two-storey stone house, Kolmanskop",
+  "tags": [
+    "building",
+    "landmark",
+    "kolmanskop",
+    "desert"
+  ],
+  "marks": [
+    "two storeys of ochre plaster with darker stone corners",
+    "low hipped tin roof with a wide overhang and a chimney",
+    "balcony on square posts over an arched loggia",
+    "tall sash windows with stone lintels",
+    "today: no glass, stained walls, sand up to the sills"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Kolmanskop,_Namibia_(3147320161).jpg",
+    "https://www.flickr.com/photos/26525816@N06/10252328066",
+    "https://www.flickr.com/photos/79721788@N00/19124807829"
+  ],
+  "props": {
+    "p": [
+      0,
+      0,
+      0
+    ]
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 82,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

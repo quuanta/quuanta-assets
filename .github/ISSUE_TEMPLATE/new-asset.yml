@@ -1,0 +1,8 @@
+name: Add an asset
+description: Share a 3D file, or ask for something that is missing
+title: "New: "
+labels: [new asset]
+body:
+  - { type: input, id: what, attributes: { label: What is it?, placeholder: Old baobab tree }, validations: { required: true } }
+  - { type: textarea, id: file, attributes: { label: Your 3D file, description: "Drop a .zip with a .glb here, or paste a link. Leave empty if you only want to ask for it." } }
+  - { type: textarea, id: photos, attributes: { label: Photos of the real thing, description: Drop pictures here or paste links } }

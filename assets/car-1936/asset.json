@@ -1,0 +1,28 @@
+{
+  "name": "car-1936",
+  "title": "Mid-1930s American sedan",
+  "tags": [
+    "vehicle",
+    "history"
+  ],
+  "marks": [
+    "separate swept wings",
+    "running board",
+    "tall rounded cabin",
+    "upright grille and bullet lamps",
+    "whitewall tyres"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": 72,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

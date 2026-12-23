@@ -1,0 +1,22 @@
+{
+  "name": "shebeen",
+  "title": "Township shebeen with chairs and a beer crate",
+  "tags": [
+    "building",
+    "street"
+  ],
+  "marks": [],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": 56,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

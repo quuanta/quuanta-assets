@@ -1,0 +1,39 @@
+{
+  "name": "petrol-station",
+  "title": "Petrol station",
+  "tags": [
+    "building",
+    "city"
+  ],
+  "marks": [
+    "flat white cantilever canopy on few thick posts",
+    "brand-coloured band around the canopy, name at one end",
+    "brick paving",
+    "raised kerb islands with yellow and black posts",
+    "glass-fronted blue shop behind",
+    "tall brand tower with prices"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Engen_Gas_Station_in_Cape_Town.jpg",
+    "https://commons.wikimedia.org/wiki/File:Petrosol_-_Weimanns_Service_Station_-_Outjo,_Namibia.jpg",
+    "https://commons.wikimedia.org/wiki/File:Engen_Big_Bird_1_Stop.jpg"
+  ],
+  "props": {
+    "p": [
+      0,
+      0,
+      0
+    ]
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 80,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

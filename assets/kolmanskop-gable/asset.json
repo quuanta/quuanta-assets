@@ -1,0 +1,38 @@
+{
+  "name": "kolmanskop-gable",
+  "title": "Red-gabled house, Kolmanskop",
+  "tags": [
+    "building",
+    "kolmanskop",
+    "desert"
+  ],
+  "marks": [
+    "rough stone plinth with steps in the middle",
+    "cream walls, windows and door in round-topped stone surrounds",
+    "steep gable with a red tin roof over the door",
+    "glazed timber veranda on the left",
+    "today: half the roof is bare rafters"
+  ],
+  "references": [
+    "https://www.flickr.com/photos/17211040@N00/237368768",
+    "https://www.flickr.com/photos/17211040@N00/237368762"
+  ],
+  "props": {
+    "p": [
+      0,
+      0,
+      0
+    ]
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 78,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-22",
+      "change": "first shared version"
+    }
+  ]
+}

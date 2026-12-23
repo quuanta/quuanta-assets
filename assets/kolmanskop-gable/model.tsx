@@ -1,0 +1,32 @@
+// The red-gabled house at Kolmanskop, from photos. ruin 0 = about 1912; ruin 1 = today, with half its roof down to the rafters.
+// Faces +z, about 14 m wide with the veranda.
+import React from 'react';
+import * as THREE from 'three';
+import { V3, rnd } from '../../kit/core';
+import { tm } from '../../kit/core';
+import { ct } from '../../kit/core';
+import { RBox } from '../../kit/shapes';
+const K = 'kolmanskop-gable1_';
+const plaster = (old: boolean) => ct(K + 'pl' + old, 1024, 1024, (g, r) => { g.fillStyle = old ? '#DCCBA6' : '#F6EBCB'; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 500; i++) { g.fillStyle = r() < 0.5 ? 'rgba(130,96,60,0.05)' : 'rgba(255,250,232,0.08)'; g.beginPath(); g.ellipse(r() * 1024, r() * 1024, 10 + r() * 60, 8 + r() * 30, 0, 0, 7); g.fill(); } if (old) for (let i = 0; i < 26; i++) { g.fillStyle = r() < 0.6 ? '#B09A78' : '#8A6E50'; g.beginPath(); const x = r() * 1024, y = 300 + r() * 724; g.moveTo(x, y); for (let k = 0; k < 9; k++) g.lineTo(x + (r() - 0.5) * 170, y + (r() - 0.5) * 100); g.fill(); } });
+const stoneT = () => ct(K + 'st', 1024, 512, (g, r) => { g.fillStyle = '#6E5E4C'; g.fillRect(0, 0, 1024, 512); for (let y = 0; y < 512; y += 74) { let x = -r() * 60; while (x < 1024) { const w = 70 + r() * 110; const c = new THREE.Color('#B09674'); c.offsetHSL(0, 0, (r() - 0.5) * 0.16); g.fillStyle = '#' + c.getHexString(); g.beginPath(); g.roundRect(x + 4, y + 4, w - 8, 66, 16); g.fill(); x += w; } } });
+const tin = (old: boolean) => ct(K + 'tin' + old, 512, 512, (g, r) => { g.fillStyle = old ? '#A8604C' : '#C8402E'; g.fillRect(0, 0, 512, 512); for (let x = 0; x < 512; x += 18) { g.fillStyle = 'rgba(255,230,210,0.22)'; g.fillRect(x, 0, 6, 512); g.fillStyle = 'rgba(40,10,6,0.25)'; g.fillRect(x + 11, 0, 4, 512); } if (old) for (let i = 0; i < 70; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '210,180,150' : '90,46,30'},0.3)`; g.fillRect(r() * 512, r() * 512, 14 + r() * 50, 20 + r() * 110); } });
+const Box: React.FC<{ p: V3; a: V3; m: THREE.Material; r?: V3 }> = ({ p, a, m, r }) => <mesh position={p} rotation={r ?? [0, 0, 0]} material={m} castShadow receiveShadow><boxGeometry args={a} /></mesh>;
+const Tri: React.FC<{ p: V3; w: number; h: number; d: number; m: THREE.Material }> = ({ p, w, h, d, m }) => { const g = React.useMemo(() => { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(0, h); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }); }, [w, h, d]); return <mesh geometry={g} position={p} material={m} castShadow receiveShadow />; };
+const Gable: React.FC<{ p?: V3; r?: number; ruin?: number; lit?: boolean }> = ({ p = [0, 0, 0], r = 0, ruin = 0, lit = false }) => { const old = ruin > 0.5, B = 1.25, H = 3.7, W = 12, D = 8;
+  const wall = tm(K + 'w' + old, plaster(old), { rough: 0.95, rep: [2, 0.7], bump: 2 }), gw = tm(K + 'gw' + old, plaster(old), { rough: 0.95, rep: [0.25, 0.25], bump: 2 }), stone = tm(K + 'stm', stoneT(), { rough: 1, rep: [3, 1], bump: 4 }), sur = tm(K + 'sur', null, { color: old ? '#B89A6C' : '#D8B478', rough: 0.9 }), red = tm(K + 'red' + old, tin(old), { rough: 0.6, metal: 0.2, rep: [2, 1] }), wood = tm(K + 'wd' + old, null, { color: old ? '#6E5440' : '#FFFFFF', rough: 0.85 }), hole = tm(K + 'hole', null, { color: '#1A130E', rough: 1 }), glass = tm(K + 'gl' + lit, null, lit ? { color: '#FFD890', emissive: '#FFB84A', emi: 1.1 } : { color: '#4A6A7A', rough: 0.1, metal: 0.4, env: 3 });
+  const pane = old ? hole : glass, a = Math.atan2(2.2, D / 2 + 0.5), L = Math.hypot(2.2, D / 2 + 0.5);
+  const Win: React.FC<{ x: number }> = ({ x }) => <group position={[x, B + 1.95, D / 2]}><RBox p={[0, 0, 0.02]} a={[1.5, 2.1, 0.16]} m={sur} r={0.05} /><mesh position={[0, 1.05, 0.02]} rotation={[Math.PI / 2, 0, 0]} material={sur} castShadow><cylinderGeometry args={[0.75, 0.75, 0.16, 28, 1, false, -Math.PI / 2, Math.PI]} /></mesh><Box p={[0, 0, 0.08]} a={[1, 1.8, 0.1]} m={pane} />{!old && <><Box p={[0, 0, 0.14]} a={[0.07, 1.8, 0.05]} m={wood} /><Box p={[0, 0.3, 0.14]} a={[1, 0.07, 0.05]} m={wood} /></>}</group>;
+  return <group position={p} rotation={[0, r, 0]}>
+    <Box p={[0, B / 2, 0]} a={[W + 0.3, B, D + 0.3]} m={stone} /><Box p={[0, B + H / 2, 0]} a={[W, H, D]} m={wall} />
+    {[0, 1, 2, 3].map((i) => <RBox key={i} p={[1.3, 0.16 + i * 0.3, D / 2 + 1.75 - i * 0.42]} a={[2.2, 0.32, 0.5]} m={stone} r={0.04} />)}
+    <Win x={-4.5} /><Win x={-2} /><Win x={4.2} /><group position={[1.3, B + 1.35, D / 2]}><RBox p={[0, 0, 0.02]} a={[1.7, 2.7, 0.18]} m={sur} r={0.05} /><Box p={[0, 0, 0.1]} a={[1.15, 2.45, 0.08]} m={old ? hole : tm(K + 'door', null, { color: '#4A6A52', rough: 0.6 })} /></group>
+    {/* main roof, ridge along x; when ruined the left half is bare rafters */}
+    {[1, -1].map((s) => <group key={s}><Box p={[old ? 3.2 : 0, B + H + 1.1, (s * (D / 2 + 0.5)) / 2]} a={[old ? 6.4 : W + 0.9, 0.1, L]} m={red} r={[s * a, 0, 0]} />{old && Array.from({ length: 9 }, (_, i) => (rnd(i * 5 + s) < 0.2 ? null : <Box key={i} p={[-6 + i * 0.75, B + H + 1.1, (s * (D / 2 + 0.5)) / 2]} a={[0.1, 0.14, L]} m={wood} r={[s * a, 0, (rnd(i) - 0.5) * 0.06]} />))}{old && [0.25, 0.55, 0.85].map((q) => <Box key={'b' + q} p={[-3, B + H + 2.2 * (1 - q) + 0.05, s * q * (D / 2 + 0.5)]} a={[6, 0.07, 0.12]} m={wood} />)}</group>)}
+    {[-1, 1].map((s) => (old && s < 0 ? null : <group key={s} rotation={[0, Math.PI / 2, 0]} position={[s * (W / 2) - (s > 0 ? 0.3 : 0), 0, 0]}><Tri p={[0, B + H, 0]} w={D} h={2.15} d={0.3} m={gw} /></group>))}
+    {/* the steep front gable over the door */}
+    <Tri p={[1.3, B + H, D / 2 - 0.35]} w={3.6} h={3.1} d={0.4} m={gw} /><Box p={[1.3, B + H + 1, D / 2 + 0.08]} a={[0.7, 1.2, 0.08]} m={pane} />
+    {[1, -1].map((s) => <Box key={s} p={[1.3 + s * 1.02, B + H + 1.62, D / 2 - 1.1]} a={[0.12, 3.9, 3.2]} m={red} r={[0, 0, s * 0.53]} />)}
+    {/* glazed timber veranda */}
+    <Box p={[-7.4, B - 0.05, 0.4]} a={[2.6, 0.2, 6.4]} m={wood} /><Box p={[-7.4, B + 3.1, 0.4]} a={[3, 0.12, 6.8]} m={red} r={[0, 0, 0.12]} />{[-2.7, -0.6, 1.5, 3.5].map((z) => <Box key={z} p={[-8.6, B + 1.5, z]} a={[0.14, 3.1, 0.14]} m={wood} />)}{[-8.6, -7.5, -6.4].map((x) => <Box key={x} p={[x, B + 1.5, 3.5]} a={[0.14, 3.1, 0.14]} m={wood} />)}<Box p={[-7.5, B + 0.5, 3.5]} a={[2.2, 1, 0.08]} m={wood} /><Box p={[-7.5, B + 1.9, 3.5]} a={[2.2, 0.08, 0.08]} m={wood} />{[-2.7, 0.4, 3.4].map((z) => <Box key={'l' + z} p={[-8.4, B / 2, z]} a={[0.2, B, 0.2]} m={wood} />)}
+  </group>; };
+export default Gable;
