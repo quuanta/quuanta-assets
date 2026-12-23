@@ -1,0 +1,30 @@
+{
+  "name": "gold-heap",
+  "title": "Heap of gold coins",
+  "tags": [
+    "gold",
+    "money",
+    "treasure"
+  ],
+  "marks": [
+    "loose coins at all angles",
+    "strays round the edge",
+    "coins with a raised rim",
+    "coins that keep falling, if asked"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/Category:Mamluk_coins"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

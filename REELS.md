@@ -126,7 +126,7 @@ A move is a row of held poses, each with `for` (seconds), and any of `x`, `y` (m
 
 **Full places.** The more people and things in a scene, the better it looks. Public places fill themselves with passers-by who walk, talk, carry things and check their phones: a market gets 14, a street 11, a shop or office 5, a home none, and fewer at night. Everyone is dressed differently and most take after the people of your story. Set `"crowd": 20` for a festival or `0` for somebody alone. In places tagged `long ago` (`old-cairo`, `desert-caravan`), or with `"old": true`, they wear robes, turbans and headscarves and nobody has a phone. For a big number, let your own characters pour in one after another.
 
-**Soft lines.** Edges are thin and take a darker shade of the paper's own colour. No black line round people or things. Set `lineColor` in `look.json` only if you want one colour for all.
+**Soft lines.** Edges are thin and take a darker shade of the paper's own colour. No black line round people or things. Set `lineColor` in `look.json` only if you want one colour for all. The pieces cast no little shadows on each other; `"shadows": true` in `look.json` brings them back. `"paper": false` takes the paper grain away.
 
 **Show it, don't just say it (B-roll).** A story is not one person talking to the camera for a minute. While the voice carries on, cut to the thing it talks about: the train rushing past, the bowl of soup, the coins on the table, the red lamp. About a third to half of all shots, each 1.5 to 3 seconds. Split one sentence over several shots: it is recorded in one go, so it still flows. Give the shot a free camera and leave out the people:
 
@@ -140,6 +140,19 @@ A move is a row of held poses, each with `for` (seconds), and any of `x`, `y` (m
 **Look for a free model before you draw.** Animals, cars and machines are hard to draw well. First search opengameart.org, poly.pizza and polyhaven.com for one marked CC0, look at its picture next to a photo of the real thing, and name its maker in the asset. `sika-deer` is made that way: a real skeleton, so it bows, grazes, nibbles and gallops by its `pose`. Anything can move by itself: give its group `userData={{ step: (seconds) => … }}`.
 
 **Nothing stands still.** People you give nothing to do shift their weight, look around and change how they stand. Whoever speaks bobs with the words. Cars pass on every road behind the story (`"traffic": false` stops them), and the camera always drifts. That is the floor, not the acting: you still act out every sentence, with something new at least every 2 seconds.
+
+**Show what is said.** Every noun in a sentence is on screen, doing what the sentence says. "Loaded with gold" means the gold is on the camel. Go through the script line by line with `reel look` and name the picture of each word before you make voices.
+
+**Shoot it like a film.** This is what separates a good reel from slop. Before voices, write one line per shot: *the words → the one picture that proves them → where the camera stands*. Then check:
+
+- **One idea, one shot, about two seconds.** 80 seconds is 35 to 45 shots, not 20. Split sentences; the voice still flows.
+- **Never the same picture twice.** No more than two shots in a row from the same place and distance. A story needs four places or more.
+- **Never a row of people in the middle of a square.** Use `view` with `people` too: low and looking up at someone powerful, high and far for someone alone, over a shoulder for an argument (the near person at `[-0.72, 0.55]`, turned `back`, the far one at `[0.4, -0.35]`), close on the face for the hard word. A face fills the picture well from about 2.3 metres with `fov` 46, looking at height 1.08: chin above the captions.
+- **Objects tell the joke and the idea.** Gold got cheap: a goat stands on a heap of it. The price falls: the number drops off the board. Twelve years: twelve scratches on a wall. A journey: a road that draws itself on a map. If a line is only faces, find its object, and draw it if it's missing.
+- **Show the turning point.** The moment the whole story hangs on gets its own object and its own sound, never just a worried face.
+- **End where you began**, changed: the king in a crowd of gold, then alone with an empty purse.
+
+Learn how good channels do it, never copy their look, characters or stories: the people and the paper style here stay ours.
 
 **Animals and carts walk.** Give a thing in a place `"walk": 1.1` (metres a second, the way it faces) and it moves through the scene, swaying as it goes. With a `row` you get a caravan. Never leave a herd or a caravan standing like statues.
 

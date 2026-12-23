@@ -1,0 +1,32 @@
+{
+  "name": "money-changer-table",
+  "title": "Money changer's table with a balance",
+  "tags": [
+    "market",
+    "money",
+    "gold",
+    "trade",
+    "history"
+  ],
+  "marks": [
+    "hand balance on a brass stand",
+    "heap of coins and bars",
+    "striped cloth with a fringe",
+    "folded cloth to trade"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Quentin_Massys_001.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

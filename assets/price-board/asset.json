@@ -1,0 +1,31 @@
+{
+  "name": "price-board",
+  "title": "Painted price board",
+  "tags": [
+    "sign",
+    "market",
+    "money",
+    "shop"
+  ],
+  "marks": [
+    "wooden post and arm",
+    "name on top",
+    "a price plate that falls off",
+    "a new price that swings in"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/Category:Wooden_signs"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "tally-wall",
+  "title": "Stone wall with tally marks",
+  "tags": [
+    "wall",
+    "time",
+    "stone",
+    "history"
+  ],
+  "marks": [
+    "worn stone blocks",
+    "groups of five marks",
+    "one mark after another",
+    "grit at the foot"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/Category:Tally_marks"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}
