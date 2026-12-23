@@ -22,6 +22,10 @@ description: Makes a finished vertical video (Reel, TikTok, Short) from a topic,
    - **Detail first.** What would a real person notice? Nobody baths in a suit. People in cars, beds and baths use `"in"`. Fix `WRONG PLACE` and `BARE PLACES`.
    - Tell it as one flowing story: named person in trouble, how it works, a quiet dark turn, the fix, the take, back to the person. Leave `pace` out. See "Tell it like a story" in REELS.md.
    - Stage it with drama: dusk and night, over a shoulder, inside cars and beds, blur and sudden close-ups. Never people standing in a bright, empty place.
+   - Cut away: while the voice goes on, show the thing it talks about with `view` and `photos`, a third to half of the shots. Never a minute of somebody talking.
+   - Pace: quick and dramatic, shots of about 2 seconds, long breaths trimmed. Cast a voice that is lively by itself; do not speed one up.
+   - Each place sounds like itself (`ambience`), always there, always under the voice. Effects and footsteps stay soft.
+   - Look for a free CC0 model of an animal or machine before drawing one.
    - Fill the place: background people come by themselves (`crowd`), and add stalls, cars and goods. An empty scene is only for someone who is alone in the story.
    - Thin, colour-matched edges, never black outlines. Real people's faces are compared with photos before voicing.
    - Places are worn, dusty and windy, with something soft near the lens. Never showroom clean. See "Make it feel real" in REELS.md.
