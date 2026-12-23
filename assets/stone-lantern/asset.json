@@ -1,0 +1,32 @@
+{
+  "name": "stone-lantern",
+  "title": "Mossy stone lantern",
+  "tags": [
+    "japan",
+    "garden",
+    "shrine",
+    "park",
+    "nara"
+  ],
+  "marks": [
+    "wide stone cap with turned-up corners and a ball on top",
+    "light box with square windows",
+    "round post on a stepped foot",
+    "moss on every upper side"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Deer_at_nara_park_1.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version, from photos"
+    }
+  ]
+}
