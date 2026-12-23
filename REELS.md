@@ -154,6 +154,12 @@ A move is a row of held poses, each with `for` (seconds), and any of `x`, `y` (m
 
 Learn how good channels do it, never copy their look, characters or stories: the people and the paper style here stay ours.
 
+**Riders.** Put somebody on a horse with `"horse": { "coat": "white", "pose": "gallop" }` (coats: `bay`, `grey`, `white`, `dark`; poses: `stand`, `walk`, `gallop`, `low`). They sit in the saddle, hold the reins, move with it, and dust flies on dry ground. `"slide": [1.2, 0], "slideFor": 3` moves both. With `"pan": 8` on the shot the land glides past at 8 metres a second and the camera rides along. Keep the camera level with a rider, never low in a corner.
+
+**A full ground and real mountains.** Outdoors, use `grass-field` (`w`, `d`, `tall`, `full`, `color`, and `far` for the distance) and two or three `mountain-ridge` behind each other, with thin haze (`"fog": 0.4`).
+
+**Light sources give light.** Flames, lamps and lit signs get a halo, light what is round them and warm the faces near them, by themselves. At night, put one beside whoever speaks.
+
 **Animals and carts walk.** Give a thing in a place `"walk": 1.1` (metres a second, the way it faces) and it moves through the scene, swaying as it goes. With a `row` you get a caravan. Never leave a herd or a caravan standing like statues.
 
 **Cause and effect.** A car on sand throws up dust in the colour of that ground, by itself. `"dust": true`, a colour or `false` changes it. Think like this for everything: a puddle splashes, a runner kicks up sand, a slammed desk makes the pens jump. Put driving shots on a real road: `dirt-road` for the country, `city-street` for town. A place with `"drive": { "spot": [x, z], "turn": 0 }` in its file keeps cars on its road.
