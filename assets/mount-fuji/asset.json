@@ -1,0 +1,31 @@
+{
+  "name": "mount-fuji",
+  "title": "Mount Fuji, for the far background",
+  "tags": [
+    "japan",
+    "mountain",
+    "nature",
+    "landscape"
+  ],
+  "marks": [
+    "wide, even cone with long hollow sides",
+    "flat, slightly notched top",
+    "snow that runs down in ragged fingers",
+    "blue grey slopes, dark forest at the foot"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Mount_Fuji"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version, from photos"
+    }
+  ]
+}
