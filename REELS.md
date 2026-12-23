@@ -122,14 +122,41 @@ A move is a row of held poses, each with `for` (seconds), and any of `x`, `y` (m
 
 **Drama.** Tell it with light, not only words: most of a story happens at dusk or at night, with day for the hopeful parts. Every shot already gets a pool of light, a beam through the dust and a dark edge; `"drama": 0` turns it off and `1.3` is a thriller. Mix the shots: over a shoulder, faces inside a car or bed, one thing blurred while another is sharp, then a sudden close-up on the hard word. Two people standing in the middle of a bright, empty place is the weakest shot there is.
 
+**Full places.** The more people and things in a scene, the better it looks. Public places fill themselves with passers-by who walk, talk, carry things and check their phones: a market gets 14, a street 11, a shop or office 5, a home none, and fewer at night. Everyone is dressed differently and most take after the people of your story. Set `"crowd": 20` for a festival or `0` for somebody alone. For a big number, let your own characters pour in one after another.
+
 **Soft lines.** Edges are thin and take a darker shade of the paper's own colour. No black line round people or things. Set `lineColor` in `look.json` only if you want one colour for all.
 
+**Nothing stands still.** People you give nothing to do shift their weight, look around and change how they stand. Whoever speaks bobs with the words. Cars pass on every road behind the story (`"traffic": false` stops them), and the camera always drifts. That is the floor, not the acting: you still act out every sentence, with something new at least every 2 seconds.
+
+**Cause and effect.** A car on sand throws up dust in the colour of that ground, by itself. `"dust": true`, a colour or `false` changes it. Think like this for everything: a puddle splashes, a runner kicks up sand, a slammed desk makes the pens jump. Put driving shots on a real road: `dirt-road` for the country, `city-street` for town. A place with `"drive": { "spot": [x, z], "turn": 0 }` in its file keeps cars on its road.
+
 **Sound.** The voice leads and stays clear.
+- With an ElevenLabs key every effect and every place is a real recording-like sound made from words, kept in `my-sounds/` so each is paid for once. Without one, built-in sounds are used. `"realSounds": false` in `reel.json` turns this off.
+- Ask for the sounds of your story in words, on the word they belong to: `"fx": [{ "on": "parcels", "sound": "Brown paper parcel handed over, paper crinkles", "seconds": 1.3, "volume": 0.3 }]`. Say what it is, how near, and how it ends. One per shot at most, and only for something people see.
 - Soft music runs under every reel: `"music": "curious"` (or `warm`, `tense`, `sad`, your own file, or `"none"`). It dips when someone speaks.
 - Every place is heard: wind, street, room, night, sea. It is chosen from the set; `"place": "sea"` changes it.
 - Effects are few and quiet, each for something you see. No taps on every word, no loud swooshes. Sharp "s" sounds are softened for you.
 
 **Big words at the top** only for what the voice and picture can't say: a place, a year, one number. Two in a reel is plenty.
+
+**Words on the picture stay small.** Captions are one short line with a thin soft edge, so the picture is the star.
+
+## The board: a take, a lesson, three tips
+
+End on the presenter in front of a board. They fill the lower part of the picture with a microphone, and three cards light up as they are said:
+
+```json
+{ "set": "city-street", "light": "dusk", "size": "close",
+  "board": { "title": "Our take", "small": "For builders", "logo": "logo.png",
+    "rows": [
+      { "on": "Watch", "ask": "They use it wrong?", "line": "Watch them.", "icon": "eye" },
+      { "on": "ask", "ask": "Then what?", "line": "Go and ask why.", "icon": "people" },
+      { "on": "drop", "ask": "A surprise?", "line": "Sell them that.", "icon": "coin" } ] },
+  "people": [{ "who": "host", "at": [0, 0], "hold": "mic", "do": [{ "on": "wrong", "mood": "worried" }, { "on": "Watch", "mood": "calm" }] }],
+  "say": [{ "by": "host", "text": "So here's our take. If people use it wrong, don't correct them. Watch them. Then go and ask why. And if the answer surprises you, drop your plan, and sell them that." }] }
+```
+
+`on` is the spoken word that lights the card. `ask` is a small question, `line` the answer in four words or fewer. Icons: `paper`, `two`, `gem`, `coin`, `eye`, `people`, `door`, `bank`, `clock`, `shield`, `phone`, `tools`. `logo` is a picture in the reel's folder; `brand` writes a name instead; `color` changes the header. Keep the presenter's face changing with the words.
 
 ## Tell it like a story
 
@@ -190,7 +217,7 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 | `pace` | speed of the voices. Leave it out: the voice is brought to about 205 words a minute. `"take": false` records line by line instead |
 | `music`, `musicVolume` | `curious`, `warm`, `tense`, `sad`, a sound file in the reel's folder, or `none`; volume 0.12 unless you say otherwise |
 | `places`, `placeVolume` | `false` turns the sound of the places off; 1 is normal |
-| `wear`, `wind`, `air`, `sway`, `drama` | see "Make it feel real". Also for one shot |
+| `wear`, `wind`, `air`, `sway`, `drama`, `crowd` | see "Make it feel real". Also for one shot |
 
 | For a shot | |
 | --- | --- |
@@ -209,6 +236,9 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 | `say` | lines in order: `by` (a person in this shot, or `narrator`), `text`, and `audio` for your own recording |
 | `hold` | shortest length in seconds, for a shot without words |
 | `sound` | a sound effect file in the reel's folder |
+| `fx` | sounds asked for in words: `on`, `sound`, `seconds`, `volume` |
+| `board` | the presenter's board, see "The board" |
+| `traffic`, `dust` | `false` turns off passing cars, or the dust behind a car |
 | `add` | extra assets: `use`, `at` [sideways, towards the camera] or [sideways, up, towards the camera], `turn`, `size`, `props`. With `on` it pops up at that moment |
 | `all` | the same `do` for everyone in the shot: `{ "on": "home", "act": "dance" }` |
 | `spot`, `turn` | another place in the set [x, z], and degrees to turn the view |

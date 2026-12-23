@@ -22,9 +22,12 @@ description: Makes a finished vertical video (Reel, TikTok, Short) from a topic,
    - **Detail first.** What would a real person notice? Nobody baths in a suit. People in cars, beds and baths use `"in"`. Fix `WRONG PLACE` and `BARE PLACES`.
    - Tell it as one flowing story: named person in trouble, how it works, a quiet dark turn, the fix, the take, back to the person. Leave `pace` out. See "Tell it like a story" in REELS.md.
    - Stage it with drama: dusk and night, over a shoulder, inside cars and beds, blur and sudden close-ups. Never people standing in a bright, empty place.
+   - Fill the place: background people come by themselves (`crowd`), and add stalls, cars and goods. An empty scene is only for someone who is alone in the story.
    - Thin, colour-matched edges, never black outlines. Real people's faces are compared with photos before voicing.
    - Places are worn, dusty and windy, with something soft near the lens. Never showroom clean. See "Make it feel real" in REELS.md.
-   - Sound: soft music and the place under a clear voice, few effects, quiet swooshes. Swear words go `*like this*` and get a bleep.
+   - Cause and effect: cars on sand raise dust, slammed desks make things jump. Driving shots go on a real road (`dirt-road`, `city-street`).
+   - The take or lesson at the end is a `board` shot: presenter close, microphone in hand, three cards lighting up as they are said. Never a plain talking shot.
+   - Sound: soft music and the place under a clear voice, few effects, quiet swooshes. Ask for the story's own sounds in words with `fx`, one per shot at most, only for what people see. They come from the person's ElevenLabs key. Swear words go `*like this*` and get a bleep.
    - Each speaker sounds like who they are: `"from": "kenyan"` in their file.
    - Big words at the top only for a place, a year or a number.
    - Hands really hold things, and heavy things make the body lean.
