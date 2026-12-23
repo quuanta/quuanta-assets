@@ -57,7 +57,8 @@
    "at": [
     0,
     0
-   ]
+   ],
+   "touch": true
   },
   {
    "use": "gold-chest",
@@ -65,7 +66,8 @@
     -2.4,
     -3.6
    ],
-   "turn": 25
+   "turn": 25,
+   "touch": true
   },
   {
    "use": "gold-chest",
@@ -73,7 +75,8 @@
     2.4,
     -3.7
    ],
-   "turn": -25
+   "turn": -25,
+   "touch": true
   },
   {
    "use": "rug",
@@ -123,28 +126,6 @@
    }
   },
   {
-   "use": "pot-plant",
-   "at": [
-    -1.95,
-    -4.2
-   ],
-   "size": 1.1,
-   "props": {
-    "seed": 2
-   }
-  },
-  {
-   "use": "pot-plant",
-   "at": [
-    1.95,
-    -4.2
-   ],
-   "size": 1.1,
-   "props": {
-    "seed": 6
-   }
-  },
-  {
    "use": "money-changer-table",
    "at": [
     3.9,
@@ -154,6 +135,135 @@
    "props": {
     "full": 0.5
    }
+  },
+  {
+   "use": "pot-plant",
+   "at": [
+    -1.5,
+    -2.2
+   ],
+   "size": 0.9,
+   "props": {
+    "seed": 2
+   }
+  },
+  {
+   "use": "pot-plant",
+   "at": [
+    1.5,
+    -2.2
+   ],
+   "size": 0.9,
+   "props": {
+    "seed": 6
+   }
+  },
+  {
+   "use": "writing-table",
+   "at": [
+    -3.95,
+    0.2
+   ],
+   "turn": 90
+  },
+  {
+   "use": "gold-heap",
+   "at": [
+    -3.75,
+    -4.6
+   ],
+   "props": {
+    "wide": 0.36,
+    "tall": 0.26
+   },
+   "touch": true
+  },
+  {
+   "use": "gold-heap",
+   "at": [
+    3.75,
+    -4.6
+   ],
+   "props": {
+    "wide": 0.36,
+    "tall": 0.26,
+    "seed": 2
+   },
+   "touch": true
+  },
+  {
+   "use": "pot-plant",
+   "at": [
+    -4.35,
+    -2.7
+   ],
+   "size": 1.1,
+   "props": {
+    "seed": 7
+   }
+  },
+  {
+   "use": "pot-plant",
+   "at": [
+    4.35,
+    -2.7
+   ],
+   "size": 1.1,
+   "props": {
+    "seed": 8
+   }
+  },
+  {
+   "use": "rug",
+   "at": [
+    -2.7,
+    0.012,
+    2.6
+   ],
+   "turn": 90,
+   "props": {
+    "a": "#8E2430",
+    "b": "#E8D3A0",
+    "c": "#1F4A52"
+   }
+  },
+  {
+   "use": "rug",
+   "at": [
+    2.7,
+    0.012,
+    2.6
+   ],
+   "turn": 90,
+   "props": {
+    "a": "#1F4A52",
+    "b": "#E3B85A",
+    "c": "#8E2430"
+   }
+  },
+  {
+   "use": "gold-chest",
+   "at": [
+    -4.1,
+    -0.95
+   ],
+   "turn": 90
+  },
+  {
+   "use": "gold-chest",
+   "at": [
+    4.1,
+    -0.6
+   ],
+   "turn": -90
+  },
+  {
+   "use": "gold-chest",
+   "at": [
+    -3.0,
+    4.5
+   ],
+   "turn": 120
   }
  ],
  "history": [
