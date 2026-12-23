@@ -1,0 +1,37 @@
+{
+  "name": "sika-deer",
+  "title": "Sika deer that can bow",
+  "tags": [
+    "japan",
+    "animal",
+    "deer",
+    "park",
+    "nara"
+  ],
+  "marks": [
+    "white spots on a reddish back",
+    "slim neck, long narrow face, black nose",
+    "big oval ears",
+    "white rump, thin dark legs",
+    "the bow: neck down, head tucked"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Deer_at_nara_park_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sika_deer_in_Nara_09.jpg"
+  ],
+  "props": {
+    "pose": "stand",
+    "spots": true
+  },
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version, from photos"
+    }
+  ]
+}
