@@ -1,0 +1,32 @@
+{
+  "name": "classic-phone",
+  "title": "Classic keypad phone",
+  "tags": [
+    "phone",
+    "money",
+    "hand",
+    "table"
+  ],
+  "marks": [
+    "pale keypad on a dark rubber rim",
+    "wide shoulders at the screen",
+    "one big key under the screen",
+    "small square light-blue screen"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Nokia_1100_20140624.jpg",
+    "https://commons.wikimedia.org/wiki/File:M-Pesa_on_Nokia_1100_20120430.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

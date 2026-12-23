@@ -1,0 +1,30 @@
+{
+  "name": "plane-stairs",
+  "title": "Boarding stairs for a plane",
+  "tags": [
+    "travel",
+    "airport",
+    "transport"
+  ],
+  "marks": [
+    "steep steps with yellow edges",
+    "rails on both sides",
+    "flat landing with a rubber bumper",
+    "small wheels"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Air_Force_One_June_12_2006.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

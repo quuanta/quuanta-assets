@@ -3,12 +3,252 @@
   "narrator": "",
   "accent": "#FFD23E",
   "shots": [
-    {"set": "open-market", "size": "medium", "people": [{"who": "trader", "pose": "hips"}], "say": [{"by": "narrator", "text": "This woman will sell you one single orange."}], "add": [{"use": "produce-crate", "at": [-1.0, -0.5], "props": {"food": "orange"}}, {"use": "folding-table", "at": [0, 0.45], "size": 0.85}, {"use": "produce-crate", "at": [0.45, 0.62, 0.45], "size": 0.8, "props": {"food": "orange"}}], "text": "ONE ORANGE?"},
-    {"set": "open-market", "size": "medium", "people": [{"who": "student", "enter": "left", "turn": "right"}, {"who": "trader", "turn": "left"}], "say": [{"by": "student", "text": "I only have two dollars."}, {"by": "trader", "text": "Then today, you get one!"}]},
-    {"set": "supermarket", "size": "medium", "move": "right", "people": [{"who": "boss", "pose": "shrug", "mood": "angry"}], "say": [{"by": "narrator", "text": "The big shop only sells the whole bag."}, {"by": "boss", "text": "Ten dollars. Take it or leave it."}]},
-    {"set": "neighbourhood-street", "size": "wide", "people": [{"who": "student", "turn": "right", "mood": "worried"}, {"who": "worker", "turn": "left"}], "say": [{"by": "narrator", "text": "But people who get paid each day, can only buy for each day."}]},
-    {"set": "open-market", "size": "close", "text": "SMALLER IS BIGGER", "people": [{"who": "trader", "mood": "up"}], "say": [{"by": "narrator", "text": "So she sells small, and by evening, the whole bag is gone."}]},
-    {"set": "office", "size": "medium", "people": [{"who": "host", "enter": "right"}], "say": [{"by": "host", "text": "Your customer is not poor. Your pack is just too big."}]}
+    {
+      "set": "open-market",
+      "size": "medium",
+      "people": [
+        {
+          "who": "trader",
+          "pose": "hips",
+          "do": [
+            {
+              "on": "sell",
+              "pose": "talk",
+              "mood": "up",
+              "act": "nod"
+            },
+            {
+              "on": "one",
+              "pose": "point",
+              "mouth": "grin"
+            }
+          ]
+        }
+      ],
+      "say": [
+        {
+          "by": "narrator",
+          "text": "This woman will sell you one single orange."
+        }
+      ],
+      "add": [
+        {
+          "use": "produce-crate",
+          "at": [
+            -1.0,
+            -0.5
+          ],
+          "props": {
+            "food": "orange"
+          }
+        },
+        {
+          "use": "folding-table",
+          "at": [
+            0,
+            0.5
+          ],
+          "size": 0.62
+        },
+        {
+          "use": "produce-crate",
+          "at": [
+            0.4,
+            0.47,
+            0.55
+          ],
+          "size": 0.6,
+          "props": {
+            "food": "orange"
+          },
+          "on": "one"
+        }
+      ],
+      "text": "ONE ORANGE?"
+    },
+    {
+      "set": "open-market",
+      "size": "medium",
+      "people": [
+        {
+          "who": "student",
+          "enter": "left",
+          "turn": "right",
+          "do": [
+            {
+              "on": "only",
+              "act": "beg",
+              "mood": "worried"
+            },
+            {
+              "on": "today",
+              "act": "handshake",
+              "to": "trader",
+              "mood": "happy"
+            }
+          ]
+        },
+        {
+          "who": "trader",
+          "turn": "left",
+          "do": [
+            {
+              "on": "only",
+              "pose": "shrug"
+            }
+          ]
+        }
+      ],
+      "say": [
+        {
+          "by": "student",
+          "text": "I only have two dollars."
+        },
+        {
+          "by": "trader",
+          "text": "Then today, you get one!"
+        }
+      ]
+    },
+    {
+      "set": "supermarket",
+      "size": "medium",
+      "move": "right",
+      "people": [
+        {
+          "who": "boss",
+          "pose": "shrug",
+          "mood": "angry",
+          "do": [
+            {
+              "on": "only",
+              "act": "no",
+              "mood": "smug"
+            },
+            {
+              "on": "take",
+              "act": "rage"
+            }
+          ]
+        }
+      ],
+      "say": [
+        {
+          "by": "narrator",
+          "text": "The big shop only sells the whole bag."
+        },
+        {
+          "by": "boss",
+          "text": "Ten dollars. Take it or leave it."
+        }
+      ]
+    },
+    {
+      "set": "neighbourhood-street",
+      "size": "wide",
+      "people": [
+        {
+          "who": "student",
+          "turn": "right",
+          "mood": "worried",
+          "do": [
+            {
+              "on": "paid",
+              "pose": "shrug",
+              "mood": "sad"
+            },
+            {
+              "on": "buy",
+              "hold": "cash",
+              "mood": "up"
+            }
+          ]
+        },
+        {
+          "who": "worker",
+          "turn": "left",
+          "do": [
+            {
+              "on": "each",
+              "hold": "cash",
+              "mouth": "grin"
+            },
+            {
+              "on": "only",
+              "pose": "shrug",
+              "mouth": "sad"
+            }
+          ]
+        }
+      ],
+      "say": [
+        {
+          "by": "narrator",
+          "text": "But people who get paid each day, can only buy for each day."
+        }
+      ]
+    },
+    {
+      "set": "open-market",
+      "size": "close",
+      "text": "SMALLER IS BIGGER",
+      "people": [
+        {
+          "who": "trader",
+          "mood": "up",
+          "do": [
+            {
+              "on": "small",
+              "pose": "talk"
+            },
+            {
+              "on": "evening",
+              "pose": "hips"
+            },
+            {
+              "on": "gone",
+              "act": "celebrate",
+              "hold": "cash",
+              "mood": "happy"
+            }
+          ]
+        }
+      ],
+      "say": [
+        {
+          "by": "narrator",
+          "text": "So she sells small, and by evening, the whole bag is gone."
+        }
+      ]
+    },
+    {
+      "set": "office",
+      "size": "medium",
+      "people": [
+        {
+          "who": "host",
+          "enter": "right",
+          "do": [
+            {
+              "on": "customer",
+              "act": "no"
+            },
+            {
+              "on": "pack",
+              "pose": "point",
+              "mood": "proud"
+            }
+          ]
+        }
+      ],
+      "say": [
+        {
+          "by": "host",
+          "text": "Your customer is not poor. Your pack is just too big."
+        }
+      ]
+    }
   ],
-  "narratorSounds": "man"
+  "narratorSounds": "man",
+  "pace": 1.1
 }

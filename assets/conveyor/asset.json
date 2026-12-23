@@ -1,0 +1,31 @@
+{
+  "name": "conveyor",
+  "title": "Factory roller conveyor",
+  "tags": [
+    "factory",
+    "work",
+    "inside"
+  ],
+  "marks": [
+    "red side beams",
+    "rows of steel rollers",
+    "boxes on top",
+    "motor and emergency stop"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Carton_Conveyor.jpg",
+    "https://commons.wikimedia.org/wiki/File:Roller_conveyor_for_totes_and_cartons.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

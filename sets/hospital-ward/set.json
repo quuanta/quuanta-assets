@@ -1,0 +1,80 @@
+{
+  "name": "hospital-ward",
+  "title": "Hospital ward",
+  "tags": [
+    "hospital",
+    "health",
+    "inside",
+    "day"
+  ],
+  "inside": true,
+  "sky": [
+    "#E4EFF4",
+    "#F4F6F2"
+  ],
+  "sun": {
+    "from": [
+      0.4,
+      0.85,
+      0.95
+    ],
+    "color": "#FFF8EA",
+    "power": 1.7,
+    "soft": 2.2
+  },
+  "camera": {
+    "from": [
+      3.6,
+      1.75,
+      4.9
+    ],
+    "at": [
+      -0.6,
+      0.95,
+      -1.5
+    ],
+    "fov": 50
+  },
+  "ground": [
+    {
+      "kind": "plain",
+      "size": [
+        40,
+        40
+      ],
+      "color": "#CFD4D2"
+    }
+  ],
+  "items": [
+    {"use": "room", "at": [0, 0], "props": {"w": 9.6, "d": 7.4, "h": 2.9, "wall": "#EEF1EA", "floor": "tiles", "windows": 3, "door": true, "ceiling": true, "accent": "#A9CDC6"}},
+    {"use": "hospital-bed", "at": [-3.6, -2.5], "turn": -90, "props": {"back": 34, "blanket": "#8FC1CE"}},
+    {"use": "drip-stand", "at": [-2.74, -3.05], "props": {"liquid": "#DCEFF4"}},
+    {"use": "ward-curtain", "at": [-2.25, -2.45], "turn": 90, "props": {"w": 2.1, "h": 2.85, "open": 0}},
+    {"use": "school-chair", "at": [-4.42, -1.75], "turn": 60, "props": {"color": "#5A8A94"}},
+    {"use": "hospital-bed", "at": [-0.9, -2.5], "turn": -90, "props": {"back": 10, "blanket": "#9CC7A6"}},
+    {"use": "drip-stand", "at": [-0.040000000000000036, -3.05], "props": {"liquid": "#C83A34"}},
+    {"use": "ward-curtain", "at": [0.45000000000000007, -2.45], "turn": 90, "props": {"w": 2.1, "h": 2.85, "open": 0.7}},
+    {"use": "school-chair", "at": [-1.72, -1.75], "turn": 80, "props": {"color": "#5A8A94"}},
+    {"use": "hospital-bed", "at": [1.8, -2.5], "turn": -90, "props": {"back": 24, "blanket": "#8FC1CE"}},
+    {"use": "drip-stand", "at": [2.66, -3.05], "props": {"liquid": "#DCEFF4"}},
+    {"use": "ward-curtain", "at": [3.1500000000000004, -2.45], "turn": 90, "props": {"w": 2.1, "h": 2.85, "open": 0.3}},
+    {"use": "school-chair", "at": [0.9800000000000001, -1.75], "turn": 70, "props": {"color": "#5A8A94"}},
+    {"use": "hospital-bed", "at": [-2.6, 1.1], "turn": 8, "props": {"rails": true, "made": false, "back": 0}},
+    {"use": "desk", "at": [-4.1, 2.6], "turn": 90, "props": {"color": "#D9D2C2"}},
+    {"use": "computer", "at": [-4.1, 0.754, 2.6], "turn": 90, "props": {"on": true}, "touch": true},
+    {"use": "office-chair", "at": [-3.2, 2.7], "turn": -80, "props": {"color": "#3E6E72"}},
+    {"use": "filing-cabinet", "at": [4.4, -0.6], "turn": -90},
+    {"use": "filing-cabinet", "at": [4.4, 0], "turn": -90},
+    {"use": "pot-plant", "at": [4.3, 0.9]},
+    {"use": "drip-stand", "at": [0.6, 0.6], "turn": 30, "props": {"liquid": "#DCEFF4"}},
+    {"use": "litter-bin", "at": [4.3, -1.5]}
+  ],
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

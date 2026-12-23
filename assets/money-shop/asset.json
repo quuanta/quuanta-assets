@@ -1,0 +1,32 @@
+{
+  "name": "money-shop",
+  "title": "Mobile money shop, Kenya",
+  "tags": [
+    "shop",
+    "money",
+    "street",
+    "kenya"
+  ],
+  "marks": [
+    "bright green from ground to roof",
+    "name painted downwards in white",
+    "barred serving window",
+    "tin roof on wooden beams"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:M-Pesa_Kenyan_Kiosk.JPG",
+    "https://commons.wikimedia.org/wiki/File:M-PESA_mobile_money_and_Equity_agent,_Nairobi,_Kenya.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

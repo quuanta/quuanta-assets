@@ -1,0 +1,28 @@
+{
+  "name": "school-chair",
+  "title": "Plastic school chair",
+  "tags": [
+    "school",
+    "inside",
+    "furniture"
+  ],
+  "marks": [
+    "one bent plastic shell",
+    "thin shiny legs that spread"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Elementary_classroom_in_Alaska.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

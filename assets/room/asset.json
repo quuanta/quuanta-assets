@@ -12,9 +12,11 @@
     "ceiling light panels"
   ],
   "references": [],
-  "props": {},
+  "props": {
+    "night": false
+  },
   "onGround": true,
-  "version": 1,
+  "version": 2,
   "score": null,
   "history": [
     {
@@ -22,6 +24,12 @@
       "by": "quuanta",
       "date": "2026-12-23",
       "change": "first version"
+    },
+    {
+      "version": 2,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "night windows"
     }
   ],
   "carries": true

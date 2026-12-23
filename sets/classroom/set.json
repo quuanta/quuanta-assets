@@ -1,0 +1,93 @@
+{
+  "name": "classroom",
+  "title": "School classroom",
+  "tags": [
+    "school",
+    "inside",
+    "day"
+  ],
+  "inside": true,
+  "sky": [
+    "#DCEBF4",
+    "#F6F2E6"
+  ],
+  "sun": {
+    "from": [
+      0.55,
+      0.8,
+      0.9
+    ],
+    "color": "#FFF2D8",
+    "power": 2.0,
+    "soft": 2.0
+  },
+  "camera": {
+    "from": [
+      2.7,
+      1.85,
+      5.0
+    ],
+    "at": [
+      -0.6,
+      0.95,
+      -1.4
+    ],
+    "fov": 50
+  },
+  "ground": [
+    {
+      "kind": "plain",
+      "size": [
+        40,
+        40
+      ],
+      "color": "#CFC8BA"
+    }
+  ],
+  "items": [
+    {"use": "room", "at": [0, 0], "props": {"w": 8.4, "d": 7.8, "h": 3, "wall": "#F4E6B8", "floor": "tiles", "windows": 2, "door": true, "ceiling": true, "accent": "#CFE0D2"}},
+    {"use": "whiteboard", "at": [-1.0, -3.05], "props": {"lines": ["MATHS", "12 x 8 = 96", "144 / 12 = ?", "Homework p. 41"]}},
+    {"use": "desk", "at": [-3.1, -2.5], "turn": 20, "props": {"color": "#B98652"}},
+    {"use": "office-chair", "at": [-3.4, -3.25], "turn": 10, "props": {"color": "#2E3A44"}, "touch": true},
+    {"use": "school-desk", "at": [-2.6, -0.9], "turn": 182, "props": {"seed": 0, "tray": ""}},
+    {"use": "school-chair", "at": [-2.9, -0.22], "turn": 171, "props": {"color": "#2A4E8E"}, "touch": true},
+    {"use": "school-chair", "at": [-2.3, -0.34], "turn": 171, "props": {"color": "#2A4E8E"}, "touch": true},
+    {"use": "school-desk", "at": [-0.5, -0.9], "turn": 177, "props": {"seed": 1, "tray": "#C8302A"}},
+    {"use": "school-chair", "at": [-0.8, -0.34], "turn": 178, "props": {"color": "#2A4E8E"}, "touch": true},
+    {"use": "school-chair", "at": [-0.2, -0.34], "turn": 178, "props": {"color": "#C8452E"}, "touch": true},
+    {"use": "school-desk", "at": [1.6, -0.9], "turn": 180, "props": {"seed": 2, "tray": ""}},
+    {"use": "school-chair", "at": [1.3, -0.34], "turn": 185, "props": {"color": "#C8452E"}, "touch": true},
+    {"use": "school-chair", "at": [1.9, -0.22], "turn": 185, "props": {"color": "#2A4E8E"}, "touch": true},
+    {"use": "school-desk", "at": [-2.6, 0.65], "turn": 178, "props": {"seed": 3, "tray": "#C8302A"}},
+    {"use": "school-chair", "at": [-2.9, 1.33], "turn": 173, "props": {"color": "#2A4E8E"}, "touch": true},
+    {"use": "school-chair", "at": [-2.3, 1.21], "turn": 173, "props": {"color": "#2A4E8E"}, "touch": true},
+    {"use": "school-desk", "at": [-0.5, 0.65], "turn": 183, "props": {"seed": 0, "tray": ""}},
+    {"use": "school-chair", "at": [-0.8, 1.21], "turn": 180, "props": {"color": "#2A4E8E"}, "touch": true},
+    {"use": "school-chair", "at": [-0.2, 1.21], "turn": 180, "props": {"color": "#C8452E"}, "touch": true},
+    {"use": "school-desk", "at": [1.6, 0.65], "turn": 181, "props": {"seed": 1, "tray": "#2E6A9A"}},
+    {"use": "school-chair", "at": [1.3, 1.21], "turn": 187, "props": {"color": "#C8452E"}, "touch": true},
+    {"use": "school-chair", "at": [1.9, 1.33], "turn": 187, "props": {"color": "#2A4E8E"}, "touch": true},
+    {"use": "school-desk", "at": [-2.6, 2.2], "turn": 180, "props": {"seed": 2, "tray": ""}},
+    {"use": "school-chair", "at": [-2.9, 2.88], "turn": 175, "props": {"color": "#2A4E8E"}, "touch": true},
+    {"use": "school-chair", "at": [-2.3, 2.76], "turn": 175, "props": {"color": "#2A4E8E"}, "touch": true},
+    {"use": "school-desk", "at": [-0.5, 2.2], "turn": 178, "props": {"seed": 3, "tray": ""}},
+    {"use": "school-chair", "at": [-0.8, 2.76], "turn": 182, "props": {"color": "#2A4E8E"}, "touch": true},
+    {"use": "school-chair", "at": [-0.2, 2.76], "turn": 182, "props": {"color": "#C8452E"}, "touch": true},
+    {"use": "school-desk", "at": [1.6, 2.2], "turn": 182, "props": {"seed": 0, "tray": "#C8302A"}},
+    {"use": "school-chair", "at": [1.3, 2.76], "turn": 189, "props": {"color": "#C8452E"}, "touch": true},
+    {"use": "school-chair", "at": [1.9, 2.88], "turn": 189, "props": {"color": "#2A4E8E"}, "touch": true},
+    {"use": "bookshelf", "at": [-3.95, 0.2], "turn": 90},
+    {"use": "bookshelf", "at": [-3.95, 1.5], "turn": 90, "props": {"seed": 3}},
+    {"use": "pot-plant", "at": [3.7, -3.2]},
+    {"use": "filing-cabinet", "at": [3.8, -0.6], "turn": -90},
+    {"use": "litter-bin", "at": [3.8, 0.3]}
+  ],
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

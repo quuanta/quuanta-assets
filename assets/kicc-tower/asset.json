@@ -1,0 +1,32 @@
+{
+  "name": "kicc-tower",
+  "title": "KICC tower, Nairobi",
+  "tags": [
+    "building",
+    "city",
+    "landmark",
+    "kenya"
+  ],
+  "marks": [
+    "round tower of stacked clay-coloured rings",
+    "crown wider than the tower",
+    "cone-shaped hall beside it",
+    "long low podium"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:CITY_HALL_WAY,_NAIROBI.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kenyatta_International_Convention_Centre_-_BugWarp_(10).jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

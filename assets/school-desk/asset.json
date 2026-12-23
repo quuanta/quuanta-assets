@@ -1,0 +1,29 @@
+{
+  "name": "school-desk",
+  "title": "School table for two",
+  "tags": [
+    "school",
+    "inside",
+    "furniture"
+  ],
+  "marks": [
+    "pale wood top with a dark edge",
+    "two-part steel legs",
+    "open exercise books and pencils"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Elementary_classroom_in_Alaska.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "name": "factory",
+  "title": "Factory floor with conveyors and a crane",
+  "tags": [
+    "factory",
+    "work",
+    "inside",
+    "day"
+  ],
+  "inside": true,
+  "sky": [
+    "#DDE6EA",
+    "#F0EFE8"
+  ],
+  "sun": {
+    "from": [
+      0.4,
+      0.85,
+      0.8
+    ],
+    "color": "#FFF6E4",
+    "power": 2.2,
+    "soft": 1.9
+  },
+  "camera": {
+    "from": [
+      6.8,
+      2.3,
+      8.6
+    ],
+    "at": [
+      -1.5,
+      2.0,
+      -2.5
+    ],
+    "fov": 52
+  },
+  "ground": [
+    {
+      "kind": "plain",
+      "size": [
+        80,
+        80
+      ],
+      "color": "#B9B9B2"
+    }
+  ],
+  "items": [
+    {"use": "room", "at": [0, 0], "props": {"w": 24, "d": 18, "h": 7.5, "wall": "#D8DEDC", "floor": "cement", "windows": 5, "door": true, "accent": "#C2CED2"}},
+    {"use": "overhead-crane", "at": [0, -2.5], "props": {"w": 20, "h": 5.6, "long": 9, "at": -0.25, "hook": 2.7}, "touch": true},
+    {"use": "conveyor", "at": [-1.5, -0.4], "props": {"long": 9, "name": "QUUANTA"}},
+    {"use": "conveyor", "at": [-2.5, -3.6], "turn": 180, "props": {"long": 8, "color": "#E0A02E", "load": "trays"}},
+    {"use": "conveyor", "at": [5.8, -3.4], "turn": 90, "props": {"long": 5, "color": "#2E6A9A"}},
+    {"use": "desk", "at": [4.6, 1.9], "turn": -20, "props": {"color": "#8E979C"}},
+    {"use": "computer", "at": [4.6, 0.754, 1.9], "turn": -20, "props": {"on": true}, "touch": true},
+    {"use": "office-chair", "at": [4.9, 2.9], "turn": 160, "props": {"color": "#2E3A44"}, "touch": true},
+    {"use": "shipping-container", "at": [-4.4, -7.2], "props": {"color": "#2E6A8A", "text": "EXPORT"}},
+    {"use": "oil-drum", "at": [8.6, -0.2]},
+    {"use": "oil-drum", "at": [9.2, -0.7], "turn": 50},
+    {"use": "oil-drum", "at": [8.5, -1.1], "turn": 90},
+    {"use": "filing-cabinet", "at": [3.2, -8.5]},
+    {"use": "filing-cabinet", "at": [3.8, -8.5]},
+    {"use": "folding-table", "at": [-5.4, 2.7], "turn": 6},
+    {"use": "produce-crate", "at": [-7.6, 2.4], "turn": 12, "props": {"food": "empty"}},
+    {"use": "produce-crate", "at": [-7.7, 1.6], "turn": -6, "props": {"food": "empty"}},
+    {"use": "brick-stack", "at": [7.6, -7], "turn": 10},
+    {"use": "brick-stack", "at": [9.6, -7], "turn": -4, "props": {"color": "#C9B08A", "loose": 0}},
+    {"use": "basket-cart", "at": [2.6, 1.7], "turn": 70},
+    {"use": "water-tank", "at": [-10.2, -4.5], "props": {"stand": false, "color": "#C9CED1"}},
+    {"use": "litter-bin", "at": [6.6, 2.4]}
+  ],
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

@@ -38,7 +38,7 @@ const lint = (n, m) => {
   const last = m.history?.at(-1); if (last?.version !== m.version || !last.by || !last.change) bad.push(`add a line to "history" for version ${m.version}: who made it and what changed`);
   if (m.review && m.review.by === m.history?.find((h) => h.version === m.review.version)?.by) bad.push('a version may not be marked by the person who made it');
   const odd = fs.readdirSync(d).filter((f) => !['asset.json', 'model.tsx', 'model.glb', 'preview.jpg', 'sheet.jpg'].includes(f)); if (odd.length) bad.push('unexpected files: ' + odd.join(', '));
-  if (fs.existsSync(code)) { const t = fs.readFileSync(code, 'utf8'); for (const [, f] of t.matchAll(/from\s+['"]([^'"]+)['"]/g)) if (!/^(react|three|three\/examples\/jsm\/[\w./-]+|\.\.\/\.\.\/kit\/(core|shapes|surfaces|plants|goods|photos))$/.test(f)) bad.push(`may not import "${f}"`);
+  if (fs.existsSync(code)) { const t = fs.readFileSync(code, 'utf8'); for (const [, f] of t.matchAll(/from\s+['"]([^'"]+)['"]/g)) if (!/^(react|three|three\/examples\/jsm\/[\w./-]+|\.\.\/\.\.\/kit\/(core|shapes|loft|surfaces|plants|goods|photos))$/.test(f)) bad.push(`may not import "${f}"`);
     for (const w of ['Math.random', 'Date.now', 'eval(', 'Function(', 'fetch(', 'XMLHttpRequest', 'WebSocket', 'localStorage', 'document.', 'window.', 'window[', 'globalThis', 'import(', 'process.', 'require(', 'navigator', 'innerHTML', 'constructor']) if (t.includes(w)) bad.push(`may not use "${w}"`);
     if (t.length > 120000) bad.push('model.tsx is over 120 KB'); }
   return bad;

@@ -1,0 +1,104 @@
+{
+  "name": "airport",
+  "title": "Airport apron with a plane boarding",
+  "tags": [
+    "travel",
+    "airport",
+    "plane",
+    "transport",
+    "outside",
+    "day"
+  ],
+  "sky": [
+    "#5A9FD8",
+    "#EAF1EE"
+  ],
+  "sun": {
+    "from": [
+      0.55,
+      0.9,
+      0.7
+    ],
+    "color": "#FFF0D2",
+    "power": 3.3
+  },
+  "haze": {
+    "color": "#DDE8EA",
+    "near": 60,
+    "far": 330
+  },
+  "camera": {
+    "from": [
+      -23,
+      2.3,
+      17.5
+    ],
+    "at": [
+      -9,
+      4.1,
+      -1
+    ],
+    "fov": 50
+  },
+  "ground": [
+    {
+      "kind": "grass",
+      "size": [
+        500,
+        400
+      ],
+      "y": -0.05,
+      "color": "#B4AE74"
+    },
+    {
+      "kind": "concrete",
+      "size": [
+        200,
+        70
+      ],
+      "color": "#BDBAB2"
+    },
+    {
+      "kind": "tar",
+      "at": [
+        0,
+        -62
+      ],
+      "size": [
+        400,
+        24
+      ],
+      "y": 0.01
+    }
+  ],
+  "items": [
+    {"use": "airliner", "at": [0, 0], "turn": 180, "props": {"open": true}},
+    {"use": "plane-stairs", "at": [-13.55, 5.2], "turn": 90, "touch": true},
+    {"use": "airliner", "at": [34, -46], "turn": 168, "props": {"color": "#C8401E", "name": "KUDU AIR"}},
+    {"use": "airliner", "at": [-58, -50], "turn": 196, "props": {"color": "#2E8A6A", "name": "ATLAS"}},
+    {"use": "minibus", "at": [-3.5, 10.5], "turn": 186, "props": {"color": "#F2C21E", "rack": false}, "touch": true},
+    {"use": "delivery-truck", "at": [7, 9.6], "turn": 172, "touch": true},
+    {"use": "supply-truck", "at": [15, -12], "turn": 20, "touch": true},
+    {"use": "shipping-container", "at": [26, 8], "turn": 8, "props": {"color": "#8E979C", "text": "CARGO"}},
+    {"use": "shipping-container", "at": [26.5, 12], "turn": 2, "props": {"color": "#2E6A8A", "text": "CARGO"}},
+    {"use": "street-lamp", "at": [-34, -22]},
+    {"use": "street-lamp", "at": [-10, -24]},
+    {"use": "street-lamp", "at": [14, -24]},
+    {"use": "street-lamp", "at": [38, -24]},
+    {"use": "office-block", "at": [-30, -92], "size": 0.42},
+    {"use": "office-block", "at": [6, -96], "size": 0.42},
+    {"use": "office-block", "at": [44, -94], "size": 0.42},
+    {"use": "oil-drum", "at": [10.2, 12.4], "touch": true},
+    {"use": "oil-drum", "at": [10.9, 12.9], "turn": 40, "touch": true},
+    {"use": "acacia-tree", "scatter": {"n": 16, "area": [-120, -90, 120, -76], "size": [0.9, 1.5]}},
+    {"use": "grass-tuft", "scatter": {"n": 60, "area": [-90, -48, 90, -37], "size": [0.8, 1.6]}}
+  ],
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

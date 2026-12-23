@@ -1,13 +1,13 @@
 // Minibus taxi
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { V3, tm, col } from '../../kit/core';
+import { V3, ct, tm, col } from '../../kit/core';
 import { RBox, Post, Bend, Turned, Shape } from '../../kit/shapes';
 
 const K = 'minibus_';
 const side = (h: number) => { const s = new THREE.Shape(); s.moveTo(-2.32, 0.42); s.lineTo(2.18, 0.42); s.quadraticCurveTo(2.36, 0.44, 2.36, 0.62); s.lineTo(2.33, 0.86); s.quadraticCurveTo(2.29, 1.0, 2.12, 1.06); s.lineTo(1.86, 1.16); s.quadraticCurveTo(1.55, 1.62, 1.33, h - 0.1); s.quadraticCurveTo(1.24, h, 1.05, h); s.lineTo(-2.15, h); s.quadraticCurveTo(-2.32, h - 0.02, -2.34, h - 0.2); s.lineTo(-2.4, 1.05); s.lineTo(-2.4, 0.52); s.quadraticCurveTo(-2.4, 0.42, -2.32, 0.42); return s; };
 const glassSide = [[1.72, 1.17], [1.24, 1.82], [-2.2, 1.82], [-2.26, 1.17]];
-const Model: React.FC<{ p?: V3; color?: string; stripe?: string; rack?: boolean }> = ({ p = [0, 0, 0], color = '#F4F2EC', stripe = '#E8A81E', rack = true }) => {
+const Model: React.FC<{ p?: V3; color?: string; stripe?: string; rack?: boolean; sign?: string }> = ({ p = [0, 0, 0], color = '#F4F2EC', stripe = '#E8A81E', rack = true, sign }) => {
   const body = tm(K + color, null, { color, rough: 0.3, metal: 0.05, env: 1.5 }), glass = col('#16232A', 0.08, 0.35, 2.4), black = col('#1B1D1F', 0.7), chrome = col('#D4D8DC', 0.25, 0.8, 2), seam = col('#6E6A62', 0.8);
   const shell = useMemo(() => { const g = new THREE.ExtrudeGeometry(side(1.98), { depth: 1.52, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.07, bevelSegments: 5, curveSegments: 14 }); return g.translate(0, 0, -0.76); }, []);
   const pane = (pts: number[][]) => { const s = new THREE.Shape(); pts.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); return new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.005, bevelSize: 0.03, bevelSegments: 2 }); };
@@ -23,6 +23,7 @@ const Model: React.FC<{ p?: V3; color?: string; stripe?: string; rack?: boolean 
     <group position={[1.635, 1.49, 0]} rotation-z={0.578}><RBox p={[0, 0, 0]} a={[0.05, 0.74, 1.46]} m={glass} r={0.02} />{[0.2, -0.45].map((z) => <RBox key={z} p={[0.035, -0.22, z]} a={[0.014, 0.018, 0.56]} m={black} r={0.005} rot={[0.35, 0, 0]} />)}</group>
     <RBox p={[-2.41, 1.5, 0]} a={[0.04, 0.6, 1.34]} m={glass} r={0.018} /><RBox p={[-2.46, 0.5, 0]} a={[0.16, 0.2, 1.72]} m={black} r={0.05} /><RBox p={[2.4, 0.5, 0]} a={[0.18, 0.22, 1.74]} m={black} r={0.06} />
     <RBox p={[2.395, 0.79, 0]} a={[0.04, 0.15, 0.82]} m={black} r={0.015} />{[0.75, 0.79, 0.83].map((y) => <RBox key={y} p={[2.42, y, 0]} a={[0.014, 0.012, 0.8]} m={chrome} r={0.004} />)}<RBox p={[2.5, 0.5, 0]} a={[0.012, 0.11, 0.5]} m={col('#F2D24A', 0.5)} r={0.005} /><RBox p={[-2.45, 0.76, 0]} a={[0.012, 0.11, 0.5]} m={col('#F2D24A', 0.5)} r={0.005} />
+    {sign && [1, -1].map((s) => <mesh key={s} position={[0.35, 0.7, s * 0.885]} rotation-y={s > 0 ? 0 : Math.PI} material={tm(K + 'sign' + sign, ct(K + 'sign' + sign, 1024, 160, (g) => { g.fillStyle = '#FFE14A'; g.fillRect(0, 0, 1024, 160); g.fillStyle = '#17181A'; g.textAlign = 'center'; g.textBaseline = 'middle'; let z = 130; do { z -= 4; g.font = `900 ${z}px "Helvetica Neue", Arial, sans-serif`; } while (g.measureText(sign).width > 960); g.fillText(sign, 512, 86); }), { rough: 0.6 })}><planeGeometry args={[2.1, 0.33]} /></mesh>)}
     {rack && <group>{[-0.62, 0.62].map((z) => <Bend key={z} at={[[-1.9, 2.17, z], [-0.5, 2.17, z], [0.9, 2.17, z]]} r={0.018} m={black} />)}{[-1.9, -1.2, -0.5, 0.2, 0.9].map((x) => <group key={x}><Bend at={[[x, 2.17, -0.62], [x, 2.17, 0], [x, 2.17, 0.62]]} r={0.015} m={black} />{[-0.62, 0.62].map((z) => <Post key={z} p={[x, 1.98, z]} h={0.19} top={0.013} m={black} />)}</group>)}</group>}
   </group>;
 };

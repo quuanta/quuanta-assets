@@ -1,0 +1,30 @@
+{
+  "name": "scaffold",
+  "title": "Scaffold",
+  "tags": [
+    "building",
+    "work",
+    "outside"
+  ],
+  "marks": [
+    "steel tubes with clamps",
+    "plank floors",
+    "diagonal braces",
+    "green toe boards"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Andamio_de_tres_cuerpos_de_Aneur.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

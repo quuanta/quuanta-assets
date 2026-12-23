@@ -1,0 +1,29 @@
+{
+  "name": "overhead-crane",
+  "title": "Factory bridge crane",
+  "tags": [
+    "factory",
+    "work",
+    "inside"
+  ],
+  "marks": [
+    "red double beam across the hall",
+    "hook on steel ropes",
+    "hanging button box"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:A321_final_assembly_(9351765668).jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

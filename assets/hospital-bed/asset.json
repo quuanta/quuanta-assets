@@ -1,0 +1,31 @@
+{
+  "name": "hospital-bed",
+  "title": "Hospital bed",
+  "tags": [
+    "hospital",
+    "health",
+    "inside"
+  ],
+  "marks": [
+    "white head and foot boards",
+    "folding side rails with black tops",
+    "raised back",
+    "four castors"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:A_Modern_Hospital_Bed_in_Pok_Oi_Hospital.jpg",
+    "https://commons.wikimedia.org/wiki/File:Inauguración_del_Hospital_Regional_de_Apatzingán._(20503993770).jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

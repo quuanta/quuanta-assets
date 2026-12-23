@@ -1,0 +1,28 @@
+{
+  "name": "drip-stand",
+  "title": "Drip stand",
+  "tags": [
+    "hospital",
+    "health",
+    "inside"
+  ],
+  "marks": [
+    "thin steel pole on a wheeled star foot",
+    "clear bag on a hook",
+    "pump with a lit screen",
+    "tube hanging down"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

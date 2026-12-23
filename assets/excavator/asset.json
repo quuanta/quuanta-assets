@@ -1,0 +1,31 @@
+{
+  "name": "excavator",
+  "title": "Excavator on tracks",
+  "tags": [
+    "building",
+    "mine",
+    "vehicle",
+    "work"
+  ],
+  "marks": [
+    "bent boom, stick and toothed bucket",
+    "glass cab beside the boom",
+    "shiny rams",
+    "steel tracks"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Excavator_Postiguet_Beach_2.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

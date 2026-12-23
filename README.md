@@ -6,7 +6,7 @@ Each time someone uses an asset, their assistant tries to make it a little bette
 
 **[See every scene and asset](ASSETS.md)**
 
-**New here?** [Make your own characters](ONBOARDING.md) first, then stand them in one of the ten ready scenes.
+**New here?** [Make your own characters](ONBOARDING.md) first, then stand them in one of the 17 ready scenes.
 
 ## Make a reel
 
