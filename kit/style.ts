@@ -8,13 +8,13 @@ const steps = () => { if (!ramp) { ramp = new THREE.DataTexture(new Uint8Array([
 const made = new Map<string, THREE.Material>();
 
 /** Call once after the object is built. 'soft' leaves it alone, 'outline' adds a drawn line, 'flat' adds the line and flat paper-like paint. line is in metres. */
-export const restyle = (root: THREE.Object3D, { look, line = 0.006, lineColor = '#1A1210' }: Look) => {
+export const restyle = (root: THREE.Object3D, { look, line = 0.006, lineColor }: Look) => {
   if (look === 'soft') return root; const all: THREE.Mesh[] = []; root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && !m.userData.hull) all.push(m); });
   for (const m of all) {
     const old = m.material as THREE.MeshStandardMaterial; if (Array.isArray(old) || old.blending === THREE.AdditiveBlending) continue;
     if (look === 'flat' && old.isMeshStandardMaterial) { let n = made.get(old.uuid); if (!n) { n = new THREE.MeshToonMaterial({ color: old.color, map: old.map, gradientMap: steps(), transparent: old.transparent, opacity: old.opacity, alphaTest: old.alphaTest, alphaMap: old.alphaMap, side: old.side, emissive: old.emissive, emissiveMap: old.emissiveMap, emissiveIntensity: old.emissiveIntensity }); made.set(old.uuid, n); } m.material = n; }
     if (old.transparent || old.alphaTest || m.userData.noLine) continue;
-    const w = m.userData.line ?? 1, key = `hull${line * w}${lineColor}`; let h = made.get(key); if (!h) made.set(key, (h = hull(lineColor, line * w)));
+    const w = m.userData.line ?? 1, ink = lineColor ?? '#' + (old.color ? old.color.clone().multiplyScalar(0.42) : new THREE.Color('#4A3A34')).getHexString(), key = `hull${line * w}${ink}`; let h = made.get(key); if (!h) made.set(key, (h = hull(ink, line * w)));
     const i = m as THREE.InstancedMesh, o: THREE.Mesh = i.isInstancedMesh ? new THREE.InstancedMesh(m.geometry, h, i.count) : new THREE.Mesh(m.geometry, h); if (i.isInstancedMesh) (o as THREE.InstancedMesh).instanceMatrix = i.instanceMatrix; o.userData.hull = true; o.frustumCulled = m.frustumCulled; m.add(o);
   }
   return root;

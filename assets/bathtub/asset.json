@@ -1,0 +1,28 @@
+{
+  "name": "bathtub",
+  "title": "Bath full of foam",
+  "tags": [
+    "home",
+    "inside",
+    "seat"
+  ],
+  "marks": [
+    "rolled rim",
+    "small brass feet",
+    "tap on the side",
+    "foam over the rim"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

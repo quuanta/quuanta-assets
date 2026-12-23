@@ -45,7 +45,7 @@ When someone asks for a reel, they get a finished mp4 that `reel make` made here
 2. `node tools/assets.mjs reel new <name>` makes `my-reels/<name>/reel.json` with a working example, and `.env`. Ask the person to put their key in `.env` themselves. Never ask for a key in chat, and never open, print or commit that file.
 3. Write the script (below). Read it to the person before you spend their voice credits.
 4. **Make it belong to this story** (next section): its people and their clothes, its places, its actions, its things.
-5. `node tools/assets.mjs reel look <name>` draws one picture of each shot in a few seconds, free. Open `look.jpg`. Fix anything hidden, cut off or in the wrong place, and every line under `TOO STILL`, `PLAIN CLOTHES` and `NOT MADE FOR THIS STORY`. `reel strip <name> 3` shows twelve moments of shot 3, to judge how it moves.
+5. `node tools/assets.mjs reel look <name>` draws one picture of each shot in a few seconds, free. Open `look.jpg`. Fix anything hidden, cut off or in the wrong place, and every line under `TOO STILL`, `CHECK THESE`, `PLAIN CLOTHES` and `NOT MADE FOR THIS STORY`. `reel strip <name> 3` shows twelve moments of shot 3, to judge how it moves.
 6. `node tools/assets.mjs reel voices` lists voices. Choose one that suits each person.
 7. `node tools/assets.mjs reel make <name>` makes `my-reels/<name>/<name>.mp4`, and `cover.jpg`. Look at two pictures for every second of it before you show it: if neighbours look the same, add action and make it again. Shots you did not change are not drawn again.
 8. `node tools/assets.mjs reel give` lists what this reel adds to the library. Send it in (see "Give back").
@@ -104,7 +104,67 @@ A move is a row of held poses, each with `for` (seconds), and any of `x`, `y` (m
 
 **Faces.** Set a `mood` whenever something changes for a person. Nobody smiles in a fight, a robbery or a loss unless the script says so. Fighters and people in pain clench their teeth by themselves, and a target looks shocked before a slow attack lands. After an attack the attacker turns angry, the victim hurt, and people who see it shocked, unless you write another mood.
 
+**Check every face and every hand.** `reel look` prints `FACES AND HANDS`: for each sentence, who shows which face and holds what. Read it beside the pictures, and look at the person who listens as well as the one who talks. A friendly seller telling a tourist about her food is `happy`, never `sly`. A traveller telling their story holds a phone, a map or a bag, and a plate of food only when there is food. Fix every line under `CHECK THESE`, then look at one large picture of each person before you make the video.
+
 **Hands.** Things are held, not stuck on. Small loose things lie in a cupped hand, tools and bottles are gripped with the fingers round them, big things need both hands and the body leans back. An act brings its own tool (`weld` a torch, `hoeing` a hoe, `shoot` a pistol) unless `hold` says otherwise. 128 things are ready. A new one needs a `grip` that fits.
+
+## Make it feel real
+
+**Detail is the most important thing.** For every shot ask what a real person would notice. People don't bath in a suit, sleep in a hat, or have a bath in the living room. A bus driver sits behind the wheel. `reel look` prints `WRONG PLACE` and `BARE PLACES`; your own eyes find the rest.
+
+**Sit, lie, ride.** `"in": "car"` puts everyone in the shot in it, in their seats: `car`, `taxi`, `bed`, `bath`, `sofa` or `bench`. The road moves, the body bounces, legs go under the blanket, and clothes come off for the bath. `{ "as": "car", "speed": 9 }` sets how fast, 0 is parked. Acts made for it: `driving`, `swerve`, `honk`, `ridealong`, `lookback`, `tuckedin`, `awake`, `wakeup`, `lieback`, `leanon`, `snuggle`, `makeout`. Couples are grown-ups and stay dressed or covered.
+
+**Not clean.** Places are lived in: dust low on the walls, stains, cracks, tyre marks, stones, leaves and litter come by themselves. `"wear": 0` is brand new, `1` is normal, `2` is left alone for years. It suits the story: a new clinic is cleaner than a back street.
+
+**Wind and air.** Outside, trees, grass and washing move, and leaves and dust blow past. `"wind": 0` is still, `2` is a storm coming. `"air": false` takes away the specks in the light.
+
+**Depth.** Something soft hangs in front of the lens in most shots. Choose it with `"near": [{ "use": "bush", "side": "left" }]`, look over somebody's shoulder with `"near": [{ "who": "otieno", "side": "right" }]`, or turn it off with `"near": []`. `"focus": [{ "on": "watching", "to": "people" }]` pulls the sharpness between `people`, `back` and `near`. `"snap": [{ "on": "gone" }]` jumps in. `"sway": 2` is a nervous hand-held camera.
+
+**Drama.** Tell it with light, not only words: most of a story happens at dusk or at night, with day for the hopeful parts. Every shot already gets a pool of light, a beam through the dust and a dark edge; `"drama": 0` turns it off and `1.3` is a thriller. Mix the shots: over a shoulder, faces inside a car or bed, one thing blurred while another is sharp, then a sudden close-up on the hard word. Two people standing in the middle of a bright, empty place is the weakest shot there is.
+
+**Full places.** The more people and things in a scene, the better it looks. Public places fill themselves with passers-by who walk, talk, carry things and check their phones: a market gets 14, a street 11, a shop or office 5, a home none, and fewer at night. Everyone is dressed differently and most take after the people of your story. Set `"crowd": 20` for a festival or `0` for somebody alone. For a big number, let your own characters pour in one after another.
+
+**Soft lines.** Edges are thin and take a darker shade of the paper's own colour. No black line round people or things. Set `lineColor` in `look.json` only if you want one colour for all.
+
+**Nothing stands still.** People you give nothing to do shift their weight, look around and change how they stand. Whoever speaks bobs with the words. Cars pass on every road behind the story (`"traffic": false` stops them), and the camera always drifts. That is the floor, not the acting: you still act out every sentence, with something new at least every 2 seconds.
+
+**Cause and effect.** A car on sand throws up dust in the colour of that ground, by itself. `"dust": true`, a colour or `false` changes it. Think like this for everything: a puddle splashes, a runner kicks up sand, a slammed desk makes the pens jump. Put driving shots on a real road: `dirt-road` for the country, `city-street` for town. A place with `"drive": { "spot": [x, z], "turn": 0 }` in its file keeps cars on its road.
+
+**Sound.** The voice leads and stays clear.
+- With an ElevenLabs key every effect and every place is a real recording-like sound made from words, kept in `my-sounds/` so each is paid for once. Without one, built-in sounds are used. `"realSounds": false` in `reel.json` turns this off.
+- Ask for the sounds of your story in words, on the word they belong to: `"fx": [{ "on": "parcels", "sound": "Brown paper parcel handed over, paper crinkles", "seconds": 1.3, "volume": 0.3 }]`. Say what it is, how near, and how it ends. One per shot at most, and only for something people see.
+- Soft music runs under every reel: `"music": "curious"` (or `warm`, `tense`, `sad`, your own file, or `"none"`). It dips when someone speaks.
+- Every place is heard: wind, street, room, night, sea. It is chosen from the set; `"place": "sea"` changes it.
+- Effects are few and quiet, each for something you see. No taps on every word, no loud swooshes. Sharp "s" sounds are softened for you.
+
+**Big words at the top** only for what the voice and picture can't say: a place, a year, one number. Two in a reel is plenty.
+
+**Words on the picture stay small.** Captions are one short line with a thin soft edge, so the picture is the star.
+
+## The board: a take, a lesson, three tips
+
+End on the presenter in front of a board. They fill the lower part of the picture with a microphone, and three cards light up as they are said:
+
+```json
+{ "set": "city-street", "light": "dusk", "size": "close",
+  "board": { "title": "Our take", "small": "For builders", "logo": "logo.png",
+    "rows": [
+      { "on": "Watch", "ask": "They use it wrong?", "line": "Watch them.", "icon": "eye" },
+      { "on": "ask", "ask": "Then what?", "line": "Go and ask why.", "icon": "people" },
+      { "on": "drop", "ask": "A surprise?", "line": "Sell them that.", "icon": "coin" } ] },
+  "people": [{ "who": "host", "at": [0, 0], "hold": "mic", "do": [{ "on": "wrong", "mood": "worried" }, { "on": "Watch", "mood": "calm" }] }],
+  "say": [{ "by": "host", "text": "So here's our take. If people use it wrong, don't correct them. Watch them. Then go and ask why. And if the answer surprises you, drop your plan, and sell them that." }] }
+```
+
+`on` is the spoken word that lights the card. `ask` is a small question, `line` the answer in four words or fewer. Icons: `paper`, `two`, `gem`, `coin`, `eye`, `people`, `door`, `bank`, `clock`, `shield`, `phone`, `tools`. `logo` is a picture in the reel's folder; `brand` writes a name instead; `color` changes the header. Keep the presenter's face changing with the words.
+
+## Tell it like a story
+
+One thought runs into the next, like a friend who can't wait to tell you. All lines of one voice are recorded in a single take and brought to about 205 words a minute, so leave `pace` out unless you want something else. Pauses belong in two places only: the turn, and just before the last line.
+
+Build it in this order: **a named person in trouble** (first sentence) → where and when → how the thing works, step by step → a quiet, dark turn: what it was really about → how it was solved → a number → "So here's our take", in three short pieces → a last line that returns to the person from the start. Around 200 to 300 words. Change the picture every two to four seconds.
+
+**Faces must match.** Before drawing a real person, put a few photos next to each other and note the outline of the hair, the hairline, ears, glasses, beard, and the space between the eyes. Draw, compare, correct. For a big round afro use hair style `cloud`.
 
 ## Give back
 
@@ -113,8 +173,8 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 ## Write a script people finish
 
 - **One surprising true thing**, told through people. Check the facts, and keep the source.
-- **The first line is the surprise.** No greeting, no "did you know".
-- **20 to 45 seconds**, 6 to 12 shots, one idea per shot. A new picture every 2 to 4 seconds.
+- **The first sentence starts with a name, and something already went wrong or strange.** "Selma's phone says she has a thousand dollars. Most of it isn't there." "Johanna buried her beer in a riverbed." Fourteen words at most. Not "your", not a year, not "did you know". Nobody real in the story? Make somebody up and say so in the caption. The picture shows it happening from the first frame. `reel look` prints `WEAK START` when it misses.
+- **As long as the story needs.** There is no set length and no limit in the tool: a joke can be 15 seconds, a whole journey 2 or 3 minutes. The example is short only because it is an example. Tell every step the story needs, cut every line that adds nothing, then stop. One idea per shot, a new picture every 2 to 4 seconds.
 - **What happened, why it matters, what to do with it.**
 - **Short spoken sentences.** Read them out loud.
 - **Nobody stands still.** Something happens at least every 2 seconds: someone walks in or runs off, changes pose or face on the exact word, or a thing pops up. Give everyone in the picture something to do, not only the one speaking. `reel look` lists the moments where nothing happens; fix all of them before you make voices.
@@ -122,7 +182,9 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 - **Show it.** If the words say orange, there is an orange in the picture.
 - **People only move their mouths for their own words.** The narrator is never in the picture.
 - With ElevenLabs you can direct the voice: `[whispering] They never told us.` The words in brackets are not spoken or shown.
-- **One kind of English, all the way through.** Voice accent, spelling and captions match the viewers: `"english": "south african"` (or `british`, `american`, `nigerian`...) picks voices with that accent, and you spell to match: colour, centre, neighbour, kilometres. A foreign accent or mixed spelling is hard work for people with dyslexia.
+- **One kind of English, all the way through.** Voice accent, spelling and captions match the viewers: `"english": "british"` (or `american`, `nigerian`, `indian`...) picks voices with that accent, and you spell to match: colour, centre, neighbour, kilometres. A foreign accent or mixed spelling is hard work for people with dyslexia.
+- **People sound like who they are.** A Kenyan shopkeeper, a German boss and an Indian engineer don't share one voice. Put `"from": "kenyan"` in a person's file and they get a voice from there. The narrator and each speaker sound different.
+- **Swearing is allowed where a real person would.** Write it `*like this*`: a tone covers it and the caption shows `#@%!`.
 - **Easy to read.** Short common words, a few at a time, in big plain letters. No italics.
 - End on the line people will repeat, not on "follow for more".
 
@@ -149,11 +211,13 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 | For the whole reel | |
 | --- | --- |
 | `narrator` | a voice name or id. Without it, one is chosen from `narratorSounds`: `man` or `woman` |
-| `english` | the accent of the voices: `south african`, `british`, `american`, `nigerian`... Used with ElevenLabs for everyone without a `voice` of their own |
+| `english` | the accent of the voices: `british`, `american`, `nigerian`... Used with ElevenLabs for everyone without a `voice` of their own |
 | `accent` | colour of the word being spoken |
 | `captions` | `false` turns them off |
-| `pace` | speed of the voices: 1 is as recorded, 1.1 suits most reels |
-| `music`, `musicVolume` | a sound file in the reel's folder; volume 0.12 unless you say otherwise |
+| `pace` | speed of the voices. Leave it out: the voice is brought to about 205 words a minute. `"take": false` records line by line instead |
+| `music`, `musicVolume` | `curious`, `warm`, `tense`, `sad`, a sound file in the reel's folder, or `none`; volume 0.12 unless you say otherwise |
+| `places`, `placeVolume` | `false` turns the sound of the places off; 1 is normal |
+| `wear`, `wind`, `air`, `sway`, `drama`, `crowd` | see "Make it feel real". Also for one shot |
 
 | For a shot | |
 | --- | --- |
@@ -165,10 +229,16 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 | `cards` | up to 4 short points that drop in at the top, one per spoken line, or `{ "text": "ASK", "on": "ask" }` |
 | `blur` | how soft the background is: 1 is normal, 0 is off, 2 is very soft. Works for the whole reel too |
 | `cut` | how this shot starts: `whip` (the camera swings in, with motion blur) or `hard`. Without it, the camera swings whenever the place changes |
-| `text` | a few big words at the top |
+| `text` | big words at the top. Only for a place, a year or a number |
+| `in` | `car`, `taxi`, `bed`, `bath`, `sofa`, `bench`: everyone in the shot sits or lies in it |
+| `near`, `focus`, `snap` | things close to the lens, what is sharp, sudden zooms |
+| `place` | the sound of the place: `wind`, `street`, `room`, `night`, `sea`, `none` |
 | `say` | lines in order: `by` (a person in this shot, or `narrator`), `text`, and `audio` for your own recording |
 | `hold` | shortest length in seconds, for a shot without words |
 | `sound` | a sound effect file in the reel's folder |
+| `fx` | sounds asked for in words: `on`, `sound`, `seconds`, `volume` |
+| `board` | the presenter's board, see "The board" |
+| `traffic`, `dust` | `false` turns off passing cars, or the dust behind a car |
 | `add` | extra assets: `use`, `at` [sideways, towards the camera] or [sideways, up, towards the camera], `turn`, `size`, `props`. With `on` it pops up at that moment |
 | `all` | the same `do` for everyone in the shot: `{ "on": "home", "act": "dance" }` |
 | `spot`, `turn` | another place in the set [x, z], and degrees to turn the view |
@@ -181,7 +251,7 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 | `pose` | arms only: `stand`, `talk`, `point`, `shrug`, `hips` and more (`reel acts`) |
 | `hold` | a thing in the hand: `phone`, `cash`, `parcel`, `hammer`, `cup`, `stones` and more (`reel acts`) |
 | `turn` | `front`, `left` or `right` |
-| `mood` | the whole face: `calm`, `happy`, `proud`, `shocked`, `worried`, `scared`, `sad`, `hurt`, `angry`, `smug`, `disgusted`, `tired` |
+| `mood` | the whole face: `calm`, `happy`, `proud`, `shocked`, `worried`, `scared`, `sad`, `hurt`, `angry`, `smug`, `sly` (a villain's smile), `disgusted`, `tired` |
 | `do` | what they do and when: `[{ "on": "robbed", "pose": "shrug", "mouth": "sad" }]`. Can change `pose`, `mood`, `mouth`, `turn`, `look` and `hold`, and stays until the next one. `act` moves the whole body, `to` is who it is done to, `far` how many metres. `"act": "none"` stops it. `answer` is what the other person does, `miss` makes it miss, `throws` sends off what is held, `times` and `every` repeat it |
 | `enter`, `leave` | walks in from, or off to, the `left` or `right`. `enterOn` and `leaveOn` say when |
 | `mouth` | `smile`, `sad`, `grin`, `shout`, `rest`, `o`, `grit` (clenched teeth) when not speaking |
