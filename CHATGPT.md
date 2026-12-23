@@ -20,4 +20,4 @@ If you cannot open one of these links, ask me to paste its text.
 
 ## Make a reel
 
-Use Codex on your computer and follow [REELS.md](REELS.md). An ordinary ChatGPT chat can write the script (`reel.json`), but it can't make the video.
+Any chat that can run commands (Codex, or a chat with its own computer) can make the video: follow [REELS.md](REELS.md). It needs no local web server and no graphics chip. A chat that can't run commands can only write the script (`reel.json`). It must say so, and must not make a different video with its own generator.

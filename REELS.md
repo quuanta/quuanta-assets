@@ -23,6 +23,22 @@ Get https://github.com/quuanta/quuanta-assets, read REELS.md and make me a reel 
 
 The service charges your account for what it speaks. A line is only made again when its words or voice change.
 
+## The video is the answer
+
+When someone asks for a reel, they get a finished mp4 that `reel make` made here. Nothing else counts.
+
+- **No substitutes.** Never use your own video or image generator, a slideshow or a stock clip instead, and never call something this library's work when it isn't.
+- **No homework.** A zip, a script or "run this on your computer" is not a reel. Run it yourself, look at the pictures, then hand over the video file.
+- **Blocked? Work through this list first.** Nothing here needs a local web server or a graphics chip.
+  1. No Chrome: `npx playwright install chromium`, or set `CHROME` to any Chrome, Chromium or Edge you find.
+  2. No ffmpeg: `npm install --no-save ffmpeg-static`.
+  3. No graphics chip: it switches to `--light` by itself. The look stays the same and it is many times faster.
+  4. Stopped by a time limit: run `reel make` again. Finished pictures are kept, so it carries on.
+  5. No voice key: the computer's own voice speaks. On Linux, install `espeak-ng`.
+- **Still stuck?** Say which command failed and paste its exact error, in two sentences. Don't dress it up as a success.
+- **Do the whole topic.** "A tourist shares their trip" means one real country and the whole trip: arriving, the road, the food, the people, the thing that went wrong. Five stock scenes with new captions is not that.
+- **Don't boast.** Show the video and say what is in it.
+
 ## For the assistant
 
 1. First time: `npm ci`, then set up the characters with [ONBOARDING.md](ONBOARDING.md). If the person is in a hurry, `node tools/assets.mjs start` gives a ready cast.
@@ -106,6 +122,8 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 - **Show it.** If the words say orange, there is an orange in the picture.
 - **People only move their mouths for their own words.** The narrator is never in the picture.
 - With ElevenLabs you can direct the voice: `[whispering] They never told us.` The words in brackets are not spoken or shown.
+- **One kind of English, all the way through.** Voice accent, spelling and captions match the viewers: `"english": "south african"` (or `british`, `american`, `nigerian`...) picks voices with that accent, and you spell to match: colour, centre, neighbour, kilometres. A foreign accent or mixed spelling is hard work for people with dyslexia.
+- **Easy to read.** Short common words, a few at a time, in big plain letters. No italics.
 - End on the line people will repeat, not on "follow for more".
 
 ## reel.json
@@ -131,6 +149,7 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 | For the whole reel | |
 | --- | --- |
 | `narrator` | a voice name or id. Without it, one is chosen from `narratorSounds`: `man` or `woman` |
+| `english` | the accent of the voices: `south african`, `british`, `american`, `nigerian`... Used with ElevenLabs for everyone without a `voice` of their own |
 | `accent` | colour of the word being spoken |
 | `captions` | `false` turns them off |
 | `pace` | speed of the voices: 1 is as recorded, 1.1 suits most reels |

@@ -1,0 +1,22 @@
+# Makes the example reel on a plain Linux machine: no graphics chip, no voice key, no local web server. If this passes, a chat's sandbox can do it too.
+name: reel
+on:
+  push: { branches: [main], paths: [tools/**, stage/**, kit/**, package-lock.json] }
+  workflow_dispatch: {}
+permissions: { contents: read }
+concurrency: { group: reel, cancel-in-progress: true }
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund && npm install --no-save ffmpeg-static
+      - run: node tools/assets.mjs start && node tools/assets.mjs reel new hello
+      - run: time node tools/assets.mjs reel look hello
+      - run: time node tools/assets.mjs reel make hello
+      - uses: actions/upload-artifact@v4
+        with: { name: reel, path: "my-reels/hello/hello.mp4" }

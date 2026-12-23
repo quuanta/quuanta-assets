@@ -2,9 +2,9 @@
 // The library's one tool. "node tools/assets.mjs help" lists the commands.
 import fs from 'node:fs';
 import path from 'node:path';
-import http from 'node:http';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { fillPage, findBrowser, modelUrl, noChip, openBrowser } from './window.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..'), A = path.join(ROOT, 'assets'), [cmd = 'help', ...args] = process.argv.slice(2);
 const names = args.filter((a) => !a.startsWith('--')), flag = (f) => args.find((a) => a.startsWith('--' + f + '='))?.slice(f.length + 3);
 const stop = (m) => { console.error('STOP: ' + m); process.exit(1); };
@@ -43,22 +43,18 @@ const lint = (n, m) => {
     if (t.length > 120000) bad.push('model.tsx is over 120 KB'); }
   return bad;
 };
-const browser = () => { const f = process.env.CHROME || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find((f) => fs.existsSync(f)); return f || stop('Google Chrome was not found. Install it, or set CHROME to its path.'); };
+const browser = () => findBrowser() ?? stop('no Chrome or Chromium was found. Install one (npx playwright install chromium works too), or set CHROME to its path.');
 const bundle = async (code, page) => { const { build } = await import('esbuild'); return (await build({ entryPoints: [path.join(ROOT, page)], bundle: true, write: false, format: 'iife', jsx: 'automatic', target: 'es2022', define: { 'process.env.NODE_ENV': '"production"' }, minify: true, logLevel: 'error', plugins: [{ name: 'models', setup: (b) => { b.onResolve({ filter: /^virtual:models$/ }, () => ({ path: 'models', namespace: 'm' })); b.onLoad({ filter: /.*/, namespace: 'm' }, () => ({ resolveDir: ROOT, contents: code.map((n, i) => `import M${i} from './assets/${n}/model.tsx';`).join('\n') + `\nexport const MODELS = {${code.map((n, i) => `'${n}': M${i}`).join(',')}};` })); } }] })).outputFiles[0].text; };
 const drawAll = async (list, onOne, glb) => {
-  const { default: pup } = await import('puppeteer-core'), code = [...new Set(list.flatMap((x) => (x.set ? x.set.items.map((i) => i.use) : x.src?.kind === 'code' ? [x.n] : [])))], carries = all().filter((n) => read(n).carries), foot = Object.fromEntries(all().map((n) => [n, read(n).footprint]).filter((x) => x[1])), defaults = Object.fromEntries(all().map((n) => [n, read(n).props ?? {}]));
+  const code = [...new Set(list.flatMap((x) => (x.set ? x.set.items.map((i) => i.use) : x.src?.kind === 'code' ? [x.n] : [])))], carries = all().filter((n) => read(n).carries), foot = Object.fromEntries(all().map((n) => [n, read(n).footprint]).filter((x) => x[1])), defaults = Object.fromEntries(all().map((n) => [n, read(n).props ?? {}]));
   const js = await bundle(code, 'stage/page.tsx');
-  const files = new Map(list.filter((x) => x.src?.path).map((x) => [`/file/${x.n}.glb`, x.src.path]));
-  const srv = http.createServer((q, r) => { const u = new URL(q.url, 'http://x').pathname, ph = u.match(/^\/kit\/photos\/([\w-]+\.jpg)$/); if (u === '/') r.end('<!doctype html><meta charset="utf-8"><body><script src="/page.js"></script>'); else if (u === '/page.js') { r.setHeader('content-type', 'text/javascript'); r.end(js); } else { const f = ph ? path.join(ROOT, 'kit/photos', ph[1]) : files.get(u); if (f && fs.existsSync(f)) fs.createReadStream(f).pipe(r); else { r.statusCode = 404; r.end(); } } });
-  await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
-  const chrome = browser();
-  const at = `http://127.0.0.1:${srv.address().port}/`, br = await pup.launch({ executablePath: chrome, headless: true, protocolTimeout: 240000, args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', ...(process.env.CI ? ['--no-sandbox', '--use-angle=swiftshader'] : [])] });
-  const todo = [...list], CI = !!process.env.CI, late = list[0]?.set ? (CI ? 400000 : 90000) : CI ? 150000 : 45000;
-  const draw = async (x) => { const pg = await br.newPage(), errs = []; let t; try { pg.on('pageerror', (e) => errs.push(e.message)); await pg.setRequestInterception(true); pg.on('request', (q) => (/^(data|blob):/.test(q.url()) || q.url().startsWith(at) ? q.continue() : q.abort()));
+  const br = await openBrowser(browser());
+  const todo = [...list], CI = noChip(), late = list[0]?.set ? (CI ? 400000 : 90000) : CI ? 150000 : 45000;
+  const draw = async (x) => { const pg = await br.newPage(), errs = []; let t; try { pg.on('pageerror', (e) => errs.push(e.message)); await pg.setRequestInterception(true); pg.on('request', (q) => (/^(data|blob):/.test(q.url()) || q.url() === 'about:blank' ? q.continue() : q.abort()));
     const slow = new Promise((_, no) => { pg.on('pageerror', no); t = setTimeout(() => no(Object.assign(new Error(`took over ${late / 1000} seconds to draw`), { late: true })), late); });
-    return await Promise.race([slow, (async () => { await pg.goto(at); if (x.set) return pg.evaluate((s, c, f, p, g, k) => window.shootSet(s, c, f, p, g, k), x.set, carries, foot, defaults, !!glb, x.cast); return pg.evaluate((n, p, f, g, s) => window.shoot(n, p, f, g, s), x.n, x.m.props ?? {}, x.src.path ? `/file/${x.n}.glb` : undefined, !!glb, x.saved); })()]);
+    return await Promise.race([slow, (async () => { await fillPage(pg, js, { root: ROOT }); if (x.set) return pg.evaluate((s, c, f, p, g, k) => window.shootSet(s, c, f, p, g, k), x.set, carries, foot, defaults, !!glb, x.cast); return pg.evaluate((n, p, f, g, s) => window.shoot(n, p, f, g, s), x.n, x.m.props ?? {}, x.src.path ? modelUrl(x.src.path) : undefined, !!glb, x.saved); })()]);
   } catch (e) { throw Object.assign(new Error((errs[0] ?? e.message).split('\n')[0]), { late: e.late }); } finally { clearTimeout(t); await Promise.race([pg.close().catch(() => {}), new Promise((r) => setTimeout(r, 3000))]); } };
-  try { await Promise.all((CI ? [0, 1] : [0, 1, 2]).map(async () => { while (todo.length) { const x = todo.shift(); let r = null, err; try { r = await draw(x).catch((e) => (e.late ? draw(x) : Promise.reject(e))); } catch (e) { err = e.message; } await onOne(x, r, err); } })); } finally { await br.close(); srv.close(); }
+  try { await Promise.all((CI ? [0, 1] : [0, 1, 2]).map(async () => { while (todo.length) { const x = todo.shift(); let r = null, err; try { r = await draw(x).catch((e) => (e.late ? draw(x) : Promise.reject(e))); } catch (e) { err = e.message; } await onOne(x, r, err); } })); } finally { await br.close(); }
 };
 const run = async ({ save, out, glb } = {}) => {
   const list = [], bad = new Map(), info = new Map(); for (const n of pick()) { let m; try { m = read(n); } catch (e) { bad.set(n, ['asset.json cannot be read: ' + e.message]); continue; } const b = lint(n, m); if (!b.length) try { const shot = path.join(A, n, 'preview.jpg'), saved = !save && fs.existsSync(shot) ? fs.readFileSync(shot, 'base64') : undefined; if (!save && !glb && !saved) b.push(`has no picture yet. Run: preview ${n}`); list.push({ n, m, saved, src: await source(n, m) }); } catch (e) { b.push(e.message); } if (b.length) bad.set(n, b); }
@@ -113,7 +109,7 @@ site                      make every .glb file and the catalog in dist/site`),
   person: () => { const n = names[0]; if (!SAFE.test(n ?? '') || n === 'look') stop('name: small letters, numbers and dashes'); const { people } = myCast(); if (people.some((p) => p.name === n)) stop(n + ' is already in your cast'); const { name, ...p } = STARTERS[people.length % STARTERS.length]; put(n + '.json', { ...p, role: 'who they are' }); console.log(`made ${path.join(MINE, n + '.json')}. Edit it, then: cast ${n}`); },
   cast: async () => { const { look, people } = myCast(), list = names.length ? people.filter((p) => names.includes(p.name)) : people; if (!list.length) stop('nobody by that name. You have: ' + people.map((p) => p.name).join(', ')); const scene = flag('in');
     if (scene) { if (!sets().includes(scene)) stop('--in is one of: ' + sets().join(', ')); let bad; await drawAll([{ n: scene, set: readSet(scene), src: {}, m: {}, cast: { people: list, style: look, drawn: ['outline', 'flat'].includes(flag('drawn')) ? flag('drawn') : undefined } }], async (_, r, err) => { if (r) fs.writeFileSync(path.join(MINE, `in-${scene}${flag('drawn') ? '-' + flag('drawn') : ''}.jpg`), Buffer.from(r.preview, 'base64')); bad = err; }); if (bad) stop('does not draw: ' + bad); return console.log(`drew ${path.join(MINE, `in-${scene}.jpg`)}`); }
-    const { drawPerson, MOUTHS } = await import('../kit/paper.ts'), { default: pup } = await import('puppeteer-core'), br = await pup.launch({ executablePath: browser(), headless: true, args: process.env.CI ? ['--no-sandbox'] : [] });
+    const { drawPerson, MOUTHS } = await import('../kit/paper.ts'), br = await openBrowser(browser());
     // every drawing is its own picture, so ids inside one can never clash with another
     const im = (c, a, st = '') => `<img style="${st}" src="data:image/svg+xml;base64,${Buffer.from(drawPerson(c, a, look)).toString('base64')}">`, page = (b) => `<!doctype html><style>*{margin:0}body{background:#F3E6CF;width:1600px;height:900px;overflow:hidden;position:relative}.r{display:flex;justify-content:center;align-items:flex-end}</style>${b}`;
     try { const pg = await br.newPage(); await pg.setViewport({ width: 1600, height: 900 }); const snap = async (f, b) => { await pg.setContent(page(b), { waitUntil: 'load' }); await pg.screenshot({ path: path.join(MINE, f), type: 'jpeg', quality: 90 }); };
