@@ -1,0 +1,32 @@
+{
+  "name": "open-wallet",
+  "title": "Open leather wallet with money and cards",
+  "tags": [
+    "money",
+    "wallet",
+    "small thing"
+  ],
+  "marks": [
+    "two leather halves lying open, stitched edge",
+    "bank cards peeping out in a row",
+    "notes standing out of the long pocket",
+    "a few coins beside it"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Wallet"
+  ],
+  "props": {
+    "coins": 7
+  },
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}
