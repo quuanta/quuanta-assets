@@ -141,6 +141,8 @@ A move is a row of held poses, each with `for` (seconds), and any of `x`, `y` (m
 
 **Nothing stands still.** People you give nothing to do shift their weight, look around and change how they stand. Whoever speaks bobs with the words. Cars pass on every road behind the story (`"traffic": false` stops them), and the camera always drifts. That is the floor, not the acting: you still act out every sentence, with something new at least every 2 seconds.
 
+**Show what is said.** Every noun in a sentence is on screen, doing what the sentence says. "Loaded with gold" means the gold is on the camel. Go through the script line by line with `reel look` and name the picture of each word before you make voices.
+
 **Animals and carts walk.** Give a thing in a place `"walk": 1.1` (metres a second, the way it faces) and it moves through the scene, swaying as it goes. With a `row` you get a caravan. Never leave a herd or a caravan standing like statues.
 
 **Cause and effect.** A car on sand throws up dust in the colour of that ground, by itself. `"dust": true`, a colour or `false` changes it. Think like this for everything: a puddle splashes, a runner kicks up sand, a slammed desk makes the pens jump. Put driving shots on a real road: `dirt-road` for the country, `city-street` for town. A place with `"drive": { "spot": [x, z], "turn": 0 }` in its file keeps cars on its road.

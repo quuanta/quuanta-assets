@@ -17,6 +17,7 @@ description: Makes a finished vertical video (Reel, TikTok, Short) from a topic,
    - Faces change with what happens. Nobody smiles in a fight or a loss unless the script says so. Look at both sides of every attack with `reel strip`: clenched teeth, the target reacting before the hit, blades meeting between people and never through a body, sparks on the shield or blade.
    - Nothing fits? Invent it: a reel brings its own `moves` and `things` (REELS.md, "Invent your own"). Never swap the story for an act that is on the list.
    - Check every sentence against `FACES AND HANDS` from `reel look`: the right face for these words, on the listener too, and the right thing in the hand. Fix everything under `CHECK THESE`.
+   - Picture the exact words. Take the nouns and the verb of each sentence and point at them in the picture: "his camels are loaded with gold" shows gold on the camels, not a chest next to a man; "on every stall" shows it on a stall; "the sultan" is a person of his own, not his messenger. If the thing does not exist yet, change an asset or draw one. A nearby object that only fits the topic is a mistake.
    - The story decides the length. There is no limit and no target: don't stop at 40 seconds because the example does.
    - **The first sentence starts with a name and grabs**, in fourteen words or fewer: "Johanna buried her beer in a riverbed." Fix `WEAK START`.
    - **Detail first.** What would a real person notice? Nobody baths in a suit. People in cars, beds and baths use `"in"`. Fix `WRONG PLACE` and `BARE PLACES`.
