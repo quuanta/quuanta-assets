@@ -7,7 +7,8 @@
   "history",
   "caravan",
   "sand",
-  "outside"
+  "outside",
+  "long ago"
  ],
  "sky": [
   "#5B8FC8",
@@ -127,7 +128,8 @@
       "color": "#B8864E"
      }
     ]
-   }
+   },
+   "walk": 1.15
   },
   {
    "use": "camel",
@@ -169,7 +171,8 @@
       "color": "#A87848"
      }
     ]
-   }
+   },
+   "walk": 1
   },
   {
    "use": "camel",
@@ -211,7 +214,8 @@
       "color": "#D9B27C"
      }
     ]
-   }
+   },
+   "walk": 0.9
   },
   {
    "use": "grass-tuft",

@@ -7,7 +7,8 @@
   "history",
   "egypt",
   "desert",
-  "street"
+  "street",
+  "long ago"
  ],
  "sky": [
   "#5C96CC",
@@ -154,15 +155,16 @@
   {
    "use": "camel",
    "at": [
-    -3.6,
-    -13.5
+    -6,
+    -14.5
    ],
-   "turn": -60,
+   "turn": 6,
    "props": {
     "rug": "#9E2F2B",
     "stripe": "#E8C05A",
     "color": "#C99B62"
-   }
+   },
+   "walk": 0.9
   },
   {
    "use": "camel",
@@ -193,15 +195,16 @@
   {
    "use": "camel",
    "at": [
-    4.4,
-    -17.4
+    6,
+    -18.6
    ],
-   "turn": -100,
+   "turn": 184,
    "props": {
     "rug": "#3E6A46",
     "stripe": "#EAD9A0",
     "color": "#A87848"
-   }
+   },
+   "walk": 0.8
   },
   {
    "use": "rug",
