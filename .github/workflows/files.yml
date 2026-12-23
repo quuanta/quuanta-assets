@@ -4,10 +4,9 @@ on: { push: { branches: [main] }, workflow_dispatch: {} }
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: files, cancel-in-progress: true }
 jobs:
-  publish:
+  make:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    environment: { name: github-pages, url: "${{ steps.go.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,5 +15,12 @@ jobs:
       - run: node tools/assets.mjs site
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist/site }
+  # its own job, so GitHub has time to register the package, and a failed publish can be run again without drawing everything
+  publish:
+    needs: make
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: { name: github-pages, url: "${{ steps.go.outputs.page_url }}" }
+    steps:
       - id: go
         uses: actions/deploy-pages@v4
