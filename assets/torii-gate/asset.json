@@ -1,0 +1,37 @@
+{
+  "name": "torii-gate",
+  "title": "Vermilion shrine gate, one or a whole path of them",
+  "tags": [
+    "japan",
+    "shrine",
+    "gate",
+    "travel",
+    "kyoto"
+  ],
+  "marks": [
+    "vermilion posts with a black foot",
+    "a black cap on the top beam, its ends turned up",
+    "a second beam that passes through the posts",
+    "black writing down the posts"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Fushimi-Inari-Shrine-Senbon-Torii-2016-Luka-Peternel.jpg",
+    "https://en.wikipedia.org/wiki/Fushimi_Inari-taisha"
+  ],
+  "props": {
+    "n": 1,
+    "step": 0.62
+  },
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version, from photos"
+    }
+  ],
+  "footprint": 0.3
+}
