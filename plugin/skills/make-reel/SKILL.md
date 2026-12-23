@@ -27,6 +27,8 @@ description: Makes a finished vertical video (Reel, TikTok, Short) from a topic,
    - Each place sounds like itself (`ambience`), always there, always under the voice. Effects and footsteps stay soft.
    - Look for a free CC0 model of an animal or machine before drawing one.
    - Fill the place: background people come by themselves (`crowd`), and add stalls, cars and goods. An empty scene is only for someone who is alone in the story.
+   - Match the time: in a story from long ago everything on screen belongs to that year. Use a place tagged `long ago` or `"old": true` so the crowd wears robes and turbans, and look for modern slips: phones, binoculars, medals, suitcases, a sack with a $ on it. Draw the missing thing yourself under `"things"`.
+   - Animals and carts walk: give them `"walk"` in the place. Never leave a caravan or a herd standing like statues.
    - Thin, colour-matched edges, never black outlines. Real people's faces are compared with photos before voicing.
    - Places are worn, dusty and windy, with something soft near the lens. Never showroom clean. See "Make it feel real" in REELS.md.
    - Cause and effect: cars on sand raise dust, slammed desks make things jump. Driving shots go on a real road (`dirt-road`, `city-street`).

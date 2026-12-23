@@ -1,0 +1,34 @@
+{
+  "name": "bab-al-futuh",
+  "title": "Bab al-Futuh, Cairo city gate",
+  "tags": [
+    "building",
+    "history",
+    "cairo",
+    "egypt",
+    "gate",
+    "landmark"
+  ],
+  "marks": [
+    "two big round towers",
+    "tall blind arch on each tower",
+    "battlements all along the top",
+    "arched door with striped stones",
+    "row of small arched windows over the door"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Bab_al-Futuh"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

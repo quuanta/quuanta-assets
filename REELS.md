@@ -122,7 +122,7 @@ A move is a row of held poses, each with `for` (seconds), and any of `x`, `y` (m
 
 **Drama.** Tell it with light, not only words: most of a story happens at dusk or at night, with day for the hopeful parts. Every shot already gets a pool of light, a beam through the dust and a dark edge; `"drama": 0` turns it off and `1.3` is a thriller. Mix the shots: over a shoulder, faces inside a car or bed, one thing blurred while another is sharp, then a sudden close-up on the hard word. Two people standing in the middle of a bright, empty place is the weakest shot there is.
 
-**Full places.** The more people and things in a scene, the better it looks. Public places fill themselves with passers-by who walk, talk, carry things and check their phones: a market gets 14, a street 11, a shop or office 5, a home none, and fewer at night. Everyone is dressed differently and most take after the people of your story. Set `"crowd": 20` for a festival or `0` for somebody alone. For a big number, let your own characters pour in one after another.
+**Full places.** The more people and things in a scene, the better it looks. Public places fill themselves with passers-by who walk, talk, carry things and check their phones: a market gets 14, a street 11, a shop or office 5, a home none, and fewer at night. Everyone is dressed differently and most take after the people of your story. Set `"crowd": 20` for a festival or `0` for somebody alone. In places tagged `long ago` (`old-cairo`, `desert-caravan`), or with `"old": true`, they wear robes, turbans and headscarves and nobody has a phone. For a big number, let your own characters pour in one after another.
 
 **Soft lines.** Edges are thin and take a darker shade of the paper's own colour. No black line round people or things. Set `lineColor` in `look.json` only if you want one colour for all.
 
@@ -138,6 +138,8 @@ A move is a row of held poses, each with `for` (seconds), and any of `x`, `y` (m
 **Look for a free model before you draw.** Animals, cars and machines are hard to draw well. First search opengameart.org, poly.pizza and polyhaven.com for one marked CC0, look at its picture next to a photo of the real thing, and name its maker in the asset. `sika-deer` is made that way: a real skeleton, so it bows, grazes, nibbles and gallops by its `pose`. Anything can move by itself: give its group `userData={{ step: (seconds) => … }}`.
 
 **Nothing stands still.** People you give nothing to do shift their weight, look around and change how they stand. Whoever speaks bobs with the words. Cars pass on every road behind the story (`"traffic": false` stops them), and the camera always drifts. That is the floor, not the acting: you still act out every sentence, with something new at least every 2 seconds.
+
+**Animals and carts walk.** Give a thing in a place `"walk": 1.1` (metres a second, the way it faces) and it moves through the scene, swaying as it goes. With a `row` you get a caravan. Never leave a herd or a caravan standing like statues.
 
 **Cause and effect.** A car on sand throws up dust in the colour of that ground, by itself. `"dust": true`, a colour or `false` changes it. Think like this for everything: a puddle splashes, a runner kicks up sand, a slammed desk makes the pens jump. Put driving shots on a real road: `dirt-road` for the country, `city-street` for town. A place with `"drive": { "spot": [x, z], "turn": 0 }` in its file keeps cars on its road.
 
@@ -254,6 +256,7 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 | `ambience` | how this place sounds, in words: `"Busy night food stall: sizzling, clinking bowls, people laughing"`. Works in a set file too. Every shot has a place sound: a film without one feels dead |
 | `fx` | sounds asked for in words: `on`, `sound`, `seconds`, `volume` |
 | `board` | the presenter's board, see "The board" |
+| `old` | `true` dresses the passers-by for a story from long ago |
 | `traffic`, `dust` | `false` turns off passing cars, or the dust behind a car |
 | `add` | extra assets: `use`, `at` [sideways, towards the camera] or [sideways, up, towards the camera], `turn`, `size`, `props`. With `on` it pops up at that moment, with `off` it is gone at that moment. `"pop": false` makes it appear at once, to swap one version of a thing for another. `slide` [sideways, towards the camera] moves it that far, starting at `slideOn`, over `slideFor` seconds: a train that leaves, a car that drives past |
 | `all` | the same `do` for everyone in the shot: `{ "on": "home", "act": "dance" }` |
