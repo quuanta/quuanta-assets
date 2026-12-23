@@ -1,8 +1,8 @@
-# After every merge: draws everything, makes the .glb files and publishes the gallery.
-name: gallery
+# After every merge: makes every .glb file and the catalog, and puts them online to download.
+name: files
 on: { push: { branches: [main] }, workflow_dispatch: {} }
 permissions: { contents: read, pages: write, id-token: write }
-concurrency: { group: gallery, cancel-in-progress: true }
+concurrency: { group: files, cancel-in-progress: true }
 jobs:
   publish:
     runs-on: ubuntu-latest

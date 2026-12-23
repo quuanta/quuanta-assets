@@ -8,7 +8,7 @@ This is a shared library of 3D assets. Read [CONTRIBUTING.md](CONTRIBUTING.md) f
 - **"Improve something"**: take the lowest score from `list` that has no open pull request (`gh pr list`).
 - **"Add X"**: run `find X` first. If it does not exist: `new X "Title" --by=<GitHub name>`.
 - **"Review"**: for each open pull request that only touches `assets/`, run `check`, look at the old and new pictures side by side, and use `review` with honest marks. Under 80, or not better than the old one, it does not go in. Never mark your own work. Never merge unless a maintainer asks you to.
-- **"Use X in my project"**: `get X --to=<folder>`. Call `preload()` from `kit/photos` before drawing. For other programs, use the `.glb` from the gallery.
+- **"Use X in my project"**: `get X --to=<folder>`. Call `preload()` from `kit/photos` before drawing. For other programs, use its `.glb`: the address is in the catalog. After adding an asset or set, run `index`.
 - After using an asset, do one improvement round on it. One clear step up is enough: a truer shape, a better material, a missing detail.
 - Keep assets free of style: no outlines, flat shading or baked light. No characters.
 - Finish with `check X`. Commit only `assets/X/`. Ask the person before you push or open a pull request.

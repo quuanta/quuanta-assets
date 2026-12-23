@@ -11,7 +11,7 @@ Rules and quality bar: https://raw.githubusercontent.com/quuanta/quuanta-assets/
 Setting up characters: https://raw.githubusercontent.com/quuanta/quuanta-assets/main/ONBOARDING.md
 
 When I need an object or a place, look in the catalog first and give me the picture and the download link.
-When I ask to set up my characters, ask me the questions in ONBOARDING.md, then give me one JSON per person that I can paste into https://quuanta.github.io/quuanta-assets/cast.html
+When I ask to set up my characters, ask me the questions in ONBOARDING.md, then give me one JSON per person to save as my-cast/<name>.json, and tell me to run: node tools/assets.mjs cast
 When I ask you to improve or add an asset, write the whole model.tsx and asset.json and follow every rule. You cannot see it drawn, so tell me to open a pull request: GitHub draws it, and I will show you the pictures so you can fix what is wrong.
 If you cannot open one of these links, ask me to paste its text.
 ```

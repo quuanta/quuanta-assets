@@ -4,20 +4,20 @@ A shared library of high quality 3D props, vehicles, buildings and whole scenes,
 
 Each time someone uses an asset, their assistant tries to make it a little better and sends it back. Everyone gets the better version.
 
-**[Open the gallery](https://quuanta.github.io/quuanta-assets/)** to see every asset, turn it around and download it.
+**[See every scene and asset](ASSETS.md)**
 
 **New here?** [Make your own characters](ONBOARDING.md) first, then stand them in one of the ten ready scenes.
 
 ## Use an asset
 
-- **3D file:** download the `.glb` from the gallery. It opens in Blender, Unity, Unreal, Godot, Canva and most 3D programs.
+- **3D file:** `https://quuanta.github.io/quuanta-assets/assets/<name>/model.glb`, for example [the taxi](https://quuanta.github.io/quuanta-assets/assets/taxi/model.glb). It opens in Blender, Unity, Unreal, Godot, Canva and most 3D programs.
 - **Code (React and three.js):** `node tools/assets.mjs get taxi --to=../my-project/src`
 - **A whole scene:** `node tools/assets.mjs get village --to=../my-project/src` copies the scene and everything in it.
 - **In an app or a script:** read [`catalog.json`](https://quuanta.github.io/quuanta-assets/catalog.json). It lists every asset with the address of its 3D file, picture and size.
 
 ## Make one better, or add one
 
-**Without code:** press "Make it better" or "Add an asset" in the gallery. Paste a link to your file or a photo of the real thing.
+**Without code:** [open an issue](https://github.com/quuanta/quuanta-assets/issues/new/choose). Paste a link to your file or a photo of the real thing.
 
 **With Claude, in any project:** add the library once. From then on Claude looks here first when you need a 3D asset, and sends improvements back.
 
@@ -38,7 +38,7 @@ Each time someone uses an asset, their assistant tries to make it a little bette
 2. The pull request shows the picture before and after.
 3. GitHub checks that it draws, stands on the ground and is not too heavy.
 4. Someone else gives it six marks. It needs 80 of 100, and it must beat the old one.
-5. The gallery and all downloads update by themselves. Old versions stay in the history.
+5. All downloads update by themselves. Old versions stay in the history.
 
 ## Your style stays yours
 
@@ -54,6 +54,6 @@ Assets here have real shapes, sizes and materials, and no drawn style. Add your 
 | `my-cast/` | your own characters. Only on your computer |
 | `tools/assets.mjs` | the one tool: find, get, new, better, preview, check |
 | `plugin/` | what teaches Claude to use and improve the library |
-| `stage/` | the studio that takes the pictures, and the gallery page |
+| `stage/` | the studio that takes the pictures |
 
 Big files can live anywhere on the web. The asset's folder then holds only a link and a fingerprint of the file. See [CONTRIBUTING.md](CONTRIBUTING.md#keep-the-file-somewhere-else).

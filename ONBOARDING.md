@@ -2,9 +2,7 @@
 
 The assets and sets are shared. Your characters are yours: they are saved in `my-cast/`, which Git ignores.
 
-**No code:** open the [character maker](https://quuanta.github.io/quuanta-assets/cast.html), change the choices, download the drawings.
-
-**With an AI assistant (Claude, ChatGPT, Codex, Cursor):** say *"set up my characters"*. The assistant follows the steps below.
+Tell your AI assistant (Claude, ChatGPT, Codex, Cursor): *"set up my characters"*. It follows the steps below.
 
 ## For the assistant
 
