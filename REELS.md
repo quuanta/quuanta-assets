@@ -86,7 +86,7 @@ Ready places include an airport, a hospital ward, a classroom, a factory, a farm
 
 A move is a row of held poses, each with `for` (seconds), and any of `x`, `y` (metres), `rot` (degrees), `tall`, `wide`, `pose`, `mouth`, `eyes`, `brow` and `fx` (`dust`, `lines`, `burst`, `flash`, `boom`, `smoke`, `sparks`, `water`...). A thing is drawn round the hand at 0,0, up is minus. `grip` is `tool`, `gun`, `long`, `flat`, `palm`, `big` or `hang`. Use them like any other: `"act": "startbike"`, `"hold": "kite"`. Good ones belong in the library too.
 
-**Faces.** Set a `mood` whenever something changes for a person. Nobody smiles in a fight, a robbery or a loss unless the script says so. After an attack the attacker turns angry, the victim hurt, and people who see it shocked, unless you write another mood.
+**Faces.** Set a `mood` whenever something changes for a person. Nobody smiles in a fight, a robbery or a loss unless the script says so. Fighters and people in pain clench their teeth by themselves, and a target looks shocked before a slow attack lands. After an attack the attacker turns angry, the victim hurt, and people who see it shocked, unless you write another mood.
 
 **Hands.** Things are held, not stuck on. Small loose things lie in a cupped hand, tools and bottles are gripped with the fingers round them, big things need both hands and the body leans back. An act brings its own tool (`weld` a torch, `hoeing` a hoe, `shoot` a pistol) unless `hold` says otherwise. 128 things are ready. A new one needs a `grip` that fits.
 
@@ -165,7 +165,7 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 | `mood` | the whole face: `calm`, `happy`, `proud`, `shocked`, `worried`, `scared`, `sad`, `hurt`, `angry`, `smug`, `disgusted`, `tired` |
 | `do` | what they do and when: `[{ "on": "robbed", "pose": "shrug", "mouth": "sad" }]`. Can change `pose`, `mood`, `mouth`, `turn`, `look` and `hold`, and stays until the next one. `act` moves the whole body, `to` is who it is done to, `far` how many metres. `"act": "none"` stops it. `answer` is what the other person does, `miss` makes it miss, `throws` sends off what is held, `times` and `every` repeat it |
 | `enter`, `leave` | walks in from, or off to, the `left` or `right`. `enterOn` and `leaveOn` say when |
-| `mouth` | `smile`, `sad`, `grin`, `shout`, `rest`, `o` when not speaking |
+| `mouth` | `smile`, `sad`, `grin`, `shout`, `rest`, `o`, `grit` (clenched teeth) when not speaking |
 | `look` | where the eyes point: [sideways, down], from -1 to 1 |
 | `up` | metres off the ground, for standing on a pavement (0.15) or a stage |
 | `at` | [sideways, towards the camera], in metres |
