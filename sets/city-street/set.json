@@ -1,0 +1,69 @@
+{
+  "name": "city-street",
+  "title": "City centre street",
+  "tags": ["street", "city", "outside", "day"],
+  "sky": ["#5FA8DC", "#E6F0EE"],
+  "sun": {
+    "from": [0.55, 0.9, 0.7]
+  },
+  "haze": {
+    "color": "#DCE8EA",
+    "near": 40,
+    "far": 150
+  },
+  "camera": {
+    "from": [19, 2.5, 3.3],
+    "at": [-8, 4.6, -3.2],
+    "fov": 48
+  },
+  "ground": [
+    {
+      "kind": "concrete",
+      "size": [140, 90]
+    }
+  ],
+  "items": [
+    {"use":"road","at":[-40,0],"row":{"n":4,"step":[20,0]}},
+    {"use":"office-block","at":[-34,-15.4],"props":{"front":"Facade018A","floors":9}},
+    {"use":"office-block","at":[-15.5,-15.4],"props":{"front":"Facade006","floors":13,"tint":"#F2E4D0"}},
+    {"use":"bank-front","at":[-0.6,-9]},
+    {"use":"office-block","at":[-1,-29],"props":{"front":"Facade020A","floors":16}},
+    {"use":"office-block","at":[14.5,-15.4],"props":{"front":"Facade001","floors":7,"trim":"#D8B48A"}},
+    {"use":"office-block","at":[33,-15.4],"props":{"front":"Facade022A","floors":8}},
+    {"use":"office-block","at":[-54,-15.4],"props":{"front":"Facade001","floors":12}},
+    {"use":"office-block","at":[-70,2],"turn":90,"props":{"front":"Facade020A","floors":15}},
+    {"use":"office-block","at":[-30,15.4],"turn":180,"props":{"front":"Facade022A","floors":10}},
+    {"use":"office-block","at":[-11,15.4],"turn":180,"props":{"front":"Facade001","floors":8,"tint":"#F6D8C0"}},
+    {"use":"office-block","at":[8,15.4],"turn":180,"props":{"front":"Facade018A","floors":6}},
+    {"use":"office-block","at":[-49,15.4],"turn":180,"props":{"front":"Facade006","floors":11}},
+    {"use":"street-lamp","at":[-46,-3.95],"turn":-90,"row":{"n":6,"step":[12,0]}},
+    {"use":"street-lamp","at":[-40,3.95],"turn":90,"row":{"n":5,"step":[12,0]}},
+    {"use":"palm-tree","at":[-40,-5.1],"turn":20,"row":{"n":5,"step":[12,0],"vary":[{"seed":1,"high":5.4},{"seed":3,"high":6},{"seed":6,"high":5}]}},
+    {"use":"palm-tree","at":[-34,5.1],"turn":50,"row":{"n":4,"step":[12,0],"vary":[{"seed":2,"high":5.6},{"seed":4,"high":5}]}},
+    {"use":"traffic-light","at":[4.6,-3.9],"turn":90,"row":{"n":2,"step":[0,7.8],"vary":[{"on":"green"},{"on":"green"}]}},
+    {"use":"bench","at":[-7,-5.4],"row":{"n":3,"step":[-12,0]}},
+    {"use":"bench","at":[11.5,-5.4],"row":{"n":1,"step":[1,0]}},
+    {"use":"litter-bin","at":[-5.4,-5.3],"row":{"n":4,"step":[-12,0]}},
+    {"use":"litter-bin","at":[10,-5.3]},
+    {"use":"litter-bin","at":[4,5.2]},
+    {"use":"taxi","at":[6.5,-1.75]},
+    {"use":"minibus","at":[-3.6,-1.75],"props":{"stripe":"#2E8A6A"}},
+    {"use":"car","at":[-13,-1.75],"props":{"c":"#E8E4DA"}},
+    {"use":"taxi","at":[-24,-1.75]},
+    {"use":"delivery-truck","at":[-6.5,1.75],"turn":-90},
+    {"use":"car","at":[-16,1.75],"turn":180,"props":{"c":"#2E6A5A"}},
+    {"use":"minibus","at":[-26,1.75],"turn":180},
+    {"use":"taxi","at":[-36,1.75],"turn":180},
+    {"use":"sun-umbrella","at":[-9.6,-5.3],"row":{"n":2,"step":[-3.6,0],"vary":[{},{"a":"#C8402E"}]}},
+    {"use":"folding-table","at":[-9.6,-5.35],"row":{"n":2,"step":[-3.6,0]},"size":0.62,"touch":true},
+    {"use":"plastic-chair","at":[-10.6,-5.3],"turn":90,"row":{"n":2,"step":[-3.6,0]},"touch":true},
+    {"use":"plastic-chair","at":[-8.75,-5.3],"turn":-90,"row":{"n":2,"step":[-3.6,0]},"touch":true},
+    {"use":"pot-plant","at":[-4.4,-6.3],"row":{"n":2,"step":[8.4,0]},"size":1.15},
+    {"use":"road-sign","at":[13.6,-3.9],"turn":90},
+    {"use":"bench","at":[12.4,5.3],"turn":180},
+    {"use":"street-lamp","at":[20,3.95],"turn":90}
+  ],
+  "history": [
+    { "version": 1, "by": "quuanta", "date": "2026-12-23", "change": "first version" }
+  ]
+}

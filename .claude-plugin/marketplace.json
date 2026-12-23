@@ -1,0 +1,1 @@
+{ "name": "quuanta-assets", "owner": { "name": "Quuanta" }, "metadata": { "description": "A shared library of 3D assets that gets better each time someone uses it" }, "plugins": [{ "name": "shared-assets", "source": "./plugin", "description": "Find, use, improve and add shared 3D props, vehicles and buildings" }] }

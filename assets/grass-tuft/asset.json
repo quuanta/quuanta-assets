@@ -1,0 +1,27 @@
+{
+  "name": "grass-tuft",
+  "title": "Tuft of dry grass",
+  "tags": [
+    "nature",
+    "plant",
+    "savanna",
+    "desert"
+  ],
+  "marks": [
+    "thin blades that lean out",
+    "pale seed heads"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

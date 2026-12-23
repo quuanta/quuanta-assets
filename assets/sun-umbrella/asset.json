@@ -1,0 +1,28 @@
+{
+  "name": "sun-umbrella",
+  "title": "Market umbrella",
+  "tags": [
+    "market",
+    "street",
+    "beach"
+  ],
+  "marks": [
+    "eight panels in two colours",
+    "ribs underneath",
+    "heavy base"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ],
+  "footprint": 0.15
+}

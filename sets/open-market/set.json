@@ -1,0 +1,83 @@
+{
+  "name": "open-market",
+  "title": "Busy open market",
+  "tags": ["market", "food", "street", "outside", "day"],
+  "sky": ["#5FA8DC", "#E6F0EE"],
+  "sun": {
+    "from": [0.55, 0.9, 0.7]
+  },
+  "haze": {
+    "color": "#E8EAE0",
+    "near": 26,
+    "far": 100
+  },
+  "camera": {
+    "from": [0.5, 2.5, 11.5],
+    "at": [-0.4, 1.3, -4],
+    "fov": 46
+  },
+  "ground": [
+    {
+      "kind": "sand",
+      "size": [140, 110],
+      "color": "#D2AC7E"
+    },
+    {
+      "kind": "paving",
+      "at": [0, -4],
+      "size": [26, 30],
+      "color": "#FFF2DE"
+    }
+  ],
+  "items": [
+    {"use":"market-stall","at":[-4.1,3.4],"turn":90,"row":{"n":5,"step":[0,-4],"vary":[{},{"cloth1":"#2E7AA8"},{"cloth1":"#E2A02A"},{"cloth1":"#3E8A5A"},{"cloth1":"#8A3E6A"}]}},
+    {"use":"market-stall","at":[4.1,3.4],"turn":-90,"row":{"n":5,"step":[0,-4],"vary":[{"cloth1":"#3E8A5A"},{"cloth1":"#E2A02A"},{},{"cloth1":"#2E7AA8"},{"cloth1":"#C8402E"}]}},
+    {"use":"market-stall","at":[-8.4,1.4],"turn":90,"row":{"n":4,"step":[0,-4.2],"vary":[{"cloth1":"#E2A02A"},{},{"cloth1":"#2E7AA8"}]}},
+    {"use":"market-stall","at":[8.4,1.4],"turn":-90,"row":{"n":4,"step":[0,-4.2],"vary":[{"cloth1":"#2E7AA8"},{"cloth1":"#8A3E6A"},{}]}},
+    {"use":"produce-crate","at":[-2.35,2.2],"turn":88,"props":{"food":"orange"}},
+    {"use":"produce-crate","at":[-2.35,0.3,2.2],"turn":84,"props":{"food":"tomato"},"touch":true},
+    {"use":"produce-crate","at":[-2.35,1.52],"turn":92,"props":{"food":"onion"}},
+    {"use":"produce-crate","at":[-2.35,-1.7],"turn":88,"props":{"food":"tomato"}},
+    {"use":"produce-crate","at":[-2.35,0.3,-1.7],"turn":84,"props":{"food":"orange"},"touch":true},
+    {"use":"produce-crate","at":[-2.35,-2.38],"turn":92,"props":{"food":"onion"}},
+    {"use":"produce-crate","at":[2.3,5.1],"turn":88,"props":{"food":"onion"}},
+    {"use":"produce-crate","at":[2.3,0.3,5.1],"turn":84,"props":{"food":"orange"},"touch":true},
+    {"use":"produce-crate","at":[2.3,4.42],"turn":92,"props":{"food":"tomato"}},
+    {"use":"produce-crate","at":[2.4,-5.6],"turn":88,"props":{"food":"orange"}},
+    {"use":"produce-crate","at":[2.4,0.3,-5.6],"turn":84,"props":{"food":"onion"},"touch":true},
+    {"use":"produce-crate","at":[2.4,-6.279999999999999],"turn":92,"props":{"food":"tomato"}},
+    {"use":"street-grill","at":[-1.3,-8.4],"turn":10},
+    {"use":"street-grill","at":[1.4,-8.7],"turn":-8},
+    {"use":"sun-umbrella","at":[-1.2,-9.7]},
+    {"use":"sun-umbrella","at":[1.6,-10],"props":{"a":"#C8402E"}},
+    {"use":"folding-table","at":[0,-5.6],"size":0.85},
+    {"use":"plastic-chair","at":[-0.5,-6.3],"turn":4,"touch":true},
+    {"use":"plastic-chair","at":[0.45,-6.3],"turn":-5,"touch":true},
+    {"use":"plastic-chair","at":[0,-4.8],"turn":178,"touch":true},
+    {"use":"plastic-chair","at":[1.1,-5.6],"turn":-90,"touch":true},
+    {"use":"sauce-jar","at":[0.15,0.645,-5.55]},
+    {"use":"beer-can","at":[-0.2,0.645,-5.5]},
+    {"use":"basket-cart","at":[0.9,1.6],"turn":200},
+    {"use":"bed","at":[-12.6,4],"turn":90},
+    {"use":"donkey-cart","at":[11.6,3.5],"turn":95},
+    {"use":"shop-trolley","at":[-1,-1.6],"turn":100},
+    {"use":"litter-bin","at":[-2.2,5.4]},
+    {"use":"street-shop","at":[-14,-17],"row":{"n":5,"step":[7,0],"vary":[{"i":1},{"i":0},{"i":2},{"i":3}]}},
+    {"use":"street-lamp","at":[-6.3,4],"row":{"n":3,"step":[0,-8]}},
+    {"use":"street-lamp","at":[6.3,4],"turn":180,"row":{"n":3,"step":[0,-8]}},
+    {"use":"minibus","at":[-13.5,-11],"turn":80},
+    {"use":"minibus","at":[13.6,-11],"turn":100,"props":{"stripe":"#C8322A"}},
+    {"use":"supply-truck","at":[13.2,-3],"turn":170},
+    {"use":"taxi","at":[-13.4,-3.4],"turn":85},
+    {"use":"acacia-tree","at":[-11,-21.5],"size":1.3,"props":{"seed":2}},
+    {"use":"acacia-tree","at":[4,-22.5],"size":1.4,"props":{"seed":5}},
+    {"use":"acacia-tree","at":[15,-21],"size":1.2,"props":{"seed":6}},
+    {"use":"office-block","at":[-26,-46],"row":{"n":4,"step":[19,0],"vary":[{"front":"Facade018A","floors":6},{"front":"Facade006","floors":9},{"front":"Facade001","floors":7},{"front":"Facade022A","floors":11}]}},
+    {"use":"palm-tree","at":[-10.8,6],"row":{"n":3,"step":[0,-7],"vary":[{"seed":1,"high":4.6},{"seed":2,"high":5.2}]}},
+    {"use":"palm-tree","at":[10.8,7],"row":{"n":3,"step":[0,-7],"vary":[{"seed":3,"high":5},{"seed":4,"high":4.4}]}},
+    {"use":"litter-bin","at":[2.4,1.4],"row":{"n":2,"step":[-4.8,-8]}}
+  ],
+  "history": [
+    { "version": 1, "by": "quuanta", "date": "2026-12-23", "change": "first version" }
+  ]
+}

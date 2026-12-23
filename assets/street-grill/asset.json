@@ -1,0 +1,27 @@
+{
+  "name": "street-grill",
+  "title": "Street grill made from an oil drum",
+  "tags": [
+    "market",
+    "food",
+    "street"
+  ],
+  "marks": [
+    "half a drum on legs",
+    "hot coals",
+    "meat strips and smoke marks"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

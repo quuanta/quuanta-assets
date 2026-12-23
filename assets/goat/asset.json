@@ -1,0 +1,28 @@
+{
+  "name": "goat",
+  "title": "Goat",
+  "tags": [
+    "animal",
+    "village",
+    "farm"
+  ],
+  "marks": [
+    "swept back horns",
+    "beard",
+    "ears held out",
+    "thin legs under a deep body"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

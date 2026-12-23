@@ -1,0 +1,54 @@
+{
+  "name": "living-room",
+  "title": "Family living room",
+  "tags": ["home", "inside", "evening"],
+  "inside": true,
+  "sky": ["#8A9AC0", "#F2C48A"],
+  "sun": {
+    "from": [0.6, 0.8, 1],
+    "color": "#FFDDAE",
+    "power": 1.9,
+    "soft": 1.75
+  },
+  "camera": {
+    "from": [2.15, 1.55, 3.9],
+    "at": [-0.5, 0.85, -0.9],
+    "fov": 52
+  },
+  "ground": [
+    {
+      "kind": "plain",
+      "size": [40, 40],
+      "color": "#B49A7E"
+    }
+  ],
+  "items": [
+    {"use":"room","at":[0,0],"props":{"w":6.4,"d":5.6,"h":2.6,"wall":"#F2D9AE","floor":"wood","windows":2,"door":true,"ceiling":true,"accent":"#D98A5E"}},
+    {"use":"rug","at":[-1.2,0.012,-0.75],"size":1.15},
+    {"use":"sofa","at":[-1.2,-2.15]},
+    {"use":"folding-table","at":[-1.2,-0.85],"size":0.58},
+    {"use":"beer-can","at":[-0.95,0.437,-0.8],"props":{"kind":"plain"}},
+    {"use":"sauce-jar","at":[-1.35,0.437,-0.9]},
+    {"use":"cash-bundle","at":[-1.1,0.437,-0.98],"turn":14},
+    {"use":"television","at":[-2.93,-0.7],"turn":90},
+    {"use":"floor-lamp","at":[0.28,-2.35]},
+    {"use":"pot-plant","at":[-2.75,-2.25],"size":1.05},
+    {"use":"pot-plant","at":[-2.75,0.75],"size":0.9,"props":{"seed":4,"pot":"#3E6E72"}},
+    {"use":"bookshelf","at":[3.02,-1.55],"turn":-90,"props":{"seed":2}},
+    {"use":"wardrobe","at":[2.84,-0.25],"turn":-90,"props":{"mirror":false}},
+    {"use":"rug","at":[2.25,0.012,-2.1],"turn":90,"size":0.42,"props":{"a":"#2E5A62","c":"#7A3E2A"}},
+    {"use":"folding-table","at":[0.95,0.65],"size":0.95,"props":{"color":"#9A6A40"}},
+    {"use":"plastic-chair","at":[0.6,-0.05],"props":{"color":"#E8B02A"},"touch":true},
+    {"use":"plastic-chair","at":[1.35,-0.05],"turn":-8,"props":{"color":"#3E8A8A"},"touch":true},
+    {"use":"plastic-chair","at":[0.5,1.4],"turn":176,"props":{"color":"#C8502E"},"touch":true},
+    {"use":"plastic-chair","at":[-0.15,0.65],"turn":90,"props":{"color":"#F2F0E8"},"touch":true},
+    {"use":"sauce-jar","at":[0.8,0.718,0.7]},
+    {"use":"beer-can","at":[1.25,0.718,0.55]},
+    {"use":"beer-can","at":[0.55,0.718,0.72],"turn":60},
+    {"use":"produce-crate","at":[1.02,0.717,0.5],"size":0.42,"props":{"food":"orange"},"touch":true},
+    {"use":"big-key","at":[1.4,0.72,0.8],"size":0.25,"touch":true}
+  ],
+  "history": [
+    { "version": 1, "by": "quuanta", "date": "2026-12-23", "change": "first version" }
+  ]
+}

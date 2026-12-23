@@ -1,0 +1,27 @@
+{
+  "name": "pole-fence",
+  "title": "Homestead fence of poles",
+  "tags": [
+    "village",
+    "fence",
+    "farm"
+  ],
+  "marks": [
+    "uneven tree poles set close",
+    "bark still on",
+    "two long rails tied across"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

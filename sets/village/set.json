@@ -1,0 +1,74 @@
+{
+  "name": "village",
+  "title": "Village homestead at sunset",
+  "tags": ["village", "home", "farm", "outside", "sunset"],
+  "sky": ["#6A86B4", "#FFC98A"],
+  "sun": {
+    "from": [-0.9, 0.42, 0.5],
+    "color": "#FFC98A",
+    "power": 3.8,
+    "soft": 1.2
+  },
+  "haze": {
+    "color": "#F8CFA0",
+    "near": 28,
+    "far": 110
+  },
+  "camera": {
+    "from": [6.5, 2.5, 13],
+    "at": [-1, 1.5, -2.5],
+    "fov": 44
+  },
+  "ground": [
+    {
+      "kind": "sand",
+      "size": [180, 140],
+      "color": "#CE9C66"
+    },
+    {
+      "kind": "sand",
+      "size": [22, 18],
+      "color": "#DDB484",
+      "soft": true
+    }
+  ],
+  "items": [
+    {"use":"clay-hut","at":[-6.4,-4.6],"turn":40},
+    {"use":"clay-hut","at":[0.3,-8],"props":{"seed":2,"band":"#5E4A8A"}},
+    {"use":"clay-hut","at":[6.8,-4.8],"turn":-35,"size":0.92,"props":{"seed":3,"band":"#2E6A5A"}},
+    {"use":"clay-hut","at":[-10.8,1.8],"turn":85,"size":0.8,"props":{"seed":4}},
+    {"use":"clay-hut","at":[-15,-16],"turn":10,"props":{"seed":5}},
+    {"use":"clay-hut","at":[-9.4,-19],"props":{"seed":6}},
+    {"use":"clay-hut","at":[18,-18],"turn":-10,"props":{"seed":7}},
+    {"use":"pole-fence","at":[-12,-11.8],"row":{"n":5,"step":[6,0],"vary":[{"seed":1},{"seed":2},{"seed":3},{"seed":4},{"seed":5}]}},
+    {"use":"pole-fence","at":[11.5,-8.6],"turn":86,"row":{"n":3,"step":[0.6,6],"vary":[{"seed":6},{"seed":7},{"seed":8}]}},
+    {"use":"pole-fence","at":[-15.2,-8.6],"turn":92,"row":{"n":3,"step":[0,6],"vary":[{"seed":9},{"seed":10},{"seed":11}]}},
+    {"use":"cooking-fire","at":[0,0.4]},
+    {"use":"produce-crate","at":[1.5,-0.6],"turn":24,"props":{"food":"onion"}},
+    {"use":"produce-crate","at":[2,-0.1],"turn":-12,"props":{"food":"tomato"}},
+    {"use":"donkey-cart","at":[5.6,2.2],"turn":158},
+    {"use":"water-tank","at":[4.6,-9.4]},
+    {"use":"washing-line","at":[-3.2,-9.6],"turn":-4},
+    {"use":"oil-drum","at":[-3.2,-1.6],"props":{"c":"#5A7A6A"}},
+    {"use":"rug","at":[-2.3,0.012,1],"turn":24},
+    {"use":"goat","at":[3.6,4.7],"turn":200},
+    {"use":"goat","at":[5,5.6],"turn":150,"props":{"color":"#3E2E24","patch":"#EDE4D2"}},
+    {"use":"goat","at":[-6.9,3.6],"turn":25},
+    {"use":"goat","at":[-7.9,4.6],"turn":-40,"size":0.72,"props":{"color":"#C89A6A","patch":"#F2EADC"}},
+    {"use":"goat","at":[9.1,-0.8],"turn":100},
+    {"use":"acacia-tree","at":[-10.4,-9.2],"size":1.15,"props":{"seed":2}},
+    {"use":"acacia-tree","at":[8.6,-14.5],"turn":60,"size":1.25,"props":{"seed":5}},
+    {"use":"acacia-tree","at":[-20,-26],"size":1.3,"props":{"seed":3}},
+    {"use":"acacia-tree","at":[4,-30],"size":1.4,"props":{"seed":7}},
+    {"use":"acacia-tree","at":[24,-24],"size":1.3,"props":{"seed":8}},
+    {"use":"acacia-tree","at":[-34,-14],"size":1.2,"props":{"seed":9}},
+    {"use":"rock","at":[-1.5,2.1],"turn":40,"row":{"n":3,"step":[1.5,0.35],"vary":[{"seed":2,"chips":false},{"seed":3,"chips":false},{"seed":6,"chips":false}]},"size":0.26},
+    {"use":"grass-tuft","scatter":{"n":90,"area":[-26,-30,24,10],"clear":[[-13,-11,11,6.5]],"size":[0.8,1.5]}},
+    {"use":"grass-tuft","scatter":{"n":16,"area":[-12,-10,10,8],"clear":[[-9,-10,9,4.6]],"size":[0.6,1]}},
+    {"use":"bush","scatter":{"n":18,"area":[-32,-34,30,8],"clear":[[-17,-21,18,9]],"size":[0.9,1.6]}},
+    {"use":"rock","scatter":{"n":12,"area":[-26,-28,24,9],"clear":[[-16,-20,16,7]],"size":[0.3,0.9]}}
+  ],
+  "history": [
+    { "version": 1, "by": "quuanta", "date": "2026-12-23", "change": "first version" }
+  ]
+}

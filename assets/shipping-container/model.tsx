@@ -1,0 +1,20 @@
+// Shipping container
+import React, { useMemo } from 'react';
+import * as THREE from 'three';
+import { V3, tm, ct, col } from '../../kit/core';
+import { RBox, Post, Shape } from '../../kit/shapes';
+
+const K = 'shipping-container_';
+const folded = (l: number, h: number) => { const n = Math.round(l / 0.28), g = new THREE.BufferGeometry(), v: number[] = [], uv: number[] = [], pts: [number, number][] = []; for (let i = 0; i < n; i++) { const x = -l / 2 + (i * l) / n, s = l / n; pts.push([x, 0], [x + s * 0.28, 0], [x + s * 0.5, -0.04], [x + s * 0.78, -0.04]); } pts.push([l / 2, 0]); for (let i = 0; i < pts.length - 1; i++) { const [a, z] = pts[i], [b, w] = pts[i + 1]; v.push(a, 0, z, b, 0, w, b, h, w, a, 0, z, b, h, w, a, h, z); const A = a / l + 0.5, B = b / l + 0.5; uv.push(A, 0, B, 0, B, 1, A, 0, B, 1, A, 1); } g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); return g; };
+const Model: React.FC<{ p?: V3; color?: string; text?: string; long?: boolean }> = ({ p = [0, 0, 0], color = '#B8452E', text = 'NAMIB LINE', long = true }) => {
+  const L = long ? 12.19 : 6.06, H = 2.59, W = 2.44, steel = tm(K + color, null, { color, rough: 0.55, metal: 0.25 }), dark = col('#33302E', 0.7, 0.4), S = useMemo(() => folded(L - 0.24, H - 0.34), [L]), E = useMemo(() => folded(W - 0.24, H - 0.34), []);
+  const paint = (name: string, w: number, words: boolean) => tm(K + color + text + name, ct(K + color + text + name, w, 512, (g, r) => { g.fillStyle = color; g.fillRect(0, 0, w, 512); if (words) { g.fillStyle = '#F6F2E8'; g.font = '900 190px "Helvetica Neue", Arial'; g.textBaseline = 'middle'; g.fillText(text, w * 0.09, 230); g.font = '700 40px "Helvetica Neue", Arial'; g.fillText('NLXU 482 137 6', w * 0.77, 80); } for (let i = 0; i < 150; i++) { const x = r() * w, y = r() < 0.6 ? 512 - r() * 60 : r() * 512; g.fillStyle = `rgba(${r() < 0.6 ? '92,44,22' : '255,255,255'},${r() * 0.22})`; g.fillRect(x, y, 2 + r() * 10, 6 + r() * 46); } }), { rough: 0.55, metal: 0.2, noBump: true, side: THREE.DoubleSide });
+  return <group position={p}>
+    {[1, -1].map((s) => <group key={s} rotation-y={s > 0 ? 0 : Math.PI}><Shape g={S} m={paint('side', 2048, true)} p={[0, 0.17, W / 2 - 0.02]} /></group>)}<group rotation-y={-Math.PI / 2}><Shape g={E} m={paint('end', 512, false)} p={[0, 0.17, L / 2 - 0.02]} /></group>
+    <mesh position={[0, H - 0.05, 0]} material={steel} castShadow receiveShadow><boxGeometry args={[L - 0.1, 0.04, W - 0.1]} /></mesh><mesh position={[0, 0.13, 0]} material={dark} castShadow><boxGeometry args={[L - 0.1, 0.06, W - 0.1]} /></mesh>
+    {[1, -1].flatMap((s) => [0.085, H - 0.085].map((y) => <RBox key={s + '_' + y} p={[0, y, s * (W / 2 - 0.05)]} a={[L - 0.3, 0.17, 0.1]} m={steel} r={0.012} />))}{[1, -1].flatMap((s) => [0.085, H - 0.085].map((y) => <RBox key={s + '_' + y} p={[s * (L / 2 - 0.05), y, 0]} a={[0.1, 0.17, W - 0.3]} m={steel} r={0.012} />))}
+    {[1, -1].flatMap((x) => [1, -1].map((z) => <group key={x + '_' + z} position={[x * (L / 2 - 0.08), 0, z * (W / 2 - 0.08)]}><RBox p={[0, H / 2, 0]} a={[0.15, H - 0.2, 0.15]} m={steel} r={0.015} />{[0.075, H - 0.075].map((y) => <group key={y}><RBox p={[0, y, 0]} a={[0.18, 0.15, 0.17]} m={dark} r={0.02} /><mesh position={[0, y, z * 0.087]} scale={[1, 0.62, 1]} material={col('#0E0D0C', 1)}><sphereGeometry args={[0.045, 14, 8]} /></mesh></group>)}</group>))}
+    <group position={[L / 2 - 0.05, 0, 0]}>{[-0.55, 0.55].map((z) => <RBox key={z} p={[0, H / 2, z]} a={[0.05, H - 0.36, 1.07]} m={steel} r={0.012} />)}{[-0.86, -0.27, 0.27, 0.86].map((z) => <group key={z}><Post p={[0.06, 0.12, z]} h={H - 0.24} top={0.018} m={col('#C4C6C6', 0.4, 0.7)} />{[0.3, 1.0, 1.7, 2.25].map((y) => <RBox key={y} p={[0.05, y, z]} a={[0.05, 0.07, 0.11]} m={dark} r={0.01} />)}<RBox p={[0.085, 1.12, z + (z > 0 ? -0.13 : 0.13)]} a={[0.018, 0.035, 0.3]} m={col('#C4C6C6', 0.4, 0.7)} r={0.006} /></group>)}</group>
+  </group>;
+};
+export default Model;

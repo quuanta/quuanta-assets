@@ -1,0 +1,28 @@
+{
+  "name": "street-lamp",
+  "title": "City street lamp",
+  "tags": [
+    "street",
+    "city",
+    "light"
+  ],
+  "marks": [
+    "tall tapered pole",
+    "curved arm",
+    "flat lamp head"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ],
+  "footprint": 0.15
+}

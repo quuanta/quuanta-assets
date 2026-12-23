@@ -1,0 +1,28 @@
+{
+  "name": "washing-line",
+  "title": "Washing line with clothes",
+  "tags": [
+    "home",
+    "street",
+    "fabric"
+  ],
+  "marks": [
+    "sagging wire",
+    "pegs",
+    "shirts, trousers and a sheet"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ],
+  "footprint": 0.5
+}

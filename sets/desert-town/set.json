@@ -1,0 +1,65 @@
+{
+  "name": "desert-town",
+  "title": "Old mining town in the desert",
+  "tags": ["desert", "history", "rail", "outside", "day"],
+  "sky": ["#4E94CC", "#F4E0BC"],
+  "sun": {
+    "from": [0.8, 0.62, 0.6],
+    "color": "#FFE8C0",
+    "power": 3.8,
+    "soft": 1.15
+  },
+  "haze": {
+    "color": "#F0D8B0",
+    "near": 45,
+    "far": 190
+  },
+  "camera": {
+    "from": [15, 3.2, 16.5],
+    "at": [-3.5, 3.2, -5],
+    "fov": 46
+  },
+  "ground": [
+    {
+      "kind": "sand",
+      "size": [320, 260],
+      "color": "#DFA86C"
+    }
+  ],
+  "items": [
+    {"use":"kolmanskop-house","at":[-9,-10],"turn":6},
+    {"use":"kolmanskop-gable","at":[10,-12],"turn":-4},
+    {"use":"kolmanskop-gable","at":[-29,-12],"turn":8},
+    {"use":"kolmanskop-house","at":[29,-17],"turn":-10},
+    {"use":"kolmanskop-gable","at":[-1,-31],"turn":4},
+    {"use":"kolmanskop-house","at":[-23,-34],"turn":8},
+    {"use":"kolmanskop-house","at":[20,-38],"turn":-6},
+    {"use":"rail-track","at":[-36,2.4],"row":{"n":7,"step":[12,0]},"props":{"sand":true}},
+    {"use":"steam-loco","at":[-3.6,0.28,2.4]},
+    {"use":"power-pole","at":[-52,-2.6],"row":{"n":6,"step":[17.6,0]}},
+    {"use":"water-tank","at":[1.4,-4.6],"turn":20,"props":{"color":"#8A6A4A"}},
+    {"use":"water-tank","at":[3.2,-5],"props":{"color":"#8A6A4A"}},
+    {"use":"oil-drum","at":[4.8,-1.6],"row":{"n":4,"step":[0.68,0],"vary":[{"c":"#6A4A34"},{"c":"#7A5A3E"},{"c":"#5E4636"},{"c":"#6A4A34"}]}},
+    {"use":"oil-drum","at":[5.2,0.9,-1.6],"props":{"c":"#7A5A3E"},"touch":true},
+    {"use":"produce-crate","at":[7.8,-1.5],"turn":3,"row":{"n":4,"step":[0.66,0]},"props":{"food":"empty"}},
+    {"use":"produce-crate","at":[8.1,0.31,-1.5],"turn":-4,"row":{"n":3,"step":[0.66,0]},"props":{"food":"empty"},"touch":true},
+    {"use":"donkey-cart","at":[8,6.6],"turn":25},
+    {"use":"bench","at":[-3.6,-2.9]},
+    {"use":"bench","at":[6.5,-4.8]},
+    {"use":"car-1936","at":[-14.5,6.2],"turn":8},
+    {"use":"supply-truck","at":[-19,-1.6],"turn":100},
+    {"use":"sand-dune","at":[-16,-5],"turn":15,"size":0.42},
+    {"use":"sand-dune","at":[18,-8.4],"turn":-20,"size":0.36},
+    {"use":"sand-dune","at":[-40,-52],"turn":5,"size":2,"touch":true},
+    {"use":"sand-dune","at":[30,-66],"turn":-8,"size":2.6,"touch":true},
+    {"use":"sand-dune","at":[-6,-80],"turn":3,"size":3,"touch":true},
+    {"use":"sand-dune","at":[78,-50],"size":2.2,"touch":true},
+    {"use":"sand-dune","at":[-90,-50],"size":2.4,"touch":true},
+    {"use":"sand-dune","at":[12,8.4],"turn":200,"size":0.16},
+    {"use":"grass-tuft","scatter":{"n":44,"area":[-30,-20,24,13],"clear":[[-60,0.6,60,4.2],[-17,-17,-1,-3],[2,-18,18,-5.5]],"size":[0.5,1.1]}},
+    {"use":"rock","scatter":{"n":26,"area":[-34,-24,28,14],"clear":[[-60,0.6,60,4.2],[-17,-17,-1,-3],[2,-18,18,-5.5],[6,4,11,9]],"size":[0.15,0.6]},"props":{"color":"#C88E62"}}
+  ],
+  "history": [
+    { "version": 1, "by": "quuanta", "date": "2026-12-23", "change": "first version" }
+  ]
+}

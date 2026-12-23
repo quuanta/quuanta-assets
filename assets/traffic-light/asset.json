@@ -1,0 +1,27 @@
+{
+  "name": "traffic-light",
+  "title": "Traffic light",
+  "tags": [
+    "street",
+    "city",
+    "light"
+  ],
+  "marks": [
+    "black box with three hoods",
+    "white board edge",
+    "push button on the pole"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

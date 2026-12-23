@@ -1,0 +1,28 @@
+{
+  "name": "market-stall",
+  "title": "Open market stall",
+  "tags": [
+    "market",
+    "street",
+    "shop"
+  ],
+  "marks": [
+    "striped cloth roof that sags",
+    "wooden counter",
+    "heaps of fruit in rows"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ],
+  "footprint": 0.8
+}

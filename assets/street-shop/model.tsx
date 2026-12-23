@@ -24,7 +24,7 @@ const boardT = (key: string, lines: [string, number, string][], bg: string, w = 
   for (const [txt, size, col] of lines) { g.fillStyle = col; let sz = size; g.font = `900 ${sz}px ${F}`; while (g.measureText(txt).width > w - 70) { sz -= 3; g.font = `900 ${sz}px ${F}`; } g.fillText(txt, w / 2, y + size * 0.62); y += size * 1.18; }
 });
 const signM = (k: string, lines: [string, number, string][], bg: string, w = 1024, h = 256) => tm('sg_' + k, boardT(k, lines, bg, w, h, 'rgba(0,0,0,0)'), { rough: 0.75, noBump: true });
-const Shop: React.FC<{ p: V3; i: number }> = ({ p, i }) => { const [c, k, lines, bg] = SHOPS[i % SHOPS.length], dark = col('#2A2228', 0.9), bar = col('#E8E4DA', 0.5, 0.3);
+const Shop: React.FC<{ p?: V3; i?: number }> = ({ p = [0, 0, 0], i = 0 }) => { const [c, k, lines, bg] = SHOPS[i % SHOPS.length], dark = col('#2A2228', 0.9), bar = col('#E8E4DA', 0.5, 0.3);
   return <group position={p}><Box p={[0, 1.4, -1.6]} a={[4.6, 2.8, 3.2]} m={wallM(c)} /><Box p={[0, 0.25, 0.005]} a={[4.62, 0.5, 0.04]} m={wallM('#8A6A5A')} />
     <Box p={[0, 2.88, -1.6]} a={[4.9, 0.05, 3.5]} m={tin()} /><Box p={[0, 2.16, 0.55]} a={[4.7, 0.03, 1.25]} m={tin('#D8B0A0')} r={[0.14, 0, 0]} />{[-2.2, 2.2].map((x) => <Cyl key={x} p={[x, 1.04, 1.08]} a={[0.03, 0.03, 2.08, 10]} m={bar} />)}
     <Pic p={[0, 2.62, 0.03]} w={4.3} h={0.62} m={signM(k, lines, bg, 1536, 224)} />

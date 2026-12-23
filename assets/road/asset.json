@@ -1,0 +1,28 @@
+{
+  "name": "road",
+  "title": "Tar road with pavements",
+  "tags": [
+    "street",
+    "city",
+    "ground"
+  ],
+  "marks": [
+    "kerbs",
+    "worn lane lines",
+    "paving slabs"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ],
+  "carries": true
+}

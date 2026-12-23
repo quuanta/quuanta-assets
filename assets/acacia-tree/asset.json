@@ -1,0 +1,28 @@
+{
+  "name": "acacia-tree",
+  "title": "Umbrella thorn tree",
+  "tags": [
+    "nature",
+    "tree",
+    "savanna"
+  ],
+  "marks": [
+    "flat wide crown",
+    "trunk that splits low",
+    "bare branches under the leaves"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ],
+  "footprint": 0.15
+}

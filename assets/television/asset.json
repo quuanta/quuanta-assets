@@ -1,0 +1,27 @@
+{
+  "name": "television",
+  "title": "Television on a stand",
+  "tags": [
+    "home",
+    "inside",
+    "electronics"
+  ],
+  "marks": [
+    "thin dark frame",
+    "low wooden cabinet with doors",
+    "small lights and a box below"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

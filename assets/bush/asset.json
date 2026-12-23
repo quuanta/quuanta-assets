@@ -1,0 +1,26 @@
+{
+  "name": "bush",
+  "title": "Dry country bush",
+  "tags": [
+    "nature",
+    "plant",
+    "savanna"
+  ],
+  "marks": [
+    "many thin stems from one root",
+    "leaves uneven, not a ball"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

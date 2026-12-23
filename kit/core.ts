@@ -54,3 +54,5 @@ export const gm = (key: string, picture: THREE.Texture, color: string, opacity =
   if (!m) { m = new THREE.MeshBasicMaterial({ name: k, map: picture, color, opacity, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); materials.set(k, m); }
   return m;
 };
+/** Plain painted, plastic or metal surface. The same values always give the same material. */
+export const col = (color: string, rough = 0.7, metal = 0, env = 1) => tm(`col_${color}_${rough}_${metal}_${env}`, null, { color, rough, metal, env });

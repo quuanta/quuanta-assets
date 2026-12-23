@@ -1,0 +1,27 @@
+{
+  "name": "filing-cabinet",
+  "title": "Steel filing cabinet",
+  "tags": [
+    "office",
+    "inside",
+    "storage"
+  ],
+  "marks": [
+    "four deep drawers with gaps",
+    "label holders",
+    "one drawer a little open"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

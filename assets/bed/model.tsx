@@ -21,7 +21,7 @@ const quiltT = () => ct('bed2_quilt', 1024, 1024, (g, r) => {
     const gr = g.createRadialGradient(X + s / 2, Y + s / 2, s * 0.2, X + s / 2, Y + s / 2, s * 0.74); gr.addColorStop(0, 'rgba(255,255,255,0.12)'); gr.addColorStop(1, 'rgba(40,20,50,0.4)'); g.fillStyle = gr; g.fillRect(X, Y, s, s);
     g.strokeStyle = 'rgba(255,250,235,0.85)'; g.lineWidth = 4; g.setLineDash([13, 9]); g.strokeRect(X + 11, Y + 11, s - 22, s - 22); g.setLineDash([]);
   }
-  for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(0,0,0,0.07)' : 'rgba(255,255,255,0.08)'; g.fillRect(r() * 1024, r() * 1024, 2, 5); }
+  for (const tint of ['rgba(0,0,0,0.07)', 'rgba(255,255,255,0.08)']) { g.fillStyle = tint; for (let n = 4500; n > 0; n--) { const u = r() * 1024, v = r() * 1024; g.fillRect(u, v, 2, 5); } }
 });
 // the quilt as cloth: it follows the mattress across, rounds its edge and hangs in folds
 const quiltGeo = () => {

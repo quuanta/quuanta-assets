@@ -1,0 +1,27 @@
+{
+  "name": "sofa",
+  "title": "Three-seat sofa",
+  "tags": [
+    "home",
+    "inside",
+    "seat"
+  ],
+  "marks": [
+    "plump cushions with seams",
+    "rolled arms",
+    "short wooden feet"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

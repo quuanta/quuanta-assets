@@ -1,0 +1,27 @@
+{
+  "name": "road-sign",
+  "title": "Road name and warning sign",
+  "tags": [
+    "street",
+    "sign",
+    "road"
+  ],
+  "marks": [
+    "red triangle with a white face",
+    "grey post",
+    "bolts"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

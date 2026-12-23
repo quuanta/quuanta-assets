@@ -1,0 +1,89 @@
+{
+  "name": "neighbourhood-street",
+  "title": "Neighbourhood street with a shebeen",
+  "tags": ["street", "home", "township", "outside", "day"],
+  "sky": ["#6E9EC8", "#F8D9A4"],
+  "sun": {
+    "from": [0.95, 0.5, 0.55],
+    "color": "#FFDDA6",
+    "power": 3.6,
+    "soft": 1.2
+  },
+  "haze": {
+    "color": "#F2DDB4",
+    "near": 30,
+    "far": 110
+  },
+  "camera": {
+    "from": [7.2, 2.3, 4.6],
+    "at": [-4.6, 1.35, -4.6],
+    "fov": 50
+  },
+  "ground": [
+    {
+      "kind": "sand",
+      "size": [160, 110],
+      "color": "#D6A873"
+    },
+    {
+      "kind": "sand",
+      "at": [0, 1.5],
+      "size": [200, 9.5],
+      "color": "#C08E5E",
+      "soft": true
+    }
+  ],
+  "items": [
+    {"use":"shebeen","at":[-3,-5.4]},
+    {"use":"street-shop","at":[3.6,-5.8],"props":{"i":1}},
+    {"use":"block-house","at":[-9,-5.8]},
+    {"use":"block-house","at":[10,-6.2]},
+    {"use":"street-shop","at":[-16,-6],"props":{"i":2}},
+    {"use":"shebeen","at":[17,-6]},
+    {"use":"block-house","at":[-22.5,-5.8]},
+    {"use":"block-house","at":[-26,-14],"turn":12,"row":{"n":5,"step":[11,0]}},
+    {"use":"shebeen","at":[-20.5,-15.6],"turn":-6,"row":{"n":4,"step":[11,0]}},
+    {"use":"block-house","at":[-30,-23],"turn":-8,"row":{"n":8,"step":[8,0]}},
+    {"use":"street-shop","at":[-27,-31],"turn":5,"row":{"n":6,"step":[11,0],"vary":[{"i":0},{"i":1},{"i":2},{"i":3}]}},
+    {"use":"iron-fence","at":[-12.3,-3.6],"row":{"n":1,"step":[1,0]},"props":{"length":3,"seed":2}},
+    {"use":"iron-fence","at":[7.6,-11.4],"props":{"length":7,"seed":3}},
+    {"use":"iron-fence","at":[-9,-10],"props":{"length":8,"seed":5}},
+    {"use":"iron-fence","at":[13.2,-4.4],"turn":90,"props":{"length":4,"seed":7}},
+    {"use":"iron-fence","at":[-19.4,-4.2],"turn":90,"props":{"length":4,"seed":9}},
+    {"use":"water-tank","at":[0.3,-8.8]},
+    {"use":"water-tank","at":[-12.2,-7.2],"turn":30},
+    {"use":"water-tank","at":[13.2,-9],"props":{"color":"#2E3A44"}},
+    {"use":"washing-line","at":[-6.2,-9.2],"turn":6},
+    {"use":"washing-line","at":[6.4,-9.6]},
+    {"use":"power-pole","at":[-40,-2.2],"row":{"n":5,"step":[17.6,0]}},
+    {"use":"taxi","at":[-9.4,-0.2],"turn":4},
+    {"use":"minibus","at":[-21,-0.4],"turn":178},
+    {"use":"car","at":[-15.5,3],"turn":184},
+    {"use":"folding-table","at":[-0.6,-2.7],"turn":8,"size":0.8},
+    {"use":"plastic-chair","at":[-0.7,-3.5],"turn":6,"touch":true},
+    {"use":"plastic-chair","at":[-0.4,-1.95],"turn":170,"touch":true},
+    {"use":"plastic-chair","at":[0.4,-2.8],"turn":-80,"touch":true},
+    {"use":"beer-can","at":[-0.5,0.612,-2.65]},
+    {"use":"beer-can","at":[-0.75,0.612,-2.8]},
+    {"use":"beer-can","at":[-0.25,0.612,-2.6],"props":{"kind":"plain"}},
+    {"use":"street-grill","at":[-5.8,-2.6],"turn":15},
+    {"use":"sun-umbrella","at":[-7.2,-2.9]},
+    {"use":"oil-drum","at":[-4.9,-3.2]},
+    {"use":"produce-crate","at":[1.8,-3.1]},
+    {"use":"produce-crate","at":[2.5,-3.1],"turn":5,"props":{"food":"tomato"}},
+    {"use":"produce-crate","at":[2.15,0.31,-3.12],"turn":-6,"props":{"food":"onion"},"touch":true},
+    {"use":"oil-drum","at":[6.5,-3.4],"props":{"c":"#3A6A8A"}},
+    {"use":"goat","at":[-3.4,0.6],"turn":20},
+    {"use":"goat","at":[-4.9,1.2],"turn":-140,"props":{"color":"#3E2E24","patch":"#EDE4D2"}},
+    {"use":"goat","at":[2.6,0.6],"turn":200,"size":0.8},
+    {"use":"acacia-tree","at":[-12.4,-10.9],"props":{"seed":2}},
+    {"use":"acacia-tree","at":[2.5,-11.5],"turn":40,"props":{"seed":4}},
+    {"use":"acacia-tree","at":[14.8,-10.6],"turn":40,"props":{"seed":6}},
+    {"use":"acacia-tree","at":[-28,6],"props":{"seed":3}},
+    {"use":"grass-tuft","scatter":{"n":46,"area":[-26,-12,22,7],"clear":[[-60,-1.6,60,4.6],[-20,-8,17,-3.4],[-2,-4,2,-1]],"size":[0.5,1]}},
+    {"use":"rock","scatter":{"n":14,"area":[-24,-11,18,7],"clear":[[-60,-2,60,4.7],[-24,-8.5,20,-2]],"size":[0.12,0.35]},"props":{"color":"#E8C49A","chips":false}}
+  ],
+  "history": [
+    { "version": 1, "by": "quuanta", "date": "2026-12-23", "change": "first version" }
+  ]
+}

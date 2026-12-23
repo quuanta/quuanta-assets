@@ -1,0 +1,27 @@
+{
+  "name": "rock",
+  "title": "Weathered boulder",
+  "tags": [
+    "nature",
+    "stone",
+    "desert"
+  ],
+  "marks": [
+    "broken faces",
+    "dust at the foot",
+    "small stones beside it"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

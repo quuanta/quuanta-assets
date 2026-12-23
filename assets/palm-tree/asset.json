@@ -1,0 +1,29 @@
+{
+  "name": "palm-tree",
+  "title": "Date palm",
+  "tags": [
+    "nature",
+    "tree",
+    "desert",
+    "town"
+  ],
+  "marks": [
+    "ringed trunk",
+    "arching feather leaves",
+    "old leaves hanging under the crown"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ],
+  "footprint": 0.15
+}

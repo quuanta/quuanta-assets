@@ -1,11 +1,10 @@
 // Groceries and wire: tins, cartons, bread, bottles, produce, a wire mesh, and shelves packed with them. Labels are plain words, no brands.
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { ct } from './core';
-import { tm } from './core';
+import { ct, tm, rnd } from './core';
 type V3 = [number, number, number];
 type M = THREE.Material;
-const F = '"InterLocal", "Helvetica Neue", Arial, sans-serif', rn = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const F = '"InterLocal", "Helvetica Neue", Arial, sans-serif', rn = rnd;
 export const TINS: [string, string, string, string][] = [['PEAS', '#2F7A3E', '#F6EBC8', '#C8382E'], ['CORN', '#F2BE2E', '#2A5A34', '#FFF6DC'], ['TOMATO', '#C8322A', '#FFF1D2', '#2F6A34'], ['BEANS', '#7A3A22', '#F6E2B0', '#E8A020'], ['PEACHES', '#F08A3A', '#FFF4DC', '#2A6A78'], ['COFFEE', '#6A2420', '#F2D79A', '#1E1A1A'], ['MILK', '#F4EEDC', '#23509A', '#C8322A'], ['SOUP', '#2A5A86', '#F6EBC8', '#F2BE2E']];
 export const CARTONS: [string, string, string, string][] = [['OATS', '#E2A83A', '#5A2A1A', '#FFF4DC'], ['SOAP', '#3A8AA0', '#FFF6E2', '#F2C84A'], ['FLAKES', '#D8482E', '#FFF1CC', '#2A4A7A'], ['TEA', '#2E6A4A', '#F6E6B8', '#C8322A'], ['SALT', '#2A3E7A', '#F4F0E2', '#E2A83A'], ['RICE', '#F4EBD2', '#A8302A', '#2F7A3E']];
 const tinT = (i: number) => ct('goods_tin' + i, 512, 256, (g) => { const [w, a, b, c] = TINS[i]; g.fillStyle = a; g.fillRect(0, 0, 512, 256); g.fillStyle = c; g.fillRect(0, 14, 512, 16); g.fillRect(0, 226, 512, 16);
@@ -24,7 +23,8 @@ export const Heap: React.FC<{ n: number; w: number; d: number; seed?: number; s?
 // ---------- wire ----------
 const meshT = (nx: number, ny: number, lw: number) => ct(`goods_wire${nx}_${ny}_${lw}`, 512, 256, (g) => { g.clearRect(0, 0, 512, 256); g.fillStyle = '#FFFFFF'; for (let i = 0; i <= nx; i++) g.fillRect((i / nx) * (512 - lw), 0, lw, 256); for (let j = 0; j <= ny; j++) g.fillRect(0, (j / ny) * (256 - lw), 512, lw); });
 export const wireM = (nx: number, ny: number, c = '#C8CED6', lw = 9): M => tm(`goods_wire${nx}_${ny}_${lw}${c}`, meshT(nx, ny, lw), { alpha: 0.35, side: THREE.DoubleSide, color: c, rough: 0.3, metal: 0.5, env: 2.2, noBump: true });
-export const Rod: React.FC<{ a: V3; b: V3; r?: number; m: M }> = ({ a, b, r = 0.012, m }) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); return <mesh position={A.add(B).multiplyScalar(0.5).toArray() as V3} quaternion={q} scale={[1, d.length(), 1]} material={m} castShadow><cylinderGeometry args={[r, r, 1, 10]} /></mesh>; };
+/** A round bar from a to b. */
+export const Rod: React.FC<{ a: V3; b: V3; r?: number; m: M }> = ({ a, b, r = 0.012, m }) => { const from = new THREE.Vector3(...a), to = new THREE.Vector3(...b), long = from.distanceTo(to), turn = new THREE.Quaternion().setFromUnitVectors(THREE.Object3D.DEFAULT_UP, to.clone().sub(from).normalize()); return <mesh position={from.lerp(to, 0.5)} quaternion={turn} material={m} castShadow><cylinderGeometry args={[r, r, long, 10]} /></mesh>; };
 // an open basket: floor w x d, flaring by f at the rim, standing on y 0
 export const WireBasket: React.FC<{ w: number; d: number; h: number; f?: number; c?: string; nx?: number; ny?: number }> = ({ w, d, h, f = 0.03, c = '#C8CED6', nx = 12, ny = 4 }) => { const geo = useMemo(() => { const W = w / 2, D = d / 2, q: V3[][] = [[[-W, 0, D], [W, 0, D], [W + f, h, D + f], [-W - f, h, D + f]], [[W, 0, -D], [-W, 0, -D], [-W - f, h, -D - f], [W + f, h, -D - f]], [[W, 0, D], [W, 0, -D], [W + f, h, -D - f], [W + f, h, D + f]], [[-W, 0, -D], [-W, 0, D], [-W - f, h, D + f], [-W - f, h, -D - f]], [[-W, 0, D], [-W, 0, -D], [W, 0, -D], [W, 0, D]]], g = new THREE.BufferGeometry(), P: number[] = [], U: number[] = [], I: number[] = []; q.forEach((v, i) => { v.forEach((x) => P.push(...x)); U.push(0, 0, 1, 0, 1, 1, 0, 1); I.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3); }); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals(); return g; }, [w, d, h, f]);
   const m = tm('goods_rim' + c, null, { color: c, rough: 0.3, metal: 0.6, env: 2.2 }), X = w / 2 + f, Z = d / 2 + f; return <group><mesh geometry={geo} material={wireM(nx, ny, c)} castShadow />{([[[-X, h, Z], [X, h, Z]], [[-X, h, -Z], [X, h, -Z]], [[X, h, Z], [X, h, -Z]], [[-X, h, Z], [-X, h, -Z]]] as [V3, V3][]).map(([a, b], i) => <Rod key={i} a={a} b={b} r={0.009} m={m} />)}</group>; };

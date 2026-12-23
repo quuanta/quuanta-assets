@@ -1,0 +1,27 @@
+{
+  "name": "chest-freezer",
+  "title": "Shop freezer",
+  "tags": [
+    "shop",
+    "inside",
+    "food"
+  ],
+  "marks": [
+    "sliding glass top with a curve",
+    "cold blue light",
+    "ice cream tubs inside"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

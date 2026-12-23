@@ -1,0 +1,30 @@
+{
+  "name": "harbour-crane",
+  "title": "Harbour container crane",
+  "tags": [
+    "harbour",
+    "building",
+    "machine",
+    "background"
+  ],
+  "marks": [
+    "tall legs on rails",
+    "long arm over the water",
+    "cabin that hangs under the arm",
+    "cables"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ],
+  "carries": true
+}

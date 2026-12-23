@@ -1,0 +1,28 @@
+{
+  "name": "desk",
+  "title": "Office desk",
+  "tags": [
+    "office",
+    "inside",
+    "table"
+  ],
+  "marks": [
+    "drawers with handles",
+    "paper, mug and pen pot",
+    "cable hole"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ],
+  "carries": true
+}

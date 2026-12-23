@@ -1,0 +1,28 @@
+{
+  "name": "sand-dune",
+  "title": "Desert dune",
+  "tags": [
+    "nature",
+    "desert",
+    "background"
+  ],
+  "marks": [
+    "one sharp curved crest",
+    "a long soft side and a steep side",
+    "wind ripples"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ],
+  "carries": true
+}

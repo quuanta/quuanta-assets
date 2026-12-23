@@ -1,0 +1,75 @@
+{
+  "name": "fuel-stop",
+  "title": "Fuel stop on the open road",
+  "tags": ["road", "fuel", "outside", "day"],
+  "sky": ["#6E9EC8", "#F8D9A4"],
+  "sun": {
+    "from": [0.95, 0.5, 0.55],
+    "color": "#FFDDA6",
+    "power": 3.6,
+    "soft": 1.2
+  },
+  "haze": {
+    "color": "#F2DCB8",
+    "near": 40,
+    "far": 170
+  },
+  "camera": {
+    "from": [13.5, 3, 21.5],
+    "at": [-1.2, 2.5, -1],
+    "fov": 46
+  },
+  "ground": [
+    {
+      "kind": "sand",
+      "size": [260, 220],
+      "color": "#D4A46C"
+    },
+    {
+      "kind": "tar",
+      "at": [0, 13.2],
+      "size": [260, 8]
+    }
+  ],
+  "items": [
+    {"use":"petrol-station","at":[0,0]},
+    {"use":"road","at":[-60,13.2],"row":{"n":7,"step":[20,0]},"props":{"wide":7.4,"walk":0.3}},
+    {"use":"minibus","at":[-9,11.4]},
+    {"use":"delivery-truck","at":[-16.5,15],"turn":-90},
+    {"use":"car","at":[6.5,15],"turn":180,"props":{"c":"#E8B02A"}},
+    {"use":"taxi","at":[-3.1,3.3],"turn":180,"touch":true},
+    {"use":"car","at":[3.6,1.5],"props":{},"touch":true},
+    {"use":"billboard","at":[-17.5,6.6],"turn":14,"props":{"text":"LAST FUEL 180 KM","small":"COLD DRINKS INSIDE","color":"#1E5A6A"}},
+    {"use":"road-sign","at":[16.4,8.6]},
+    {"use":"road-sign","at":[-26,8.6]},
+    {"use":"water-tank","at":[12.6,-5.6]},
+    {"use":"bench","at":[-11.6,-2.6],"turn":60},
+    {"use":"litter-bin","at":[-11.8,-0.9]},
+    {"use":"sun-umbrella","at":[-12.6,1.4]},
+    {"use":"folding-table","at":[-12.6,1.35],"size":0.8,"touch":true},
+    {"use":"plastic-chair","at":[-13.4,1.4],"turn":90,"touch":true},
+    {"use":"plastic-chair","at":[-11.8,1.4],"turn":-90,"touch":true},
+    {"use":"street-shop","at":[18.4,-5.5],"turn":-18},
+    {"use":"oil-drum","at":[15,-6.8],"row":{"n":1,"step":[1,0]}},
+    {"use":"produce-crate","at":[16.4,-2.6],"turn":10},
+    {"use":"produce-crate","at":[17.1,-2.7],"turn":-4,"props":{"food":"tomato"}},
+    {"use":"street-lamp","at":[-13.5,8.4],"turn":90,"row":{"n":3,"step":[13,0]}},
+    {"use":"power-pole","at":[-54,18.9],"row":{"n":7,"step":[17.6,0]}},
+    {"use":"palm-tree","at":[-13.8,-5.4],"row":{"n":2,"step":[0.4,-5],"vary":[{"seed":2,"high":5.2},{"seed":4,"high":6.2}]}},
+    {"use":"palm-tree","at":[13.6,5.2],"props":{"seed":3,"high":4.6}},
+    {"use":"acacia-tree","at":[-24,-8],"size":1.2,"props":{"seed":2}},
+    {"use":"acacia-tree","at":[25,-14],"size":1.3,"props":{"seed":4}},
+    {"use":"acacia-tree","at":[4,-22],"size":1.4,"props":{"seed":6}},
+    {"use":"acacia-tree","at":[-38,-28],"size":1.4,"props":{"seed":7}},
+    {"use":"sand-dune","at":[-50,-60],"size":2,"touch":true},
+    {"use":"sand-dune","at":[36,-66],"turn":8,"size":2.6,"touch":true},
+    {"use":"goat","at":[-19.5,1.6],"turn":30},
+    {"use":"goat","at":[-21.2,0.4],"turn":120,"props":{"color":"#3E2E24","patch":"#EDE4D2"}},
+    {"use":"grass-tuft","scatter":{"n":90,"area":[-44,-30,34,22],"clear":[[-15,-9.5,21,8],[-90,8.8,90,17.6]],"size":[0.7,1.4]}},
+    {"use":"bush","scatter":{"n":26,"area":[-46,-34,40,9],"clear":[[-16.5,-11,22,9]],"size":[0.8,1.7]}},
+    {"use":"rock","scatter":{"n":22,"area":[-44,-30,34,22],"clear":[[-15,-10,21,8.6],[-90,8,90,18]],"size":[0.2,0.9]}}
+  ],
+  "history": [
+    { "version": 1, "by": "quuanta", "date": "2026-12-23", "change": "first version" }
+  ]
+}

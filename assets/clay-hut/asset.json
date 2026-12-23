@@ -1,0 +1,28 @@
+{
+  "name": "clay-hut",
+  "title": "Round clay hut with a thatched roof",
+  "tags": [
+    "village",
+    "building",
+    "home"
+  ],
+  "marks": [
+    "round smeared wall",
+    "steep grass roof with a ragged edge",
+    "low dark door"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ],
+  "footprint": 0.72
+}

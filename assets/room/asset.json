@@ -1,0 +1,28 @@
+{
+  "name": "room",
+  "title": "Room: floor, three walls and lights",
+  "tags": [
+    "inside",
+    "building",
+    "background"
+  ],
+  "marks": [
+    "skirting board",
+    "door and window frames that stand out",
+    "ceiling light panels"
+  ],
+  "references": [],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ],
+  "carries": true
+}
