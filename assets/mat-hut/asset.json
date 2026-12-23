@@ -1,0 +1,36 @@
+{
+  "name": "mat-hut",
+  "title": "Nama hut of reed mats",
+  "tags": [
+    "village",
+    "home",
+    "building",
+    "nama",
+    "namibia",
+    "history"
+  ],
+  "marks": [
+    "low dome of bent poles",
+    "overlapping reed mats in bands",
+    "ropes over the top",
+    "low dark doorway"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/Category:Matjieshuis"
+  ],
+  "props": {
+    "seed": 1,
+    "burnt": false
+  },
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version, from photos"
+    }
+  ]
+}

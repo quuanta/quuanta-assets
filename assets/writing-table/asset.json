@@ -1,0 +1,33 @@
+{
+  "name": "writing-table",
+  "title": "Writing table with a journal and a candle",
+  "tags": [
+    "history",
+    "room",
+    "night",
+    "close-up"
+  ],
+  "marks": [
+    "brown leather journal, open",
+    "lines of slanting handwriting",
+    "ink pot and dip pen",
+    "candle in a tin holder with a small flame"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/Category:Hendrik_Witbooi_Journals"
+  ],
+  "props": {
+    "lit": true
+  },
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version, from photos"
+    }
+  ]
+}

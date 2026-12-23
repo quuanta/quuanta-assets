@@ -1,0 +1,33 @@
+{
+  "name": "bank-note",
+  "title": "Fifty dollar note with the captain",
+  "tags": [
+    "money",
+    "namibia",
+    "small",
+    "close-up"
+  ],
+  "marks": [
+    "green paper",
+    "portrait of a man in a tall hat",
+    "big number",
+    "silver thread"
+  ],
+  "references": [
+    "https://www.bon.com.na/Currency/Namibian-notes/50-Dollar-Note.aspx"
+  ],
+  "props": {
+    "value": 50
+  },
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version, from photos"
+    }
+  ]
+}
