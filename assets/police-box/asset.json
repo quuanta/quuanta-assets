@@ -1,0 +1,34 @@
+{
+  "name": "police-box",
+  "title": "Small neighbourhood police box",
+  "tags": [
+    "japan",
+    "police",
+    "building",
+    "street"
+  ],
+  "marks": [
+    "one small room, pale walls",
+    "red lamp over the door",
+    "gold star badge",
+    "glass sliding door, notice board, blue sign"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Kameariekimae-Kitaguchi_Koban.jpg",
+    "https://commons.wikimedia.org/wiki/File:Koban_(police_box)_from_Sudo-cho.jpg"
+  ],
+  "props": {
+    "sign": "KOBAN"
+  },
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version, from photos"
+    }
+  ]
+}

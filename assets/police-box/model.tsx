@@ -1,0 +1,21 @@
+import React, { useMemo } from 'react';
+import * as THREE from 'three';
+import { V3, tm, ct, col, rnd, lerp } from '../../kit/core';
+import { Post, RBox } from '../../kit/shapes';
+import { plaster } from '../../kit/surfaces';
+
+// 4.2 m wide, faces +z. 交番 is koban, the police box found in every neighbourhood.
+const K = 'koban_', F = '"Helvetica Neue", Arial, sans-serif', JP = '"Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", sans-serif';
+const Model: React.FC<{ p?: V3; sign?: string }> = ({ p = [0, 0, 0], sign = 'KOBAN' }) => {
+  const wall = plaster('#EDE6D6', [2, 1]), base = tm(K + 'tile', ct(K + 'tile', 512, 256, (g, r) => { g.fillStyle = '#6E6A66'; g.fillRect(0, 0, 512, 256); for (let y = 0; y < 8; y++) for (let x = -1; x < 9; x++) { const v = 150 + r() * 34; g.fillStyle = `rgb(${v},${v - 8},${v - 18})`; g.fillRect(x * 60 + (y % 2) * 30 + 2, y * 32 + 2, 56, 28); } }), { rough: 0.8 }), roof = col('#4E5A64', 0.6), frame = tm(K + 'alu', null, { color: '#B8BEC4', rough: 0.35, metal: 0.6 }), glass = tm(K + 'glass', null, { color: '#5E7A88', rough: 0.08, env: 1.7 }), gold = tm(K + 'gold', null, { color: '#E2AE36', rough: 0.3, metal: 0.8 }), red = tm(K + 'lamp', null, { color: '#E02A1E', rough: 0.25, emissive: '#FF3A22', emi: 0.7 });
+  const board = tm(K + 'sign' + sign, ct(K + 'sign' + sign, 1024, 256, (g) => { g.fillStyle = '#1C3F8E'; g.fillRect(0, 0, 1024, 256); g.fillStyle = '#FFFFFF'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.font = `900 150px ${JP}`; g.fillText('交番', 250, 134); g.font = `900 132px ${F}`; g.fillText(sign, 690, 136, 560); }), { rough: 0.5 }), notes = tm(K + 'notes', ct(K + 'notes', 512, 512, (g, r) => { g.fillStyle = '#4E6A4A'; g.fillRect(0, 0, 512, 512); [[30, 30, 200, 260], [255, 40, 220, 180], [40, 315, 190, 165], [260, 245, 210, 235]].forEach(([x, y, w, h], i) => { g.fillStyle = ['#FBF6EA', '#FFE38A', '#CFE6F4', '#FBF6EA'][i]; g.fillRect(x, y, w, h); g.fillStyle = ['#C8301E', '#1C3F8E', '#2A2A30', '#2E7A4A'][i]; g.fillRect(x + 16, y + 16, w - 32, 34); g.fillStyle = 'rgba(40,40,50,0.55)'; for (let k = 70; k < h - 18; k += 22) g.fillRect(x + 16, y + k, (w - 32) * (0.6 + r() * 0.4), 7); }); }), { rough: 0.9 });
+  const star = useMemo(() => { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 0.075 : 0.18; i ? s.lineTo(Math.cos(a) * r, Math.sin(a) * r) : s.moveTo(Math.cos(a) * r, Math.sin(a) * r); } s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: 0.03, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2 }); }, []);
+  return <group position={p}><RBox p={[0, 1.45, -1.5]} a={[4.2, 2.9, 3.0]} m={wall} r={0.02} /><RBox p={[0, 0.45, -1.49]} a={[4.26, 0.9, 3.05]} m={base} r={0.02} /><RBox p={[0, 0.05, 0.3]} a={[2.0, 0.1, 0.7]} m={col('#A8A49C', 0.9)} r={0.02} />
+    <RBox p={[0, 2.98, -1.4]} a={[4.7, 0.2, 3.6]} m={roof} r={0.05} /><RBox p={[0, 3.12, -1.5]} a={[4.2, 0.12, 3.0]} m={roof} r={0.04} /><RBox p={[0, 2.62, 0.1]} a={[2.9, 0.46, 0.12]} m={frame} r={0.02} /><mesh position={[0, 2.62, 0.168]} material={board}><planeGeometry args={[2.8, 0.4]} /></mesh>
+    <RBox p={[-0.35, 1.2, 0.02]} a={[1.86, 2.36, 0.12]} m={frame} r={0.02} />{[-0.8, 0.1].map((x, i) => <group key={x} position={[x, 1.18, 0.07 + i * 0.03]}><RBox p={[0, 0, 0]} a={[0.88, 2.2, 0.05]} m={frame} r={0.012} /><RBox p={[0, 0.16, 0.012]} a={[0.74, 1.7, 0.05]} m={glass} r={0.01} /><RBox p={[0, -0.86, 0.014]} a={[0.74, 0.3, 0.05]} m={col('#8E969E', 0.5)} r={0.01} /></group>)}<RBox p={[-0.31, 1.1, 0.15]} a={[0.035, 0.3, 0.04]} m={col('#2A2C32', 0.5)} r={0.01} />
+    <RBox p={[1.38, 1.5, 0.05]} a={[1.02, 1.02, 0.08]} m={frame} r={0.02} /><mesh position={[1.38, 1.5, 0.095]} material={notes}><planeGeometry args={[0.92, 0.92]} /></mesh><mesh geometry={star} material={gold} position={[-1.68, 2.05, 0.02]} castShadow />
+    <Post p={[-1.68, 1.12, 0.06]} h={0.0001} top={0.01} m={frame} /><RBox p={[-1.68, 1.28, 0.03]} a={[0.42, 0.62, 0.1]} m={frame} r={0.03} /><RBox p={[-1.68, 1.28, 0.06]} a={[0.32, 0.5, 0.08]} m={glass} r={0.02} />
+    <RBox p={[0, 3.24, 0.12]} a={[0.3, 0.1, 0.3]} m={col('#33373E', 0.5)} r={0.03} /><mesh position={[0, 3.4, 0.12]} scale={[1, 1.15, 1]} material={red} castShadow><sphereGeometry args={[0.15, 28, 18]} /></mesh></group>;
+};
+export default Model;
+void rnd; void lerp;
