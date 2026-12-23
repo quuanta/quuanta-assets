@@ -1,0 +1,34 @@
+{
+  "name": "ramen-stall",
+  "title": "Wooden ramen cart with lanterns",
+  "tags": [
+    "japan",
+    "food",
+    "street",
+    "night",
+    "stall"
+  ],
+  "marks": [
+    "dark wood cart with a small roof",
+    "split cloth curtain across the front",
+    "red paper lanterns",
+    "steaming bowls on a narrow counter, round stools"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Wakaki_Yatai_in_Kumamoto.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nagahamayatai_fukuoka.JPG",
+    "https://commons.wikimedia.org/wiki/File:151010_Sapporo_ramen_at_Susukino_Sapporo_Hokkaido_Japan01s.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version, from photos"
+    }
+  ]
+}
