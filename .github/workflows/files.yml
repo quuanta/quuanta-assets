@@ -24,3 +24,8 @@ jobs:
     steps:
       - id: go
         uses: actions/deploy-pages@v4
+      - name: Download one, as anyone would
+        run: |
+          url="${{ steps.go.outputs.page_url }}"; sleep 20
+          curl -sSf --retry 8 --retry-all-errors "${url}catalog.json" | jq '{assets: (.assets | length), sets: (.sets | length)}'
+          curl -sSf --retry 8 --retry-all-errors "${url}assets/taxi/model.glb" -o taxi.glb; ls -l taxi.glb; test "$(head -c 4 taxi.glb)" = glTF

@@ -1,7 +1,7 @@
 // The character maker: flat paper cut-out people. A person is a short list of choices, a drawing is plain SVG text.
 // It needs nothing else, so it works in a browser, in Node, in a video tool or pasted into a page.
 export type Person = {
-  name?: string; role?: string;
+  name?: string; role?: string; sounds?: 'man' | 'woman'; voice?: string;
   height?: number;                 // metres, for standing in a scene
   build?: number;                  // 0 slim, 1 medium, 2 heavy
   skin?: string;

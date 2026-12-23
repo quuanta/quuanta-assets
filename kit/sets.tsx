@@ -5,14 +5,14 @@ import { ct, lerp, rnd, tm, V3 } from './core';
 import { photo } from './photos';
 
 type Box = [x0: number, z0: number, x1: number, z1: number];
-export type Item = { use: string; at?: [number, number] | V3; turn?: number; size?: number; props?: Record<string, unknown>; row?: { n: number; step: [number, number]; vary?: Record<string, unknown>[] }; scatter?: { n: number; area: Box; clear?: Box[]; size?: [number, number]; seed?: number }; touch?: boolean };
+export type Item = { use: string; at?: [number, number] | V3; turn?: number; size?: number; props?: Record<string, unknown>; row?: { n: number; step: [number, number]; vary?: Record<string, unknown>[] }; scatter?: { n: number; area: Box; clear?: Box[]; size?: [number, number]; seed?: number }; touch?: boolean; keep?: boolean };
 export type Ground = { kind: 'sand' | 'tar' | 'paving' | 'grass' | 'concrete' | 'water' | 'plain'; at?: [number, number]; size: [number, number]; y?: number; color?: string; soft?: boolean };
 export type SetFile = { name: string; title: string; tags: string[]; inside?: boolean; sky: [string, string]; sun: { from: V3; color?: string; power?: number; soft?: number }; haze?: { color: string; near: number; far: number }; camera: { from: V3; at: V3; fov?: number }; ground: Ground[]; items: Item[] };
-export type Placed = { use: string; at: V3; turn: number; size: number; props: Record<string, unknown>; touch: boolean };
+export type Placed = { use: string; at: V3; turn: number; size: number; props: Record<string, unknown>; touch: boolean; keep?: boolean };
 
 /** Every single object in the set, with rows and scatters written out. */
 export const expand = (set: Pick<SetFile, 'items'>): Placed[] => set.items.flatMap((it, k) => {
-  const [a, b, c] = it.at ?? [0, 0], at: V3 = c === undefined ? [a, 0, b] : [a, b, c], one = { use: it.use, at, turn: it.turn ?? 0, size: it.size ?? 1, props: it.props ?? {}, touch: !!it.touch };
+  const [a, b, c] = it.at ?? [0, 0], at: V3 = c === undefined ? [a, 0, b] : [a, b, c], one = { use: it.use, at, turn: it.turn ?? 0, size: it.size ?? 1, props: it.props ?? {}, touch: !!it.touch, keep: !!it.keep };
   if (it.row) return Array.from({ length: it.row.n }, (_, i) => ({ ...one, at: [at[0] + it.row!.step[0] * i, at[1], at[2] + it.row!.step[1] * i] as V3, props: { ...one.props, ...it.row!.vary?.[i % it.row!.vary.length] } }));
   if (it.scatter) { const { n, area: [x0, z0, x1, z1], clear = [], size = [0.8, 1.2], seed = k } = it.scatter, out: Placed[] = []; for (let i = 0; out.length < n && i < n * 30; i++) { const q = i * 3 + seed * 1009, x = lerp(x0, x1, rnd(q)), z = lerp(z0, z1, rnd(q + 1)); if (!clear.some(([p, r, s, t]) => x > p && x < s && z > r && z < t)) out.push({ ...one, at: [x, at[1], z], turn: rnd(q + 2) * 360, size: one.size * lerp(size[0], size[1], rnd(q + 0.5)), props: { seed: i % 5, ...one.props }, touch: true }); } return out; }
   return [one];
@@ -31,7 +31,7 @@ const Floor: React.FC<Ground & { i: number }> = ({ kind, at = [0, 0], size: [w, 
 /** The whole scene without lights. models = { 'taxi': its component, ... } for every asset the set uses; defaults = the "props" from their asset.json. */
 export const SetView: React.FC<{ set: SetFile; models: Record<string, React.FC<Record<string, unknown>>>; defaults?: Record<string, object>; t?: number }> = ({ set, models, defaults = {}, t = 0 }) => <group>
   {set.ground.map((g, i) => <Floor key={i} {...g} i={i} />)}
-  {expand(set).map((o, i) => { const C = models[o.use]; if (!C) throw new Error(`the set uses "${o.use}", which is not in the library`); return <group key={i} position={o.at} rotation-y={(o.turn * Math.PI) / 180} scale={o.size} userData={{ item: o.use, touch: o.touch }}><C {...defaults[o.use]} p={[0, 0, 0]} {...o.props} t={t} cam={set.camera.from} /></group>; })}
+  {expand(set).map((o, i) => { const C = models[o.use]; if (!C) throw new Error(`the set uses "${o.use}", which is not in the library`); return <group key={i} position={o.at} rotation-y={(o.turn * Math.PI) / 180} scale={o.size} userData={{ item: o.use, touch: o.touch, keep: o.keep }}><C {...defaults[o.use]} p={[0, 0, 0]} {...o.props} t={t} cam={set.camera.from} /></group>; })}
 </group>;
 /** The sun, sky light, sky colour and haze that suit the set. Leave this out to light it your own way. */
 export const SetLight: React.FC<{ set: SetFile; reach?: number }> = ({ set, reach = 40 }) => <>

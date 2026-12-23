@@ -8,6 +8,16 @@ Each time someone uses an asset, their assistant tries to make it a little bette
 
 **New here?** [Make your own characters](ONBOARDING.md) first, then stand them in one of the ten ready scenes.
 
+## Make a reel
+
+Put your voice key in one file, say what the reel is about, and get a finished vertical video: your characters talking in a real scene, with captions and sound. ElevenLabs, OpenAI or your computer's own free voice. **[How to make a reel](REELS.md)**
+
+In Claude Code or Codex, say:
+
+```
+Get https://github.com/quuanta/quuanta-assets, read REELS.md and make me a reel about: <your topic>
+```
+
 ## Use an asset
 
 - **3D file:** `https://quuanta.github.io/quuanta-assets/assets/<name>/model.glb`, for example [the taxi](https://quuanta.github.io/quuanta-assets/assets/taxi/model.glb). It opens in Blender, Unity, Unreal, Godot, Canva and most 3D programs.
@@ -52,7 +62,8 @@ Assets here have real shapes, sizes and materials, and no drawn style. Add your 
 | `sets/<name>/` | one whole scene: `set.json` lists which asset stands where |
 | `kit/` | shared helpers: materials, rounded shapes, plants, groceries, surface photos, and the character maker |
 | `my-cast/` | your own characters. Only on your computer |
-| `tools/assets.mjs` | the one tool: find, get, new, better, preview, check |
+| `my-reels/` | your own videos. Only on your computer |
+| `tools/assets.mjs` | the one tool: find, get, new, better, preview, check, reel |
 | `plugin/` | what teaches Claude to use and improve the library |
 | `stage/` | the studio that takes the pictures |
 

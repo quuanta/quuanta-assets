@@ -1,5 +1,7 @@
 # For AI assistants
 
+**Asked for a reel or a video?** Follow [REELS.md](REELS.md). Never ask for a key in chat, and never open or print `.env`.
+
 This is a shared library of 3D assets. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it has the steps, the quality bar and the code rules.
 
 - **"Set up my characters"**, or the first time someone works here and has no `my-cast/`: follow [ONBOARDING.md](ONBOARDING.md).

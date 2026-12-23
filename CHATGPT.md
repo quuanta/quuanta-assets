@@ -17,3 +17,7 @@ If you cannot open one of these links, ask me to paste its text.
 ```
 
 **The way back:** on the asset's page in GitHub, press the pencil, paste the new text and choose "Propose changes". GitHub makes your copy and the pull request for you. The check then draws it and attaches the pictures.
+
+## Make a reel
+
+Use Codex on your computer and follow [REELS.md](REELS.md). An ordinary ChatGPT chat can write the script (`reel.json`), but it can't make the video.

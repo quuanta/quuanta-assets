@@ -1,0 +1,14 @@
+{
+  "title": "Why the market sells you one orange",
+  "narrator": "",
+  "accent": "#FFD23E",
+  "shots": [
+    {"set": "open-market", "size": "medium", "people": [{"who": "trader", "pose": "hips"}], "say": [{"by": "narrator", "text": "This woman will sell you one single orange."}], "add": [{"use": "produce-crate", "at": [-1.0, -0.5], "props": {"food": "orange"}}, {"use": "folding-table", "at": [0, 0.45], "size": 0.85}, {"use": "produce-crate", "at": [0.45, 0.62, 0.45], "size": 0.8, "props": {"food": "orange"}}], "text": "ONE ORANGE?"},
+    {"set": "open-market", "size": "medium", "people": [{"who": "student", "enter": "left", "turn": "right"}, {"who": "trader", "turn": "left"}], "say": [{"by": "student", "text": "I only have two dollars."}, {"by": "trader", "text": "Then today, you get one!"}]},
+    {"set": "supermarket", "size": "medium", "move": "right", "people": [{"who": "boss", "pose": "shrug", "mood": "angry"}], "say": [{"by": "narrator", "text": "The big shop only sells the whole bag."}, {"by": "boss", "text": "Ten dollars. Take it or leave it."}]},
+    {"set": "neighbourhood-street", "size": "wide", "people": [{"who": "student", "turn": "right", "mood": "worried"}, {"who": "worker", "turn": "left"}], "say": [{"by": "narrator", "text": "But people who get paid each day, can only buy for each day."}]},
+    {"set": "open-market", "size": "close", "text": "SMALLER IS BIGGER", "people": [{"who": "trader", "mood": "up"}], "say": [{"by": "narrator", "text": "So she sells small, and by evening, the whole bag is gone."}]},
+    {"set": "office", "size": "medium", "people": [{"who": "host", "enter": "right"}], "say": [{"by": "host", "text": "Your customer is not poor. Your pack is just too big."}]}
+  ],
+  "narratorSounds": "man"
+}
