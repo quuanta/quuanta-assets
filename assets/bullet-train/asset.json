@@ -1,0 +1,35 @@
+{
+  "name": "bullet-train",
+  "title": "Bullet train, nose car and carriages",
+  "tags": [
+    "japan",
+    "train",
+    "transport",
+    "travel",
+    "railway"
+  ],
+  "marks": [
+    "long flat duck-bill nose that rises to the cab",
+    "cream white with two dark blue bands",
+    "a row of small rounded windows",
+    "smooth skirt almost to the rail"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:JR_Central_N700S_Front_Kyoto_20180727.jpg",
+    "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen"
+  ],
+  "props": {
+    "cars": 1
+  },
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version, from photos"
+    }
+  ]
+}
