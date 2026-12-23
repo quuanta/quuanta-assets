@@ -116,6 +116,8 @@ A move is a row of held poses, each with `for` (seconds), and any of `x`, `y` (m
 
 **Not clean.** Places are lived in: dust low on the walls, stains, cracks, tyre marks, stones, leaves and litter come by themselves. `"wear": 0` is brand new, `1` is normal, `2` is left alone for years. It suits the story: a new clinic is cleaner than a back street.
 
+**Air, light and weather.** The sharper and cleaner a 3D thing stands out, the cheaper it looks. So the air is always there: far things melt into the sky, mist or dust drifts low between them, bright things glow, and everything has a soft shadow where it touches the ground. The tool picks the air from the place: dust on sand, mist by water, trees and farms, smoke in town. Say it yourself when the story needs it: `"weather"` is `clear`, `mist`, `dust`, `smog`, `rain`, `storm` or `snow` (rain wets the ground, a storm has lightning, snow settles on roofs, and you hear them). `"fog"` is how thick the air is: `0` none, `1` normal, `2` early morning or a secret. `"glow"` is how much bright things shine. Use them on purpose: mist for a mystery, rain for a loss, a clear morning for the turn. If a building, tree or animal still looks pasted on in `reel look`, raise `fog` or put it further back.
+
 **Wind and air.** Outside, trees, grass and washing move, and leaves and dust blow past. `"wind": 0` is still, `2` is a storm coming. `"air": false` takes away the specks in the light.
 
 **Depth.** Something soft hangs in front of the lens in most shots. Choose it with `"near": [{ "use": "bush", "side": "left" }]`, look over somebody's shoulder with `"near": [{ "who": "otieno", "side": "right" }]`, or turn it off with `"near": []`. `"focus": [{ "on": "watching", "to": "people" }]` pulls the sharpness between `people`, `back` and `near`. `"snap": [{ "on": "gone" }]` jumps in. `"sway": 2` is a nervous hand-held camera.
@@ -125,6 +127,17 @@ A move is a row of held poses, each with `for` (seconds), and any of `x`, `y` (m
 **Full places.** The more people and things in a scene, the better it looks. Public places fill themselves with passers-by who walk, talk, carry things and check their phones: a market gets 14, a street 11, a shop or office 5, a home none, and fewer at night. Everyone is dressed differently and most take after the people of your story. Set `"crowd": 20` for a festival or `0` for somebody alone. In places tagged `long ago` (`old-cairo`, `desert-caravan`), or with `"old": true`, they wear robes, turbans and headscarves and nobody has a phone. For a big number, let your own characters pour in one after another.
 
 **Soft lines.** Edges are thin and take a darker shade of the paper's own colour. No black line round people or things. Set `lineColor` in `look.json` only if you want one colour for all.
+
+**Show it, don't just say it (B-roll).** A story is not one person talking to the camera for a minute. While the voice carries on, cut to the thing it talks about: the train rushing past, the bowl of soup, the coins on the table, the red lamp. About a third to half of all shots, each 1.5 to 3 seconds. Split one sentence over several shots: it is recorded in one go, so it still flows. Give the shot a free camera and leave out the people:
+
+```json
+{ "set": "red-gates", "people": [], "view": { "from": [0, 1.35, 1.2], "at": [0, 1.5, -8], "to": [0.1, 1.5, -13], "toAt": [0, 1.7, -24], "fov": 58 },
+  "say": [{ "by": "tangeni", "text": "I climbed two hours under thousands of red gates," }] }
+```
+
+`from` is where the camera stands and `at` what it looks at, both [sideways, up, towards the camera] in metres from the shot's spot. With `to` and `toAt` it glides there during the shot. `fov` 30 is a close-up lens, 60 is wide. Whoever speaks may be out of the picture. To show memories, lost things or proof, drop prints on the screen: `"photos": [{ "src": "photos/pole.jpg", "on": "pole", "at": [0.5, 0.42], "size": 0.6, "turn": 4 }]`. `reel look` prints `NO B-ROLL` when people talk for too long without one.
+
+**Look for a free model before you draw.** Animals, cars and machines are hard to draw well. First search opengameart.org, poly.pizza and polyhaven.com for one marked CC0, look at its picture next to a photo of the real thing, and name its maker in the asset. `sika-deer` is made that way: a real skeleton, so it bows, grazes, nibbles and gallops by its `pose`. Anything can move by itself: give its group `userData={{ step: (seconds) => … }}`.
 
 **Nothing stands still.** People you give nothing to do shift their weight, look around and change how they stand. Whoever speaks bobs with the words. Cars pass on every road behind the story (`"traffic": false` stops them), and the camera always drifts. That is the floor, not the acting: you still act out every sentence, with something new at least every 2 seconds.
 
@@ -162,7 +175,7 @@ End on the presenter in front of a board. They fill the lower part of the pictur
 
 ## Tell it like a story
 
-One thought runs into the next, like a friend who can't wait to tell you. All lines of one voice are recorded in a single take and brought to about 205 words a minute, so leave `pace` out unless you want something else. Pauses belong in two places only: the turn, and just before the last line.
+One thought runs into the next, like a friend who can't wait to tell you. All lines of one voice are recorded in a single take and are never sped up by more than 5%, so leave `pace` out. Aim for about 180 to 205 words a minute by casting a lively voice: search the whole library for "conversational" or "storyteller", try three with the same two lines from your script, one funny and one serious, and keep the one that sounds like a person talking to a friend. Give a direction in brackets only where the story turns, two or three in a whole film. Pauses belong in two places only: the turn, and just before the last line.
 
 Build it in this order: **a named person in trouble** (first sentence) → where and when → how the thing works, step by step → a quiet, dark turn: what it was really about → how it was solved → a number → "So here's our take", in three short pieces → a last line that returns to the person from the start. Around 200 to 300 words. Change the picture every two to four seconds.
 
@@ -216,9 +229,13 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 | `english` | the accent of the voices: `british`, `american`, `nigerian`... Used with ElevenLabs for everyone without a `voice` of their own |
 | `accent` | colour of the word being spoken |
 | `captions` | `false` turns them off |
-| `pace` | speed of the voices. Leave it out: the voice is brought to about 205 words a minute. `"take": false` records line by line instead |
+| `pace` | speed of the voices. Leave it out: a voice is helped along by 5% at most. `"take": false` records line by line instead |
+| `breath` | the longest silence inside a voice, 0.2 seconds. Raise it for a slow, sad film. This makes a story quick without speeding up the voice. Word endings are kept whole: listen to every last word once |
+| `textSize` | size of the words on the picture, 1 is normal |
+| `effectVolume`, `placeVolume` | effects and place sounds, louder or softer than normal (1) |
 | `music`, `musicVolume` | `curious`, `warm`, `tense`, `sad`, a sound file in the reel's folder, or `none`; volume 0.12 unless you say otherwise |
 | `places`, `placeVolume` | `false` turns the sound of the places off; 1 is normal |
+| `weather`, `fog`, `glow` | the air of the place, see "Air, light and weather". For the whole reel or one shot |
 | `wear`, `wind`, `air`, `sway`, `drama`, `crowd` | see "Make it feel real". Also for one shot |
 
 | For a shot | |
@@ -238,11 +255,13 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 | `say` | lines in order: `by` (a person in this shot, or `narrator`), `text`, and `audio` for your own recording |
 | `hold` | shortest length in seconds, for a shot without words |
 | `sound` | a sound effect file in the reel's folder |
+| `view`, `photos` | a free camera and prints on the screen, see "Show it, don't just say it" |
+| `ambience` | how this place sounds, in words: `"Busy night food stall: sizzling, clinking bowls, people laughing"`. Works in a set file too. Every shot has a place sound: a film without one feels dead |
 | `fx` | sounds asked for in words: `on`, `sound`, `seconds`, `volume` |
 | `board` | the presenter's board, see "The board" |
 | `old` | `true` dresses the passers-by for a story from long ago |
 | `traffic`, `dust` | `false` turns off passing cars, or the dust behind a car |
-| `add` | extra assets: `use`, `at` [sideways, towards the camera] or [sideways, up, towards the camera], `turn`, `size`, `props`. With `on` it pops up at that moment |
+| `add` | extra assets: `use`, `at` [sideways, towards the camera] or [sideways, up, towards the camera], `turn`, `size`, `props`. With `on` it pops up at that moment, with `off` it is gone at that moment. `"pop": false` makes it appear at once, to swap one version of a thing for another. `slide` [sideways, towards the camera] moves it that far, starting at `slideOn`, over `slideFor` seconds: a train that leaves, a car that drives past |
 | `all` | the same `do` for everyone in the shot: `{ "on": "home", "act": "dance" }` |
 | `spot`, `turn` | another place in the set [x, z], and degrees to turn the view |
 

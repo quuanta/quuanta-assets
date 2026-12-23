@@ -29,6 +29,7 @@ const worn = (m: THREE.MeshStandardMaterial, wear: number, dust: string, sway: n
    float top = smoothstep(.6, 1., wN.y) * (.10 + .22 * mid) * step(.05, wP.y);
    diffuseColor.rgb = mix(diffuseColor.rgb, wDust, clamp((low * .62 + top) * k, 0., .72));
    diffuseColor.rgb *= 1. - clamp((runs + blot) * k, 0., .5);
+   diffuseColor.rgb *= 1. - side * smoothstep(1.1, 0., wP.y) * .3; // light does not reach the corner where a wall meets the ground
    diffuseColor.rgb *= 1. + (fine - .5) * .13 * k; }`);
   };
   c.customProgramCacheKey = () => `worn${wear}${sway}`; return c;
