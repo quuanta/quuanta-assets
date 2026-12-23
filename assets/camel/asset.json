@@ -1,0 +1,33 @@
+{
+  "name": "camel",
+  "title": "Camel with a caravan load",
+  "tags": [
+    "animal",
+    "desert",
+    "travel",
+    "caravan",
+    "history"
+  ],
+  "marks": [
+    "one woolly hump",
+    "long U-shaped neck held high",
+    "head tipped up with heavy lips",
+    "knobbly knees and wide flat feet",
+    "striped bags on both sides"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Desert_camel_in_Jahra.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

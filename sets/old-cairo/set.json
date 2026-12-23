@@ -1,0 +1,452 @@
+{
+ "name": "old-cairo",
+ "title": "Old Cairo by the north gate",
+ "tags": [
+  "city",
+  "market",
+  "history",
+  "egypt",
+  "desert",
+  "street"
+ ],
+ "sky": [
+  "#5C96CC",
+  "#F7DDB0"
+ ],
+ "sun": {
+  "from": [
+   -0.75,
+   0.62,
+   0.6
+  ],
+  "color": "#FFDFA8",
+  "power": 3.7,
+  "soft": 1.1
+ },
+ "haze": {
+  "color": "#F0D5A6",
+  "near": 26,
+  "far": 120
+ },
+ "camera": {
+  "from": [
+   4.2,
+   2.4,
+   15.5
+  ],
+  "at": [
+   -0.6,
+   2.6,
+   -6
+  ],
+  "fov": 44
+ },
+ "ground": [
+  {
+   "kind": "sand",
+   "size": [
+    240,
+    200
+   ],
+   "color": "#D2A86E"
+  },
+  {
+   "kind": "sand",
+   "at": [
+    0,
+    -4
+   ],
+   "size": [
+    10,
+    44
+   ],
+   "y": 0.01,
+   "color": "#C3935C",
+   "soft": true
+  }
+ ],
+ "items": [
+  {
+   "use": "bab-al-futuh",
+   "at": [
+    0,
+    -26
+   ]
+  },
+  {
+   "use": "market-stall",
+   "at": [
+    -7.6,
+    3
+   ],
+   "turn": 62,
+   "props": {
+    "cloth1": "#8E3B2E",
+    "cloth2": "#E9D3A2",
+    "money": ""
+   }
+  },
+  {
+   "use": "market-stall",
+   "at": [
+    -8.4,
+    -3
+   ],
+   "turn": 78,
+   "props": {
+    "cloth1": "#2F5B78",
+    "cloth2": "#EAD9B4",
+    "money": ""
+   }
+  },
+  {
+   "use": "market-stall",
+   "at": [
+    -8.6,
+    -9
+   ],
+   "turn": 88,
+   "props": {
+    "cloth1": "#7A6A2E",
+    "cloth2": "#F0E2C0",
+    "money": ""
+   }
+  },
+  {
+   "use": "market-stall",
+   "at": [
+    7.6,
+    1
+   ],
+   "turn": -66,
+   "props": {
+    "cloth1": "#6E3558",
+    "cloth2": "#EAD3B0",
+    "money": ""
+   }
+  },
+  {
+   "use": "market-stall",
+   "at": [
+    8.4,
+    -5.2
+   ],
+   "turn": -80,
+   "props": {
+    "cloth1": "#3E6A46",
+    "cloth2": "#E9D9B0",
+    "money": ""
+   }
+  },
+  {
+   "use": "market-stall",
+   "at": [
+    8.6,
+    -11.4
+   ],
+   "turn": -88,
+   "props": {
+    "cloth1": "#A8552A",
+    "cloth2": "#F0DDB4",
+    "money": ""
+   }
+  },
+  {
+   "use": "camel",
+   "at": [
+    -3.6,
+    -13.5
+   ],
+   "turn": -60,
+   "props": {
+    "rug": "#9E2F2B",
+    "stripe": "#E8C05A",
+    "color": "#C99B62"
+   }
+  },
+  {
+   "use": "camel",
+   "at": [
+    4.2,
+    -12.6
+   ],
+   "turn": -115,
+   "props": {
+    "rug": "#2E5C7A",
+    "stripe": "#F0E2C0",
+    "color": "#B8864E"
+   }
+  },
+  {
+   "use": "camel",
+   "at": [
+    -4.6,
+    -7.2
+   ],
+   "turn": -20,
+   "props": {
+    "rug": "#7A3A6A",
+    "stripe": "#E8A83A",
+    "color": "#D9B27C"
+   }
+  },
+  {
+   "use": "camel",
+   "at": [
+    4.4,
+    -17.4
+   ],
+   "turn": -100,
+   "props": {
+    "rug": "#3E6A46",
+    "stripe": "#EAD9A0",
+    "color": "#A87848"
+   }
+  },
+  {
+   "use": "rug",
+   "at": [
+    -3.4,
+    0.012,
+    1.8
+   ],
+   "turn": 14
+  },
+  {
+   "use": "rug",
+   "at": [
+    4,
+    0.012,
+    -1.6
+   ],
+   "turn": -20
+  },
+  {
+   "use": "donkey-cart",
+   "at": [
+    -6,
+    8
+   ],
+   "turn": 150
+  },
+  {
+   "use": "palm-tree",
+   "at": [
+    -13,
+    -6
+   ],
+   "props": {
+    "seed": 1
+   }
+  },
+  {
+   "use": "palm-tree",
+   "at": [
+    -14.5,
+    -14
+   ],
+   "size": 1.2,
+   "props": {
+    "seed": 2
+   }
+  },
+  {
+   "use": "palm-tree",
+   "at": [
+    13.4,
+    -7
+   ],
+   "size": 1.1,
+   "props": {
+    "seed": 3
+   }
+  },
+  {
+   "use": "palm-tree",
+   "at": [
+    15.5,
+    -15
+   ],
+   "size": 1.25,
+   "props": {
+    "seed": 4
+   }
+  },
+  {
+   "use": "palm-tree",
+   "at": [
+    13,
+    3
+   ],
+   "props": {
+    "seed": 5
+   }
+  },
+  {
+   "use": "goat",
+   "at": [
+    -4.9,
+    5.4
+   ],
+   "turn": 20
+  },
+  {
+   "use": "goat",
+   "at": [
+    -5.9,
+    4.9
+   ],
+   "turn": 80,
+   "props": {
+    "color": "#3E2E24",
+    "patch": "#EDE4D2"
+   }
+  },
+  {
+   "use": "rock",
+   "scatter": {
+    "n": 22,
+    "area": [
+     -16,
+     -20,
+     16,
+     12
+    ],
+    "clear": [
+     [
+      -5,
+      -20,
+      5,
+      9
+     ]
+    ],
+    "size": [
+     0.12,
+     0.35
+    ]
+   }
+  },
+  {
+   "use": "market-stall",
+   "at": [
+    -10.8,
+    -15
+   ],
+   "turn": 84,
+   "props": {
+    "cloth1": "#6E3558",
+    "cloth2": "#EAD3B0",
+    "money": ""
+   }
+  },
+  {
+   "use": "market-stall",
+   "at": [
+    11,
+    -17
+   ],
+   "turn": -84,
+   "props": {
+    "cloth1": "#8E3B2E",
+    "cloth2": "#E9D3A2",
+    "money": ""
+   }
+  },
+  {
+   "use": "produce-crate",
+   "at": [
+    -5.7,
+    1.2
+   ],
+   "turn": 20,
+   "props": {
+    "food": "onion"
+   }
+  },
+  {
+   "use": "produce-crate",
+   "at": [
+    5.6,
+    -1.2
+   ],
+   "turn": -24,
+   "props": {
+    "food": "tomato"
+   }
+  },
+  {
+   "use": "produce-crate",
+   "at": [
+    6,
+    -3.1
+   ],
+   "turn": 8,
+   "props": {
+    "food": "onion"
+   }
+  },
+  {
+   "use": "camel",
+   "at": [
+    6.4,
+    5.2
+   ],
+   "turn": -150,
+   "props": {
+    "rug": "#2E5C7A",
+    "stripe": "#F0E2C0",
+    "color": "#B8864E"
+   }
+  },
+  {
+   "use": "rug",
+   "at": [
+    -4.2,
+    0.012,
+    -1.6
+   ],
+   "turn": -8
+  },
+  {
+   "use": "rug",
+   "at": [
+    3.6,
+    0.012,
+    -6
+   ],
+   "turn": 12
+  },
+  {
+   "use": "grass-tuft",
+   "scatter": {
+    "n": 24,
+    "area": [
+     -20,
+     -22,
+     20,
+     10
+    ],
+    "clear": [
+     [
+      -7,
+      -22,
+      7,
+      10
+     ]
+    ],
+    "size": [
+     0.5,
+     1
+    ]
+   }
+  }
+ ],
+ "history": [
+  {
+   "version": 1,
+   "by": "quuanta",
+   "date": "2026-12-23",
+   "change": "first version"
+  }
+ ]
+}

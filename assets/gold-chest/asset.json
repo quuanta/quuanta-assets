@@ -1,0 +1,30 @@
+{
+  "name": "gold-chest",
+  "title": "Open chest of gold",
+  "tags": [
+    "money",
+    "history",
+    "gold",
+    "market"
+  ],
+  "marks": [
+    "heaped gold coins and bars",
+    "iron straps with studs",
+    "arched lid thrown open"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Mansa_Musa"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}
