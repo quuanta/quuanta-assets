@@ -1,0 +1,31 @@
+{
+  "name": "ice-blocks",
+  "title": "Stack of factory ice",
+  "tags": [
+    "ice",
+    "factory",
+    "cold",
+    "food"
+  ],
+  "marks": [
+    "long clear blocks with a white core",
+    "wooden slats",
+    "cold air falling off",
+    "iron tongs"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Kolmannskuppe_Eisfabrik.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}

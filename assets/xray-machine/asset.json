@@ -1,0 +1,31 @@
+{
+  "name": "xray-machine",
+  "title": "X-ray machine, about 1910",
+  "tags": [
+    "hospital",
+    "health",
+    "history",
+    "machine"
+  ],
+  "marks": [
+    "wooden cabinet with brass dials",
+    "two copper coils",
+    "glowing glass tube on an arm",
+    "screen that shows ribs"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/Category:Historical_X-ray_equipment"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}

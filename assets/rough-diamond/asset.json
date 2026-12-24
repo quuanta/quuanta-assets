@@ -1,0 +1,32 @@
+{
+  "name": "rough-diamond",
+  "title": "Rough diamond in the sand",
+  "tags": [
+    "diamond",
+    "gem",
+    "mining",
+    "desert",
+    "close-up"
+  ],
+  "marks": [
+    "pale eight-sided crystal",
+    "rounded steps on its faces",
+    "grit and pebbles round it",
+    "sparks of light that come and go"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/File:Rough_diamond.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "station-sign",
+  "title": "Station board of a desert town",
+  "tags": [
+    "sign",
+    "rail",
+    "desert",
+    "history",
+    "kolmanskop"
+  ],
+  "marks": [
+    "long white board with old lettering",
+    "two red posts with slanting legs",
+    "sand at the feet"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Kolmannskuppe_02.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}
