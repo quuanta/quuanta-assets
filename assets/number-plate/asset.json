@@ -1,0 +1,32 @@
+{
+  "name": "number-plate",
+  "title": "Namibian number plate",
+  "tags": [
+    "vehicle",
+    "sign",
+    "law",
+    "road"
+  ],
+  "marks": [
+    "amber plate with a black line just inside the edge",
+    "tall narrow pressed letters",
+    "N, the number, then the town letters",
+    "black holder, two screws",
+    "parts light up; can turn blue; can carry a code"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Namibia"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}
