@@ -1,0 +1,31 @@
+{
+  "name": "namib-map",
+  "title": "Parchment map of the Namib coast",
+  "tags": [
+    "map",
+    "travel",
+    "history",
+    "namibia",
+    "sea"
+  ],
+  "marks": [
+    "coast from Namibia to Cape Town",
+    "the Orange River",
+    "a steamship or a red road that draws itself"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Namibia_location_map.svg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}

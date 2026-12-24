@@ -1,0 +1,32 @@
+{
+  "name": "skittle-alley",
+  "title": "Skittle alley with nine pins",
+  "tags": [
+    "game",
+    "casino",
+    "history",
+    "inside",
+    "sport"
+  ],
+  "marks": [
+    "long polished lane",
+    "nine turned pins, the king in the middle",
+    "wooden ball",
+    "padded back wall"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Nine-pin_bowling"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}

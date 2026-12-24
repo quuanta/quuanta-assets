@@ -1,0 +1,33 @@
+{
+  "name": "sand-room",
+  "title": "Room filled with desert sand",
+  "tags": [
+    "ruin",
+    "desert",
+    "kolmanskop",
+    "inside",
+    "history"
+  ],
+  "marks": [
+    "peeling blue plaster",
+    "two doorways one behind the other",
+    "a door off its hinge",
+    "sand that pours through and rises"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/File:Kolmanskop.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kolmanskop_sand.jpg"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}

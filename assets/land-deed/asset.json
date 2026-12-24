@@ -1,0 +1,32 @@
+{
+  "name": "land-deed",
+  "title": "Claim deed with a brass stamp",
+  "tags": [
+    "paper",
+    "law",
+    "business",
+    "money",
+    "close-up"
+  ],
+  "marks": [
+    "old paper with a double border",
+    "a signature",
+    "a heavy brass stamp with a wooden knob",
+    "a red round mark"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Rubber_stamp"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}
