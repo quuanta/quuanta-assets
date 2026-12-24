@@ -217,6 +217,16 @@ Record each person's whole part as one take anywhere you like (the ElevenLabs co
 
 `words` lists what is really said and when: `[["Namibia", 0.12, 0.61], ...]`. With `takes`, every speaker needs one. The script keeps the right spelling (`N 007 W`), while the recording can be asked for the way it sounds (`N double-oh seven W`).
 
+## Look again at the finished film
+
+Stills hide these. Pull two pictures a second out of the mp4 and check each line:
+
+- The thing the line names is in the picture while its word is spoken. A camera that "sees the plate" needs the plate in the shot, above the caption.
+- Nobody leaves before their word. `run` crosses the picture in under a second, so start it on the last word.
+- `panic` runs from side to side. In a close-up it cuts the face in half: use a pose there.
+- Every face fits, also at the back. An officer making an arrest does not smile.
+- Signs read from top to bottom in the order you say them.
+
 ## Give back
 
 This library gets better because every reel adds to it. **Each reel makes at least one new 3D asset its story needs, and improves at least one it uses.** Look at photos of the real thing before you draw, and never use a plain box. `reel give` shows what you have. Then follow [CONTRIBUTING.md](CONTRIBUTING.md) to check it and, once the person agrees, send it in. Their characters, script and voices stay private: `my-cast/` and `my-reels/` are never sent.
