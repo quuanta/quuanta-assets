@@ -1,0 +1,33 @@
+{
+  "name": "phone-mast",
+  "title": "Mobile phone mast",
+  "tags": [
+    "street",
+    "technology",
+    "tower",
+    "outside",
+    "network"
+  ],
+  "marks": [
+    "tall steel lattice that narrows upwards",
+    "white panel antennas in three directions",
+    "round dishes",
+    "red lamp on top",
+    "locked cabin at its foot"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Cell_site"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}

@@ -153,6 +153,9 @@ A move is a row of held poses, each with `for` (seconds), and any of `x`, `y` (m
 - **One small thing can carry a story.** Show the stone, the paper, the signpost on its own, close, in the very shot where the words name it, and let the last shot come back to it.
 - **Objects tell the joke and the idea.** Gold got cheap: a goat stands on a heap of it. The price falls: the number drops off the board. Twelve years: twelve scratches on a wall. A journey: a road that draws itself on a map. If a line is only faces, find its object, and draw it if it's missing.
 - **Show the turning point.** The moment the whole story hangs on gets its own object and its own sound, never just a worried face.
+- **Compare a hard idea with something the viewer uses every day, then build that thing.** "Data is a service" is a lecture. An empty seat in a shared taxi, taken out and put up for sale the next day, is understood in two seconds. Keep that object and bring it back when the idea returns.
+- **Look where the tool points.** Scissors go to the hair, not the eye. Put the working person on a crate or lower the other one until the hand reaches the right place, then check it with `reel strip`.
+- **Check the seconds against the voice.** Things that move at a set second (`at`, `secs`, `gone`) are guesses until the voice is recorded. Compare them with the word times in `voice/*-heard.json`, correct them and run `reel make` again: only those shots are drawn again.
 - **End where you began**, changed: the king in a crowd of gold, then alone with an empty purse.
 
 Learn how good channels do it, never copy their look, characters or stories: the people and the paper style here stay ours.

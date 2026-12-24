@@ -1,0 +1,31 @@
+{
+  "name": "official-notice",
+  "title": "Government notice board",
+  "tags": [
+    "sign",
+    "law",
+    "office",
+    "story"
+  ],
+  "marks": [
+    "white sheet pinned on a dark board",
+    "heading in a coloured band",
+    "numbered lines",
+    "a red pen ring round the line that matters"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Government_gazette"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}
