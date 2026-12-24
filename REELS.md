@@ -222,6 +222,8 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 - **Show it.** If the words say orange, there is an orange in the picture.
 - **People only move their mouths for their own words.** The narrator is never in the picture.
 - With ElevenLabs you can direct the voice: `[whispering] They never told us.` The words in brackets are not spoken or shown.
+- **Every voice carries the energy and drama of its picture.** Give every character line a strong direction that fits the face: `[furious, shouting] But I PAID for that!`, `[calling out loud to the street] Katutura! Khomasdal!`. A bare line comes out flat. Direct the narrator too, at each turn of the story: six to nine times in a film.
+- **Write what people really say there.** Ask somebody local, or listen. A Windhoek taxi driver doesn't shout "Last seat!", but "Katutura! Khomasdal! Sister, where?"
 - **One kind of English, all the way through.** Voice accent, spelling and captions match the viewers: `"english": "british"` (or `american`, `nigerian`, `indian`...) picks voices with that accent, and you spell to match: colour, centre, neighbour, kilometres. A foreign accent or mixed spelling is hard work for people with dyslexia.
 - **People sound like who they are.** A Kenyan shopkeeper, a German boss and an Indian engineer don't share one voice. Put `"from": "kenyan"` in a person's file and they get a voice from there. The narrator and each speaker sound different.
 - **Swearing is allowed where a real person would.** Write it `*like this*`: a tone covers it and the caption shows `#@%!`.
