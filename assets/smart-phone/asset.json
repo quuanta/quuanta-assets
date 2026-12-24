@@ -1,0 +1,31 @@
+{
+  "name": "smart-phone",
+  "title": "Smartphone with a data tank",
+  "tags": [
+    "phone",
+    "money",
+    "technology",
+    "hand"
+  ],
+  "marks": [
+    "thin rounded slab",
+    "camera hole at the top",
+    "side buttons",
+    "screen shows how much data is left and drains"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Smartphone"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}

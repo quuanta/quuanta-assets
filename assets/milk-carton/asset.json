@@ -1,0 +1,31 @@
+{
+  "name": "milk-carton",
+  "title": "Milk carton gone sour",
+  "tags": [
+    "food",
+    "kitchen",
+    "shop",
+    "home"
+  ],
+  "marks": [
+    "one litre carton with a folded roof",
+    "blue label",
+    "best before date",
+    "green smell when it is sour"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Gable_top"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}

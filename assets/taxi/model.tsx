@@ -1,6 +1,6 @@
 // Taxi v2: a rounded three-box sedan with real wheel arches, seats you can see into and a roof that lifts off.
 // Front is +x, the driver sits on the right (+z). The belt line is at y 1.0: seat characters so their chins clear it.
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { V3 } from '../../kit/core';
 import { tm } from '../../kit/core';
@@ -42,14 +42,16 @@ const Wheel: React.FC<{ p: V3; spin: number }> = ({ p, spin }) => {
 };
 const Bar: React.FC<{ a: V3; b: V3; w: number; m: THREE.Material }> = ({ a, b, w, m }) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const q = useMemo(() => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize()), [a.join(), b.join()]); return <group position={[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]} quaternion={q}><RBox p={[0, 0, 0]} a={[w, d + 0.04, 0.07]} m={m} r={0.025} /></group>; };
 
-const Taxi: React.FC<{ p?: V3; r?: number; c?: string; num?: string; open?: boolean; lift?: number; spin?: number; lights?: boolean; brake?: boolean; lit?: number[]; dip?: number }> = ({ p = [0, 0, 0], r = 0, c = '#E4573A', num = '2117', open = true, lift = 0, spin = 0, lights = false, brake = false, lit = [], dip = 0 }) => {
+const Taxi: React.FC<{ p?: V3; r?: number; c?: string; num?: string; open?: boolean; lift?: number; spin?: number; lights?: boolean; brake?: boolean; lit?: number[]; dip?: number; gone?: number }> = ({ p = [0, 0, 0], r = 0, c = '#E4573A', num = '2117', open = true, lift = 0, spin = 0, lights = false, brake = false, lit = [], dip = 0, gone = -1 }) => {
+  // gone: the second when the glowing seats leave with the trip. Before that they pulse, so the eye finds them.
+  const wait = useRef<(THREE.Group | null)[]>([]), step = (s: number) => wait.current.forEach((o) => { if (!o) return; const q = gone < 0 ? -1 : s - gone; o.visible = q < 0.18; o.scale.setScalar(q > 0 ? Math.max(0.01, 1 - q / 0.18) : 1 + 0.05 * Math.abs(Math.sin(s * 5))); });
   const bg = useMemo(bodyGeo, []), cg = useMemo(cabinGeo, []);
   const paint = tm('taxi2_body', paintT(c), { rough: 0.34, metal: 0.12, env: 1.5, noBump: true }), plain = tm('taxi2_plain', null, { color: c, rough: 0.34, metal: 0.12, env: 1.5 }), rub = tm('taxi2_rub', null, { color: '#34323A', rough: 0.85 }), cloth = tm('taxi2_seat', clothT(), { rough: 0.95 });
   const gold = tm('taxi2_lit', null, { color: '#FFD24A', emissive: '#FFB82A', emi: 0.55, rough: 0.7 }), glass = tm('taxi2_glass', null, { color: '#3A5468', rough: 0.08, metal: 0.4, env: 1.8 });
   const seat = (i: number) => (lit.includes(i) ? gold : cloth);
-  const Seat = ({ x, z, w, i }: { x: number; z: number; w: number; i: number }) => <group position={[x, 0, z]}><RBox p={[0.02, 1.03, 0]} a={[0.46, 0.14, w]} m={seat(i)} r={0.06} /><group position={[-0.26, 1.2, 0]} rotation={[0, 0, 0.16]}><RBox p={[0, 0, 0]} a={[0.13, 0.42, w]} m={seat(i)} r={0.06} /><RBox p={[0, 0.27, 0]} a={[0.1, 0.13, w * 0.55]} m={seat(i)} r={0.045} /></group></group>;
+  const Seat = ({ x, z, w, i }: { x: number; z: number; w: number; i: number }) => <group position={[x, 0, z]} ref={(o) => { if (lit.includes(i)) wait.current[i] = o; }}><RBox p={[0.02, 1.03, 0]} a={[0.46, 0.14, w]} m={seat(i)} r={0.06} /><group position={[-0.26, 1.2, 0]} rotation={[0, 0, 0.16]}><RBox p={[0, 0, 0]} a={[0.13, 0.42, w]} m={seat(i)} r={0.06} /><RBox p={[0, 0.27, 0]} a={[0.1, 0.13, w * 0.55]} m={seat(i)} r={0.045} /></group></group>;
   return (
-    <group position={p} rotation={[0, r, 0]}>
+    <group position={p} rotation={[0, r, 0]} userData={{ step }}>
       {[[WX, 0.8], [WX, -0.8], [-WX, 0.8], [-WX, -0.8]].map(([x, z], i) => <Wheel key={i} p={[x, WR, z]} spin={spin} />)}
       <group rotation={[0, 0, dip]}>
         <mesh geometry={bg} material={[paint, plain]} castShadow receiveShadow />

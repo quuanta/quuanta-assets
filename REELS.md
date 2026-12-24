@@ -153,6 +153,9 @@ A move is a row of held poses, each with `for` (seconds), and any of `x`, `y` (m
 - **One small thing can carry a story.** Show the stone, the paper, the signpost on its own, close, in the very shot where the words name it, and let the last shot come back to it.
 - **Objects tell the joke and the idea.** Gold got cheap: a goat stands on a heap of it. The price falls: the number drops off the board. Twelve years: twelve scratches on a wall. A journey: a road that draws itself on a map. If a line is only faces, find its object, and draw it if it's missing.
 - **Show the turning point.** The moment the whole story hangs on gets its own object and its own sound, never just a worried face.
+- **Compare a hard idea with something the viewer uses every day, then build that thing.** "Data is a service" is a lecture. An empty seat in a shared taxi, taken out and put up for sale the next day, is understood in two seconds. Keep that object and bring it back when the idea returns.
+- **Look where the tool points.** Scissors go to the hair, not the eye. Put the working person on a crate or lower the other one until the hand reaches the right place, then check it with `reel strip`.
+- **Check the seconds against the voice.** Things that move at a set second (`at`, `secs`, `gone`) are guesses until the voice is recorded. Compare them with the word times in `voice/*-heard.json`, correct them and run `reel make` again: only those shots are drawn again.
 - **End where you began**, changed: the king in a crowd of gold, then alone with an empty purse.
 
 Learn how good channels do it, never copy their look, characters or stories: the people and the paper style here stay ours.
@@ -219,6 +222,8 @@ This library gets better because every reel adds to it. **Each reel makes at lea
 - **Show it.** If the words say orange, there is an orange in the picture.
 - **People only move their mouths for their own words.** The narrator is never in the picture.
 - With ElevenLabs you can direct the voice: `[whispering] They never told us.` The words in brackets are not spoken or shown.
+- **Every voice carries the energy and drama of its picture.** Give every character line a strong direction that fits the face: `[furious, shouting] But I PAID for that!`, `[calling out loud to the street] Katutura! Khomasdal!`. A bare line comes out flat. Direct the narrator too, at each turn of the story: six to nine times in a film.
+- **Write what people really say there.** Ask somebody local, or listen. A Windhoek taxi driver doesn't shout "Last seat!", but "Katutura! Khomasdal! Sister, where?"
 - **One kind of English, all the way through.** Voice accent, spelling and captions match the viewers: `"english": "british"` (or `american`, `nigerian`, `indian`...) picks voices with that accent, and you spell to match: colour, centre, neighbour, kilometres. A foreign accent or mixed spelling is hard work for people with dyslexia.
 - **People sound like who they are.** A Kenyan shopkeeper, a German boss and an Indian engineer don't share one voice. Put `"from": "kenyan"` in a person's file and they get a voice from there. The narrator and each speaker sound different.
 - **Swearing is allowed where a real person would.** Write it `*like this*`: a tone covers it and the caption shows `#@%!`.

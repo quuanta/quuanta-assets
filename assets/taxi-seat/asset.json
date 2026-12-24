@@ -1,0 +1,32 @@
+{
+  "name": "taxi-seat",
+  "title": "Loose car seat",
+  "tags": [
+    "taxi",
+    "furniture",
+    "street",
+    "vehicle"
+  ],
+  "marks": [
+    "grey-blue cloth with stitched lines",
+    "raised side pads",
+    "headrest on two steel pins",
+    "steel rails with bolt holes",
+    "red belt buckle"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Car_seat"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}

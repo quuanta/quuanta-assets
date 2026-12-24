@@ -1,0 +1,31 @@
+{
+  "name": "alarm-clock",
+  "title": "Alarm clock at midnight",
+  "tags": [
+    "time",
+    "home",
+    "bedroom",
+    "story"
+  ],
+  "marks": [
+    "round dial on two feet",
+    "two bells and a hammer",
+    "thick black hands",
+    "the day printed on the dial"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Alarm_clock"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}

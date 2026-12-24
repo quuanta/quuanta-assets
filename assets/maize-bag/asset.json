@@ -1,0 +1,31 @@
+{
+  "name": "maize-bag",
+  "title": "Bag of maize meal",
+  "tags": [
+    "food",
+    "kitchen",
+    "shop",
+    "home"
+  ],
+  "marks": [
+    "stuffed paper sack with soft bulges",
+    "folded and stitched top",
+    "big red and yellow label with a maize cob",
+    "sinks as it is eaten"
+  ],
+  "references": [
+    "https://en.wikipedia.org/wiki/Cornmeal"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}
