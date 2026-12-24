@@ -23,7 +23,7 @@
     "open": true
   },
   "onGround": true,
-  "version": 2,
+  "version": 3,
   "score": 85,
   "history": [
     {
@@ -37,6 +37,12 @@
       "by": "quuanta",
       "date": "2026-12-24",
       "change": "glowing seats pulse and can leave with the trip (gone)"
+    },
+    {
+      "version": 3,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "true plate lettering, any town and colour; two taxis can have different numbers"
     }
   ]
 }

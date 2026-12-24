@@ -1,0 +1,31 @@
+{
+  "name": "cell-bars",
+  "title": "Prison bars with a gate",
+  "tags": [
+    "law",
+    "inside",
+    "metal",
+    "story"
+  ],
+  "marks": [
+    "round bars",
+    "flat cross straps with rivets",
+    "sliding gate with a heavy lock",
+    "worn grey paint, some rust"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/Category:Prison_cells"
+  ],
+  "props": {},
+  "onGround": true,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-24",
+      "change": "first version"
+    }
+  ]
+}

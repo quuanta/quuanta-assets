@@ -206,6 +206,17 @@ Build it in this order: **a named person in trouble** (first sentence) → where
 
 **Faces must match.** Before drawing a real person, put a few photos next to each other and note the outline of the hair, the hairline, ears, glasses, beard, and the space between the eyes. Draw, compare, correct. For a big round afro use hair style `cloud`.
 
+## Voices without a key
+
+Record each person's whole part as one take anywhere you like (the ElevenLabs connector, a phone, another service) and hand it over in `reel.json`. Nothing is bought and no key is read:
+
+```json
+"takes": { "narrator": { "file": "takes/narrator.mp3", "words": "takes/narrator.json" } },
+"soundFiles": { "door slams": "sfx/door.mp3" }
+```
+
+`words` lists what is really said and when: `[["Namibia", 0.12, 0.61], ...]`. With `takes`, every speaker needs one. The script keeps the right spelling (`N 007 W`), while the recording can be asked for the way it sounds (`N double-oh seven W`).
+
 ## Give back
 
 This library gets better because every reel adds to it. **Each reel makes at least one new 3D asset its story needs, and improves at least one it uses.** Look at photos of the real thing before you draw, and never use a plain box. `reel give` shows what you have. Then follow [CONTRIBUTING.md](CONTRIBUTING.md) to check it and, once the person agrees, send it in. Their characters, script and voices stay private: `my-cast/` and `my-reels/` are never sent.

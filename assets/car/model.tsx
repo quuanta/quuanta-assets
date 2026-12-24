@@ -1,10 +1,8 @@
 // Private car, made from taxi v2 (no roof sign or number, any colour, Walvis Bay plate): a rounded three-box sedan with real wheel arches, seats you can see into and a roof that lifts off.
 // Front is +x, the driver sits on the right (+z). The belt line is at y 1.0: seat characters so their chins clear it.
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { V3 } from '../../kit/core';
-import { tm } from '../../kit/core';
-import { ct } from '../../kit/core';
+import { V3, tm, ct, gm, glowTex } from '../../kit/core';
 import { RBox } from '../../kit/shapes';
 
 export const SEATS: V3[] = [[0.42, 0, -0.42], [-0.62, 0, -0.52], [-0.62, 0, 0], [-0.62, 0, 0.52]];   // the four passengers: front, then the back row
@@ -23,7 +21,8 @@ const paintT = (c: string) => ct('car1_paint' + c, 2048, 512, (g, r) => {
   for (let i = 0; i < 9; i++) { g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 2; const x = r() * 2048, y = 140 + r() * 260; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30 + r() * 70, y + (r() - 0.5) * 20); g.stroke(); }
 });
 const numT = (n: string) => ct('car1_num' + n, 512, 256, (g) => { g.clearRect(0, 0, 512, 256); g.fillStyle = '#FFFFFF'; g.strokeStyle = '#1A161C'; g.lineWidth = 16; g.lineJoin = 'round'; g.textAlign = 'center'; g.font = '900 190px "InterLocal", "Helvetica Neue", Arial, sans-serif'; g.strokeText(n, 256, 196); g.fillText(n, 256, 196); });
-const plateT = (n: string) => ct('car1_plate' + n, 512, 116, (g) => { g.fillStyle = '#F6D21E'; g.fillRect(0, 0, 512, 116); g.strokeStyle = '#1A161C'; g.lineWidth = 8; g.strokeRect(5, 5, 502, 106); g.fillStyle = '#1A161C'; g.textAlign = 'center'; g.font = '900 84px "InterLocal", "Helvetica Neue", Arial, sans-serif'; g.fillText(`N ${n} WB`, 256, 88); });
+const plateT = (n: string, town: string, kind: string) => ct('car1_plate' + n + town + kind, 1024, 216, (g) => { const [bg, ink] = ({ blue: ['#1F5FB4', '#FFFFFF'], green: ['#1E8C5E', '#F4F6F0'] } as Record<string, string[]>)[kind] ?? ['#EDB210', '#17130F']; g.fillStyle = bg; g.fillRect(0, 0, 1024, 216); g.strokeStyle = ink; g.lineWidth = 8; g.beginPath(); g.roundRect(14, 14, 996, 188, 18); g.stroke(); g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 208px "DIN Condensed", "DIN Alternate", "Arial Narrow", Arial, sans-serif'; g.fillText(kind === 'green' ? `POL ${n}` : `N ${n} ${town}`, 512, 124, 940); });
+const polT = () => ct('car1_polT', 1376, 240, (g) => { g.clearRect(0, 0, 1376, 240); g.fillStyle = '#D8202A'; g.fillRect(0, 26, 1376, 56); g.fillStyle = '#1E3A78'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 104px "Arial Black", Arial, sans-serif'; g.fillText('POLICE', 688, 170, 700); });
 const signT = () => ct('car1_sign', 512, 192, (g) => { g.fillStyle = '#FFE14A'; g.fillRect(0, 0, 512, 192); g.fillStyle = '#1A161C'; g.textAlign = 'center'; g.font = '900 150px "InterLocal", "Helvetica Neue", Arial, sans-serif'; g.fillText('TAXI', 256, 148); });
 const clothT = () => ct('car1_cloth', 256, 256, (g, r) => { g.fillStyle = '#5E6A86'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 900; i++) { g.fillStyle = r() < 0.5 ? 'rgba(255,255,255,0.12)' : 'rgba(20,20,50,0.16)'; g.fillRect(r() * 256, r() * 256, 3, 3); } g.strokeStyle = 'rgba(20,20,50,0.35)'; g.lineWidth = 4; for (let x = 32; x < 256; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.stroke(); } });
 const bodyGeo = () => {
@@ -42,14 +41,16 @@ const Wheel: React.FC<{ p: V3; spin: number }> = ({ p, spin }) => {
 };
 const Bar: React.FC<{ a: V3; b: V3; w: number; m: THREE.Material }> = ({ a, b, w, m }) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const q = useMemo(() => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize()), [a.join(), b.join()]); return <group position={[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]} quaternion={q}><RBox p={[0, 0, 0]} a={[w, d + 0.04, 0.07]} m={m} r={0.025} /></group>; };
 
-const Taxi: React.FC<{ p?: V3; r?: number; c?: string; num?: string; open?: boolean; lift?: number; spin?: number; lights?: boolean; brake?: boolean; lit?: number[]; dip?: number }> = ({ p = [0, 0, 0], r = 0, c = '#E4573A', num = '2117', open = true, lift = 0, spin = 0, lights = false, brake = false, lit = [], dip = 0 }) => {
+const Taxi: React.FC<{ p?: V3; r?: number; c?: string; num?: string; open?: boolean; lift?: number; spin?: number; lights?: boolean; brake?: boolean; lit?: number[]; dip?: number; town?: string; plate?: 'yellow' | 'blue' | 'green'; police?: boolean }> = ({ p = [0, 0, 0], r = 0, c = '#E4573A', num = '2117', open = true, lift = 0, spin = 0, lights = false, brake = false, lit = [], dip = 0, town = 'WB', plate = 'yellow', police = false }) => {
+  // police: white with a red stripe and blue lamps that flash in turn, like the cars of the Namibian Police
+  const lamps = useRef<THREE.Group>(null), step = (t: number) => lamps.current?.children.forEach((o, i) => { o.visible = Math.floor(t * 5) % 2 === i; }); if (police) { c = '#F2F2EE'; plate = 'green'; }
   const bg = useMemo(bodyGeo, []), cg = useMemo(cabinGeo, []);
   const paint = tm('car1_body' + c, paintT(c), { rough: 0.34, metal: 0.12, env: 1.5, noBump: true }), plain = tm('car1_plain' + c, null, { color: c, rough: 0.34, metal: 0.12, env: 1.5 }), rub = tm('car1_rub', null, { color: '#34323A', rough: 0.85 }), cloth = tm('car1_seat', clothT(), { rough: 0.95 });
   const gold = tm('car1_lit', null, { color: '#FFD24A', emissive: '#FFB82A', emi: 0.55, rough: 0.7 }), glass = tm('car1_glass', null, { color: '#3A5468', rough: 0.08, metal: 0.4, env: 1.8 });
   const seat = (i: number) => (lit.includes(i) ? gold : cloth);
   const Seat = ({ x, z, w, i }: { x: number; z: number; w: number; i: number }) => <group position={[x, 0, z]}><RBox p={[0.02, 1.03, 0]} a={[0.46, 0.14, w]} m={seat(i)} r={0.06} /><group position={[-0.26, 1.2, 0]} rotation={[0, 0, 0.16]}><RBox p={[0, 0, 0]} a={[0.13, 0.42, w]} m={seat(i)} r={0.06} /><RBox p={[0, 0.27, 0]} a={[0.1, 0.13, w * 0.55]} m={seat(i)} r={0.045} /></group></group>;
   return (
-    <group position={p} rotation={[0, r, 0]}>
+    <group position={p} rotation={[0, r, 0]} userData={police ? { step } : {}}>
       {[[WX, 0.8], [WX, -0.8], [-WX, 0.8], [-WX, -0.8]].map(([x, z], i) => <Wheel key={i} p={[x, WR, z]} spin={spin} />)}
       <group rotation={[0, 0, dip]}>
         <mesh geometry={bg} material={[paint, plain]} castShadow receiveShadow />
@@ -63,7 +64,10 @@ const Taxi: React.FC<{ p?: V3; r?: number; c?: string; num?: string; open?: bool
           <RBox p={[0.72, 1.09, k * 1.03]} a={[0.1, 0.13, 0.17]} m={plain} r={0.045} /><RBox p={[0.72, 1.03, k * 0.95]} a={[0.05, 0.04, 0.12]} m={rub} r={0.015} />
           {[0.02, -0.82].map((x) => <RBox key={x} p={[x, 0.83, k * 0.965]} a={[0.19, 0.045, 0.035]} m={rub} r={0.015} />)}
         </group>)}
-        {[[2.19, 0], [-2.19, Math.PI]].map(([x, y]) => <mesh key={x} position={[x, 0.45, 0]} rotation={[0, Math.PI / 2 + y, 0]} material={tm('car1_pl' + num, plateT(num), { rough: 0.5, noBump: true })}><planeGeometry args={[0.56, 0.127]} /></mesh>)}
+        {[[2.19, 0], [-2.19, Math.PI]].map(([x, y]) => <mesh key={x} position={[x, 0.45, 0]} rotation={[0, Math.PI / 2 + y, 0]} material={tm('car1_pl' + num + town + plate, plateT(num, town, plate), { rough: 0.5, noBump: true })}><planeGeometry args={[0.56, 0.127]} /></mesh>)}
+        {police ? <>{[-1, 1].map((k) => <mesh key={k} position={[-0.02, 0.72, k * 0.969]} rotation={[0, k > 0 ? 0 : Math.PI, 0]} material={tm('car1_pol', polT(), { alpha: 0.4, rough: 0.5, noBump: true })}><planeGeometry args={[1.72, 0.3]} /></mesh>)}
+          <RBox p={[-0.2, 1.86, 0]} a={[0.26, 0.09, 1.1]} m={rub} r={0.03} />{[-1, 1].map((k) => <RBox key={k} p={[-0.2, 1.93, k * 0.33]} a={[0.22, 0.12, 0.4]} m={tm('car1_bl', null, { color: '#1E4AC8', emissive: '#1E4AFF', emi: 0.5, rough: 0.2 })} r={0.04} />)}
+          <group ref={lamps}>{[-1, 1].map((k) => <group key={k}><RBox p={[-0.2, 1.935, k * 0.33]} a={[0.235, 0.13, 0.415]} m={tm('car1_blon', null, { color: '#8AB4FF', emissive: '#4A8AFF', emi: 2.4, rough: 0.2 })} r={0.04} />{[-1, 1].map((q) => <mesh key={q} position={[-0.2 + q * 0.16, 1.95, k * 0.33]} rotation={[0, (q * Math.PI) / 2, 0]} material={gm('car1_blg', glowTex(), '#5A96FF', 0.8)}><planeGeometry args={[1.1, 1.1]} /></mesh>)}<mesh position={[-0.2, 1.95, k * 0.56]} rotation={[0, k > 0 ? 0 : Math.PI, 0]} material={gm('car1_blg', glowTex(), '#5A96FF', 0.8)}><planeGeometry args={[1.1, 1.1]} /></mesh></group>)}</group></> : null}
         {/* the cabin: seats, dashboard, wheel, then pillars and roof on their own group so the roof can come off */}
         {open ? <><RBox p={[-0.15, 1.0, 0]} a={[2.1, 0.05, 1.66]} m={tm('car1_floor', null, { color: '#3E3C48', rough: 0.95 })} r={0.02} />
           <Seat x={0.36} z={-0.42} w={0.6} i={0} /><Seat x={0.36} z={0.42} w={0.6} i={9} /><Seat x={-0.72} z={-0.54} w={0.5} i={1} /><Seat x={-0.72} z={0} w={0.5} i={2} /><Seat x={-0.72} z={0.54} w={0.5} i={3} />
