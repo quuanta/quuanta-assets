@@ -1,0 +1,33 @@
+{
+  "name": "mountain-ridge",
+  "title": "Dry mountain ridge for the far background",
+  "tags": [
+    "mountain",
+    "nature",
+    "namibia",
+    "background"
+  ],
+  "marks": [
+    "broken crest line",
+    "gullies down the slopes",
+    "bands of rock",
+    "scrub at the foot"
+  ],
+  "references": [
+    "https://commons.wikimedia.org/wiki/Category:Naukluft_Mountains"
+  ],
+  "props": {
+    "seed": 1
+  },
+  "onGround": false,
+  "version": 1,
+  "score": null,
+  "history": [
+    {
+      "version": 1,
+      "by": "quuanta",
+      "date": "2026-12-23",
+      "change": "first version"
+    }
+  ]
+}

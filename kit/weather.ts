@@ -5,7 +5,7 @@ import { ct } from './core';
 /** The clock and strength of the wind, shared by everything that moves in it. */
 export const WIND = { t: { value: 0 }, k: { value: 1 } };
 /** Things that move in the wind, and how far. */
-export const WINDY: Record<string, number> = { 'acacia-tree': 0.05, 'palm-tree': 0.09, bush: 0.05, 'grass-tuft': 0.16, 'pot-plant': 0.03, 'washing-line': 0.09, 'sun-umbrella': 0.02, 'market-stall': 0.012 };
+export const WINDY: Record<string, number> = { 'acacia-tree': 0.05, 'palm-tree': 0.09, bush: 0.05, 'grass-tuft': 0.16, 'grass-field': 0.3, 'pot-plant': 0.03, 'washing-line': 0.09, 'sun-umbrella': 0.02, 'market-stall': 0.012 };
 const NOISE = `float wh(vec3 p){ p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
 float wn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(wh(i), wh(i + vec3(1,0,0)), f.x), mix(wh(i + vec3(0,1,0)), wh(i + vec3(1,1,0)), f.x), f.y), mix(mix(wh(i + vec3(0,0,1)), wh(i + vec3(1,0,1)), f.x), mix(wh(i + vec3(0,1,1)), wh(i + vec3(1,1,1)), f.x), f.y), f.z); }`;
 /** wear: 0 = straight from the shop, 1 = used every day, 2 = left alone for years. */
