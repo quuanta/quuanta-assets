@@ -46,11 +46,11 @@ export const footing = (root: THREE.Object3D, night: boolean) => {
 
 type Pen = OffscreenCanvasRenderingContext2D;
 const rnd = (i: number) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
-let small: OffscreenCanvas | null = null;
+let small: OffscreenCanvas | null = null, small2: OffscreenCanvas | null = null;
 /** Lamps, sky, gold and wet things glow a little past their edge, as they do through a real lens. */
 export const bloom = (g: Pen, from: OffscreenCanvas, k: number, light: Light) => {
-  if (k <= 0) return; const w = Math.round(from.width / 6), h = Math.round(from.height / 6); if (!small || small.width !== w || small.height !== h) small = new OffscreenCanvas(w, h); const s = small.getContext('2d')!; s.globalCompositeOperation = 'copy'; s.filter = light === 'night' ? 'brightness(.66) contrast(3.6) saturate(1.1)' : 'brightness(.62) contrast(3.4) saturate(1.3)'; s.drawImage(from, 0, 0, w, h); s.filter = 'none';
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'screen'; for (const [r, a] of [[0.008, 0.24], [0.034, 0.3]]) { g.globalAlpha = Math.min(1, a * k * (light === 'night' ? 1.05 : light === 'dusk' ? 0.95 : 0.7)); g.filter = `blur(${(from.width * r).toFixed(1)}px)`; g.drawImage(small, 0, 0, from.width, from.height); } g.restore();
+  if (k <= 0) return; const w = Math.round(from.width / 6), h = Math.round(from.height / 6); if (!small || small.width !== w || small.height !== h) { small = new OffscreenCanvas(w, h); small2 = new OffscreenCanvas(w, h); } const s = small.getContext('2d')!, s2 = small2!.getContext('2d')!; s.globalCompositeOperation = 'copy'; s.filter = light === 'night' ? 'brightness(.66) contrast(3.6) saturate(1.1)' : 'brightness(.62) contrast(3.4) saturate(1.3)'; s.drawImage(from, 0, 0, w, h); s.filter = 'none';
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'screen'; for (const [r, a] of [[0.008, 0.24], [0.034, 0.3]]) { s2.globalCompositeOperation = 'copy'; s2.filter = `blur(${(w * r).toFixed(1)}px)`; s2.drawImage(small, 0, 0, w, h); s2.filter = 'none'; g.globalAlpha = Math.min(1, a * k * (light === 'night' ? 1.05 : light === 'dusk' ? 0.95 : 0.7)); g.drawImage(small2!, 0, 0, from.width, from.height); } g.restore();
 };
 /** Rain, a storm or snow in front of the picture: far drops small and pale, near ones big and soft. */
 export const falling = (g: Pen, w: number, h: number, kind: Weather, t: number, wind: number, seed: number, night = false) => {
